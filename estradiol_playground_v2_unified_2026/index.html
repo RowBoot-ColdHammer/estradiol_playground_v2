@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Educational estradiol pharmacokinetics playground using corrected v2 injection, transdermal and oral models with Chart.js.">
+  <title>estradiol-playground — v2 unified</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./assets/chart.umd.min.js" defer></script>
+  <script src="./assets/model-data.js" defer></script>
+  <script src="./assets/preset-library.js" defer></script>
+  <script src="./assets/engine.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#chart-controls">Skip to chart controls</a>
+  <main class="page">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">E₂</div>
+        <div>
+          <h1>estradiol-playground <span class="version">v2 unified</span></h1>
+          <p>estradiol pharmacokinetics playground · injections, transdermal &amp; oral</p>
+        </div>
+      </div>
+      <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch colour theme" title="Switch colour theme">◐</button>
+    </header>
+
+    <section class="notice" aria-label="Important limitations">
+      <strong>LOW CONFIDENCE · EDUCATIONAL MODEL ESTIMATE · NOT MEDICAL ADVICE.</strong>
+      These are exploratory pharmacokinetic models, not a dosing recommendation or a prediction for an individual.
+      The shaded band is parameter uncertainty (deliberately wide, not a calibrated confidence interval).
+      Serum E₂ is exogenous E₂ above zero; no endogenous baseline is added.
+    </section>
+
+    <nav class="route-tabs" aria-label="Estradiol route" role="tablist">
+      <button type="button" class="route-tab" id="tab-injection" role="tab" aria-selected="true" aria-controls="chart-panel" data-route="injection">
+        <span class="dot dot-injection" aria-hidden="true"></span> Injections
+      </button>
+      <button type="button" class="route-tab" id="tab-transdermal" role="tab" aria-selected="false" aria-controls="chart-panel" data-route="transdermal">
+        <span class="dot dot-transdermal" aria-hidden="true"></span> Transdermal
+      </button>
+      <button type="button" class="route-tab" id="tab-oral" role="tab" aria-selected="false" aria-controls="chart-panel" data-route="oral">
+        <span class="dot dot-oral" aria-hidden="true"></span> Oral
+      </button>
+      <button type="button" class="route-tab" id="tab-legacy" role="tab" aria-selected="false" aria-controls="chart-panel" data-route="legacy">
+        <span class="dot dot-legacy" aria-hidden="true"></span> Old presets
+      </button>
+    </nav>
+
+    <section class="chart-card" id="chart-panel" role="tabpanel" aria-labelledby="tab-injection">
+      <div class="chart-head">
+        <div>
+          <h2 id="chart-title">Estradiol concentration</h2>
+          <p id="chart-subtitle">Loading model…</p>
+        </div>
+        <div class="chart-badges">
+          <span class="badge">v2 calculation</span>
+          <span class="badge">Chart.js</span>
+        </div>
+      </div>
+      <div class="plot-region">
+        <canvas id="chart-canvas" role="img" aria-label="Estradiol concentration versus time. Model estimate with a 5th to 95th percentile band."></canvas>
+      </div>
+      <div class="chart-foot">
+        <span id="chart-note">Hover or tap the chart to inspect values.</span>
+        <span id="chart-meta"></span>
+      </div>
+    </section>
+
+    <section class="controls-card" id="chart-controls" aria-label="Chart controls">
+      <div class="section-head">
+        <h2 class="section-title">chart controls</h2>
+        <button type="button" class="flat-button small collapse-button" id="toggle-controls-button" aria-controls="controls-body" aria-expanded="true">hide</button>
+      </div>
+      <div class="controls-body" id="controls-body">
+        <div class="control-grid">
+          <label class="control control-preset">
+            <span>Dose preset</span>
+            <select id="preset-select"></select>
+          </label>
+          <label class="control">
+            <span>Plot window</span>
+            <select id="window-select" title="Auto follows the original preset rule; other values show that many days"></select>
+          </label>
+          <label class="control">
+            <span>Display units</span>
+            <select id="units-select">
+              <option value="pg/mL">pg/mL</option>
+              <option value="pmol/L">pmol/L</option>
+              <option value="ng/L">ng/L</option>
+            </select>
+          </label>
+        </div>
+        <div class="controls-options">
+          <label class="check"><input type="checkbox" id="menstrual-toggle"> Menstrual reference</label>
+          <label class="check"><input type="checkbox" id="band-toggle" checked> Show 5–95% band</label>
+          <label class="check"><input type="checkbox" id="log-toggle"> Log y-axis</label>
+          <span class="options-spacer"></span>
+          <button type="button" class="flat-button" id="reset-button">Reset preset</button>
+          <button type="button" class="flat-button" id="share-button">Copy link</button>
+          <button type="button" class="flat-button" id="export-button">Export CSV</button>
+        </div>
+        <p class="control-note" id="control-note"></p>
+      </div>
+    </section>
+
+    <section class="panel" id="preset-panel" aria-labelledby="preset-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="preset-heading">dose presets</h2>
+        <span class="panel-hint" id="preset-hint">starter examples from the corrected v2 models</span>
+      </div>
+      <div class="preset-grid" id="preset-buttons"></div>
+      <p class="panel-hint">These are simulation examples only — not recommended doses or a clinical schedule.</p>
+    </section>
+
+    <div class="dose-editors" id="dose-editors">
+    <section class="panel dose-editor" aria-labelledby="repeated-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="repeated-heading">repeated doses</h2>
+        <span class="panel-hint">old input table · steady-state periodic curves from the v2 engine</span>
+      </div>
+      <div class="table-toolbar">
+        <button type="button" class="flat-button small" id="add-repeated-button">+ Add repeated dose</button>
+        <button type="button" class="flat-button small" id="clear-repeated-button">clear</button>
+        <span class="toolbar-hint">c = show curve · u = show uncertainty band</span>
+      </div>
+      <div class="table-scroll">
+        <table class="dose-table editor-table" id="repeated-table">
+          <thead>
+            <tr><th class="visibility-col" title="Show curve">c</th><th class="visibility-col" title="Show uncertainty band">u</th><th>dose</th><th>repeat every</th><th>model / route</th><th></th></tr>
+          </thead>
+          <tbody id="repeated-body"></tbody>
+        </table>
+      </div>
+      <p class="fine editor-note">
+        Injections accept days or hours. <strong>Gel and oral</strong> support everyday timing in <strong>hours</strong> (24 = once daily, 12 = twice daily, 8 = three times daily). Patch rows use their model-fixed wear/change interval (3.5 or 7 days).
+      </p>
+    </section>
+
+    <section class="panel dose-editor" aria-labelledby="custom-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="custom-heading">custom doses</h2>
+        <span class="panel-hint">old input table · finite schedule, linearly superposed by the v2 engine</span>
+      </div>
+      <div class="table-toolbar">
+        <button type="button" class="flat-button small" id="add-custom-button">+ Add custom dose</button>
+        <button type="button" class="flat-button small" id="clear-custom-button">clear</button>
+        <label class="inline-field" for="custom-mode"><span>injection time basis</span>
+          <select id="custom-mode" title="Applies to injection custom rows: intervals ignore the first row's time, like the old interface; absolute uses listed days/hours.">
+            <option value="intervals">intervals</option>
+            <option value="absolute">absolute</option>
+          </select>
+        </label>
+        <label class="check header-check" title="Show/hide the custom course curve"><input type="checkbox" id="custom-show-curve"><span>c · custom curve</span></label>
+        <label class="check header-check" title="Show/hide the custom course band"><input type="checkbox" id="custom-show-band"><span>u · custom band</span></label>
+        <span class="toolbar-hint">all custom rows are summed · gel, oral, patches and injections can be mixed</span>
+      </div>
+      <div class="table-scroll">
+        <table class="dose-table editor-table" id="custom-table">
+          <thead>
+            <tr>
+              <th>dose</th><th>time / every</th><th>unit</th><th>model / route</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="custom-body"></tbody>
+        </table>
+      </div>
+      <p class="fine editor-note">
+        For <strong>oral, gel and patch</strong> rows, the time is the repeat interval and the bordered second line sets how many days to use it (for example <em>Twice every 12 hours</em> or <em>Three times a day (every 8 hours)</em>, then <em>use for 7 days</em> = 14 or 21 doses). In a mixed custom table, rows run <strong>sequentially in table order</strong>: an injection row consumes its interval, and an oral/gel/patch row starts only after the previous phase ends, then repeats for its stated days. For injection-only tables, <strong>intervals</strong> ignores the first row's time and adds later entries cumulatively as before; <strong>absolute</strong> measures each time from day 0.
+      </p>
+    </section>
+    </div>
+
+    <section class="panel" aria-labelledby="metrics-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="metrics-heading">steady-state snapshot</h2>
+        <span class="panel-hint" id="metric-window-label"></span>
+      </div>
+      <p class="result-line" id="result-line" aria-live="polite"></p>
+      <div id="metrics-grid"></div>
+      <p class="fine" id="metric-note"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="schedule-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="schedule-heading">active regimen</h2>
+        <span class="panel-hint" id="schedule-count"></span>
+      </div>
+      <div class="table-scroll">
+        <table class="dose-table" id="regimen-table">
+          <thead>
+            <tr><th>route</th><th>model</th><th>dose</th><th>schedule</th><th>window</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="method">
+      <summary>Model, assumptions and limits</summary>
+      <div class="method-body">
+        <div class="method-grid">
+          <div>
+            <h3 id="method-title">Model</h3>
+            <p id="method-text"></p>
+            <h3>Evidence status</h3>
+            <ul id="method-warnings"></ul>
+          </div>
+          <div>
+            <h3>What this is not</h3>
+            <p>
+              This is a playground, not medical advice. These models are educational tools built from
+              published summary data and the estrannaise.js model snapshot. They do not account for
+              individual genetics, BMI, liver disease, drug interactions, antiandrogens, assay
+              method, sampling timing or adherence. The posterior bands are not calibrated
+              confidence intervals and are not predictions for an individual.
+            </p>
+            <p>
+              <strong>Sublingual estradiol is not simulated:</strong> the corrected v2 package does not
+              supply a sublingual PK model, and the oral model must not be repurposed as one.
+            </p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <footer>
+      <p>
+        Structure adapted from the saved estradiol-playground page. Calculations use the corrected
+        <code>estradiol_v2_2026</code> injection, transdermal and oral models; charts use Chart.js.
+        Educational and research use only.
+      </p>
+    </footer>
+  </main>
+  <noscript>This playground needs JavaScript enabled.</noscript>
+</body>
+</html>

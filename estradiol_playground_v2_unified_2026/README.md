@@ -1,0 +1,241 @@
+# Estradiol Playground — v2 Unified (table interface)
+
+Educational estradiol pharmacokinetics playground built from the uploaded
+`estradiol-playground` structure, the old project's dose-table interface, and
+the corrected `estradiol_v2_2026` calculation models.
+
+**LOW CONFIDENCE · educational/research only · not medical advice or a dosing
+tool.**
+
+## Open
+
+- Source page: [`index.html`](index.html)
+- Portable single file: [`estradiol_playground_v2_unified.html`](estradiol_playground_v2_unified.html)
+  (inline CSS, Chart.js 4.4.1, model data and preset library; no network calls)
+
+## What changed from the uploaded playground
+
+The uploaded ZIP was only a saved page; the eleven modules imported by its
+`app_4b8L.js` were missing. The complete original source was found locally at
+`craft_anithing_folder/estrogen-playground/estradiol-playground`; only its
+preset inputs and UI conventions were reused, never its PK outputs.
+
+1. **Calculation:** replaced with the corrected `estradiol_v2_2026` models:
+   - injectable EB, EV, EEn, EC, EUn and EUn casubq (`d,k1,k2,k3`
+     3-compartment, linear superposition, 313 posterior draws);
+   - transdermal twice-weekly/once-weekly patches (bolus-then-removal
+     3-compartment model, skin/serum persistence) and gel (3-compartment
+     linear fit, 2000 wide draws);
+   - saturable oral E2 (Bateman single-dose shape, periodic accumulation,
+     2000 wide draws).
+2. **Old table interface restored:** the old two-panel input is back:
+   in the **Old presets** tab the two panels sit **side by side** like the
+   original screenshot — repeated doses on the left, custom doses on the right
+   — while the preset-card library is hidden there so the editor is immediately
+   below the chart controls. On narrow screens (<980 px) the panels stack; the
+   new-route tabs keep the single-column editor with their preset cards.
+   - **Repeated doses** table: per-row curve/band toggles, dose, repeat value,
+     repeat unit, model, delete; add/clear controls. Repeated rows compute
+     periodic steady-state curves from the v2 engine.
+   - **Custom doses** table: global custom curve/band toggles, dose, time,
+     time unit, model, delete; add/clear controls; `intervals` / `absolute`
+     time-basis selector. Custom entries are finite doses summed together.
+     Row data (`tbody#custom-body tr[data-index]`) now has only the five real
+     data cells (dose, time, unit, model, delete); the two global visibility
+     checkboxes live in the custom-panel toolbar. `+ Add custom dose` copies
+     the previous custom row exactly (model, dose, time, time unit); it does
+     not increment the time. With no previous row it uses the active route's
+     default model, dose, time and unit.
+     **Non-injection custom rows** (`gel`, `tw`, `ow`, `oral`) are wrapped in
+     a bordered two-line block. The first line is the regular dose/time/unit/
+     model editor; the second line reads the interval as a human frequency
+     (`Twice every 12 hours`, `Three times a day (every 8 hours)`, etc.), lets
+     the user enter **use for N days**, and shows the total count (`14 doses
+     total`, `21 doses total`, …) plus the calculated start day. Those rows
+     repeat every stated interval for the duration: `doseCount = ceil((days −
+     ε) / intervalDays)`. For example 12 h × 7 days = 14 doses; 8 h × 7 days =
+     21; 12 h × 8 days = 16. Injection custom rows have no duration block.
+   - Interval mode keeps the original rule: first row's time is ignored and
+     later values are cumulative. Absolute mode uses times from day 0.
+     **Mixed custom tables run as sequential phases in row order** whenever
+     an oral/gel/patch row is present: an injection row places one dose and
+     consumes its entered interval; a non-injection row starts after the
+     preceding phase ends, repeats for its stated days, then consumes that
+     whole duration before the next row starts. Injection-only tables retain
+     the old interval/absolute cumulative behavior exactly. Example: `EEn 4 mg
+     ester every 7 days`, copied again, then `oral 2 mg E2 every 12 h for 10
+     days` gives injection doses at day 0 and 7, 20 oral doses starting day
+     14, and no overlapping oral/injection start; total 22 scheduled doses.
+3. **Transdermal and oral in the tables + everyday timing:**
+   - model picker includes `gel`, `tw`, `ow`, `oral` alongside all injectables;
+   - repeated rows have an **hours/days** unit selector. Gel and oral rows
+     default to **hours** for everyday usage (24 = once daily, 12 = twice daily,
+     8 = three times daily); injectables default to days and also accept hours;
+   - custom rows also accept doses in **hours** or days per row; oral/gel/patches
+     can be mixed with injections;
+   - patch rows show their model-fixed wear/change interval (3.5 or 7 days);
+   - custom rows are individual doses. Use repeated rows for automatic daily
+     repetition of gel/oral.
+4. **Graph viewer:** the uploaded custom SVG was replaced by **Chart.js 4.4.1**
+   on a canvas. Supports multiple curves, per-curve 5–95% bands, visible-curve
+   toggles, index hover tooltips, linear/logarithmic y-axis, and the old
+   menstrual reference overlay (dashed median + band, toggled per preset).
+   Visible curves are resampled to one shared x-grid before plotting so
+   steady-state and finite-schedule curves cannot drift out of index alignment.
+   Hovering draws a dashed vertical cursor at the exact pointer x, with
+   intersection dots drawn above the tooltip for every visible curve and
+   interpolated tooltip values at that cursor position (never `---` from an
+   index/band mismatch). Dots clear when the pointer leaves the plot.
+5. **Style:** previous v2 palette/typography and dark-mode tokens are used
+   (`#1f5fbf`, `#d55e00`, `#0072b2`, `#009e73`, `#b36b92`, `#b78000`, plus
+   `#56b4e9` for the newly exposed casubq model). The uploaded page's section
+   order is retained: header → notice → routes → chart → controls → preset
+   cards → old dose tables → metrics → regimen → method details.
+6. **Global controls:** preset library, automatic/fixed plot window
+   (`auto`, 30, 56, 112 days), units (`pg/mL`, `pmol/L`, `ng/L`), menstrual
+   overlay, band/log toggles, reset, copy share URL, CSV export and theme.
+
+## Presets: all old projects converted to the new format
+
+- **26 enabled visible old playground presets**, original order and labels,
+  are present in the **Old presets** tab:
+  Ester monotherapies comparison; EEn 7/10-day, EV 4-day, EC 7-day,
+  EUn 14/30-day; patch monotherapies; EV→EEn; six missed/corrected/preempt
+  regimens; four loading-dose monotherapies; EV→EEn loading; four WPATH
+  regimens; two menstrual-cycle timed regimens.
+- The original **disabled “Peak brainworms”** preset is preserved as a disabled
+  card and disabled dropdown option. Hidden helper presets `empty` and
+  `default` were not menu presets and are not exposed.
+- **All 3 old washout presets** are included: EV: one course, EV→EC switch,
+  EV→EEn switch, each retaining the old 240-day follow-up. Their horizontal
+  axis is days since first dose.
+- The 4 old transdermal v2 presets and 3 old oral v2 dose presets are included
+  in their route groups. The oral 6 mg/day preset is explicitly three evenly
+  spaced 2 mg doses every 8 h.
+- New starter presets: EV 4/6/8 mg weekly, patch 100 mcg/day variants.
+
+### New normalized preset format
+
+`build_legacy_presets.mjs` converts everything to one table-oriented format:
+
+```js
+{
+  id, group, source, label, detail, hidden, disabled,
+  showMenstrual, windowDays, followupDays,
+  repeatedDoses: [
+    { model: "EEn", dose: 4, every: 7, everyUnit: "days",
+      showCurve: true, showBand: false }
+  ],
+  customDoses: {
+    showCurve: true, showBand: true, timeMode: "intervals",
+    entries: [
+      { model: "EV", dose: 3, time: 4, timeUnit: "days" },
+      { model: "oral", dose: 2, time: 12, timeUnit: "hours", days: 7 }
+    ]
+  }
+}
+```
+
+`days` is required for non-injection custom rows (runtime defaults it to 7 if
+an older saved entry omitted it) and absent for injection rows.
+
+Model ids are unified (`EB`, `EV`, `EEn`, `EC`, `EUn`, `EUn casubq`, `tw`, `ow`,
+`gel`, `oral`). All **44** library entries (29 old playground incl. disabled +
+3 washout + 12 new) are generated into
+[`assets/preset-library.js`](assets/preset-library.js).
+
+**Old format retained as a comment:** the complete original
+`presets.js` object is written verbatim into the top block comment of
+`assets/preset-library.js`; the old washout preset shape is also quoted in
+that comment. It is not executed.
+
+### Recalculation rules for old inputs
+
+- Old steady-state injection rows → closed-form periodic steady state from the
+  corrected v2 parameters and posterior draws.
+- Old gel/patch rows → v2 steady-state transdermal models. Patches use the v2
+  bolus/removal model after a long aligned periodic pre-roll; gel uses the v2
+  analytic periodic divided difference with equal-rate limits.
+- Old custom rows → finite superposition of v2 single-dose models; gel, oral,
+  patch and injection may be mixed. Patch entries each contribute one wear
+  interval.
+- Old automatic window recipe retained for `auto`: at least 14.1 days, 28.2 if
+  menstrual overlay, `5×T` per visible repeated row, and last custom dose plus
+  the v2 terminal-time estimate. Old washouts retain +240 days after last dose.
+- Old per-row curve/band visibility is respected; old custom curve/band global
+  toggles are shown in the custom table header.
+- Menstrual reference values are stored in `model-data.js`; the overlay is
+  linearly interpolated from the 30 stored daily percentile values and repeats
+  on the old 28-day phase mapping.
+
+## Units and numeric anchors
+
+Dose bases: injectable mg ester; patch mcg/day; gel mg E2 per application;
+oral mg E2 base per dose. Output is pg/mL (×3.6713 for pmol/L; ng/L == pg/mL).
+
+| Model / repeated row | Peak | Trough | Average |
+|---|---:|---:|---:|
+| EV 6 mg ester every 7 d, steady state | 476.9 pg/mL | 167.9 | 330.4 |
+| Gel 0.75 mg E2 every 24 h, steady state | 34.3 pg/mL | 27.2 | 31.5 |
+| Gel 0.75 mg E2 every 12 h, steady state | 64.4 pg/mL | 60.6 | 62.9 |
+| Patch twice-weekly 50 mcg/day | 45.9 pg/mL | 23.1 | 35.1 |
+| Patch once-weekly 50 mcg/day | 56.8 pg/mL | 30.0 | 43.1 |
+| Oral 2 mg E2 every 12 h | 155.4 pg/mL | 106.1 | 133.9 |
+| Oral 2 mg E2 every 8 h | 217.9 pg/mL | 175.2 | 200.8 |
+
+These are the values asserted by tests/displayed by the app. The wide bands
+use stored v2 posterior draws, reduced to stratified subsets for chart speed
+(96/313 injection draws, 96–400 transdermal draws, 96 oral draws depending on
+path); the full arrays remain in `model-data.js`.
+
+## Rebuild and test
+
+```bash
+cd ~/deepseek-harness/default-workspace
+python3 estradiol_playground_v2_unified_2026/build_model_data.py
+node estradiol_playground_v2_unified_2026/build_legacy_presets.mjs
+python3 estradiol_playground_v2_unified_2026/build_single.py
+node --test estradiol_playground_v2_unified_2026/tests/engine.test.mjs
+.venv/bin/python estradiol_playground_v2_unified_2026/tests/ui_smoke.py
+```
+
+`ui_smoke.py` (Playwright + system Chrome) checks the old table editing,
+hours/days everyday repetition, add/delete/clear, custom oral/gel mixing,
+non-injection bordered duration lines (12 h × 7 d = 14 doses; 8 h × 7 d = 21;
+12 h × 8 d = 16), sequential mixed phases (EEn q7 d ×2 then oral q12 h ×10 d:
+tablets start day 14, 20 tablet doses / 22 total, auto window 50.5 d),
+absolute/interval mode, all 29 enabled old presets, disabled original preset,
+Chart.js shared-grid datasets and hover crosshair, menstrual overlay, units,
+band/log, theme, mobile width and
+the standalone single-file build.
+
+## Evidence limits that stay attached
+
+- LOW CONFIDENCE / PROVENANCE UNVERIFIED: v2 model provenance gaps remain; see
+  the v2 reports and the literature re-verification records.
+- Repeated-dose rows are population periodic steady-state model estimates, not
+  individual predictions. Custom curves start at day 0 with zero baseline.
+- Oral is a saturable summary-statistic fit; gel is a compromise fit; patch tw
+  underestimates some labels. Wide bands are deliberately inflated, not
+  calibrated confidence intervals.
+- Output is exogenous serum E2 above zero; no endogenous baseline,
+  between-person variance, drug interactions, antiandrogens, food, application
+  site, washing, sunscreen or assay effects are modelled.
+- Menstrual/old regimens are historical simulation presets, not recommended
+  treatment plans. Educational only.
+
+## File inventory
+
+| File | Purpose |
+|---|---|
+| `index.html`, `styles.css`, `app.js` | Source page: old table editor + Chart.js |
+| `assets/engine.js` | Pure v2 formulas: single, periodic steady, transdermal, oral, mixed custom |
+| `assets/model-data.js` | Generated v2 parameters, posterior draws, menstrual reference data |
+| `assets/preset-library.js` | 44 normalized presets + original old format in comment |
+| `assets/chart.umd.min.js` | Vendored Chart.js 4.4.1 |
+| `build_model_data.py` | Regenerate model data from frozen v2 package |
+| `build_legacy_presets.mjs` | Convert all old presets and keep old format as comment |
+| `build_single.py` | Inline everything into portable HTML |
+| `tests/engine.test.mjs`, `tests/ui_smoke.py` | Calculation + full browser regression |
+| `previews/` | Final light/dark/mobile/route/old-preset screenshots |
+| `estradiol_playground_v2_unified.html` | Final portable build |
