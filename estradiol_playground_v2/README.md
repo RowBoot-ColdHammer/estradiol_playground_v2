@@ -192,11 +192,11 @@ path); the full arrays remain in `model-data.js`.
 
 ```bash
 cd ~/deepseek-harness/default-workspace
-python3 estradiol_playground_v2_unified_2026/build_model_data.py
-node estradiol_playground_v2_unified_2026/build_legacy_presets.mjs
-python3 estradiol_playground_v2_unified_2026/build_single.py
-node --test estradiol_playground_v2_unified_2026/tests/engine.test.mjs
-.venv/bin/python estradiol_playground_v2_unified_2026/tests/ui_smoke.py
+python3 estradiol_playground_v2/build_model_data.py
+node estradiol_playground_v2/build_legacy_presets.mjs
+python3 estradiol_playground_v2/build_single.py
+node --test estradiol_playground_v2/tests/engine.test.mjs
+.venv/bin/python estradiol_playground_v2/tests/ui_smoke.py
 ```
 
 `ui_smoke.py` (Playwright + system Chrome) checks the old table editing,
