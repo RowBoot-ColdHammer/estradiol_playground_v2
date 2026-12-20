@@ -29,6 +29,7 @@
     <section class="notice" aria-label="Important limitations">
       <strong>LOW CONFIDENCE · EDUCATIONAL MODEL ESTIMATE · NOT MEDICAL ADVICE.</strong>
       These are exploratory pharmacokinetic models, not a dosing recommendation or a prediction for an individual.
+      <span class="notice-validation">No output here has been independently or externally validated. Not a dosing tool and not a prediction of an individual's blood test. Sublingual estradiol is not modelled.</span>
       The shaded band is parameter uncertainty (deliberately wide, not a calibrated confidence interval).
       Serum E₂ is exogenous E₂ above zero; no endogenous baseline is added.
     </section>
@@ -47,6 +48,8 @@
         <span class="dot dot-legacy" aria-hidden="true"></span> Old presets
       </button>
     </nav>
+
+    <div class="route-notice" id="route-notice" role="status" aria-live="polite"></div>
 
     <section class="chart-card" id="chart-panel" role="tabpanel" aria-labelledby="tab-injection">
       <div class="chart-head">

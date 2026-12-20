@@ -355,6 +355,7 @@ def main():
         single.on("pageerror", lambda e: errs.append(str(e)))
         single.goto(SINGLE, wait_until="load")
         wait_ready(single)
+        assert "No output here has been independently or externally validated. Not a dosing tool and not a prediction of an individual's blood test. Sublingual estradiol is not modelled." in " ".join(single.inner_text(".notice").split())
         assert single.locator("script[src]").count() == 0
         assert single.locator('link[rel="stylesheet"]').count() == 0
         assert single.inner_text("#metric-peak") == "476.9 pg/mL"
@@ -368,6 +369,69 @@ def main():
         single.wait_for_function("document.querySelector('#chart-title').textContent.includes('Ester monotherapies comparison')")
         wait_calc(single)
         assert single.locator(".metric-series").count() == 6
+
+        # New UI provenance / validation notice assertions.
+        legacy_cards = single.locator("#preset-buttons .preset-card")
+        assert legacy_cards.count() == 30
+        for i in range(legacy_cards.count()):
+            assert "third-party model" in legacy_cards.nth(i).inner_text()
+        assert single.locator("#route-notice [data-route-notice]").count() >= 1
+
+        single.click("#tab-injection")
+        single.wait_for_function("document.querySelector('#chart-title').textContent.includes('EV 6 mg weekly')")
+        wait_calc(single)
+        assert single.locator('#route-notice [data-route-notice="injection"]').is_visible()
+        injection_notice = single.inner_text('#route-notice [data-route-notice="injection"]')
+        assert "Third-party model (estrannaise.js snapshot), not refit in this project. Provenance unverified, low confidence." in injection_notice
+        assert "PROVENANCE UNVERIFIED" in injection_notice
+        injection_cards = single.locator("#preset-buttons .preset-card")
+        assert injection_cards.count() == 3
+        for i in range(injection_cards.count()):
+            assert "third-party model" in injection_cards.nth(i).inner_text()
+
+        single.click("#tab-transdermal")
+        single.wait_for_function("document.querySelector('#chart-title').textContent.includes('Gel 1 pump daily')")
+        wait_calc(single)
+        assert single.locator('#route-notice [data-route-notice="gel"]').is_visible()
+        gel_notice = single.inner_text('#route-notice [data-route-notice="gel"]')
+        assert "Fitted in this project to published summary statistics. Low confidence." in gel_notice
+        assert "LOW CONFIDENCE: gel is an exploratory 3-compartment fit" in gel_notice
+        transdermal_cards = single.locator("#preset-buttons .preset-card")
+        assert transdermal_cards.count() == 6
+        gel_count = 0
+        for i in range(transdermal_cards.count()):
+            card = transdermal_cards.nth(i)
+            card_text = card.inner_text()
+            if card.get_attribute("data-preset").startswith("gel_"):
+                gel_count += 1
+                assert "fitted here" in card_text
+                assert "third-party model" not in card_text
+            else:
+                assert "third-party model" in card_text
+                assert "fitted here" not in card_text
+        assert gel_count == 2
+
+        single.select_option("#preset-select", "patch_tw_50")
+        single.wait_for_function("document.querySelector('#chart-title').textContent.includes('Patch twice weekly')")
+        wait_calc(single)
+        assert single.locator('#route-notice [data-route-notice="patch"]').is_visible()
+        patch_notice = single.inner_text('#route-notice [data-route-notice="patch"]')
+        assert "Third-party model (estrannaise.js snapshot), not refit in this project. Provenance incomplete; post-removal behaviour is unvalidated." in patch_notice
+        assert "patch models are the estrannaise.js fits" in patch_notice
+
+        single.click("#tab-oral")
+        single.wait_for_function("document.querySelector('#chart-title').textContent.includes('Oral 4 mg/day')")
+        wait_calc(single)
+        assert single.locator('#route-notice [data-route-notice="oral"]').is_visible()
+        oral_notice = single.inner_text('#route-notice [data-route-notice="oral"]')
+        assert "Fitted in this project to 33 published summary observations. Bands reflect uncertainty of that fit, not between-person variability." in oral_notice
+        assert "fitted to published summary statistics (33 observations)" in oral_notice
+        oral_cards = single.locator("#preset-buttons .preset-card")
+        assert oral_cards.count() == 3
+        for i in range(oral_cards.count()):
+            assert "fitted here" in oral_cards.nth(i).inner_text()
+            assert "third-party model" not in oral_cards.nth(i).inner_text()
+
         assert not errs, errs
         browser.close()
     print("PASS: table UI, everyday hours, mixed custom rows, all 29 old presets, standalone build")

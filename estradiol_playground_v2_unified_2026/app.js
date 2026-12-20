@@ -56,6 +56,14 @@
     gel: { dose: 0.75, every: 24, everyUnit: "hours", customTime: 12, customUnit: "hours", customDays: 7 },
     oral: { dose: 2, every: 12, everyUnit: "hours", customTime: 12, customUnit: "hours", customDays: 7 },
   };
+  const ROUTE_NOTICE_ORDER = ["injection", "patch", "gel", "oral"];
+  const ROUTE_NOTICE_FALLBACK = {
+    injection: "Third-party model (estrannaise.js snapshot), not refit in this project. Provenance unverified, low confidence.",
+    patch: "Third-party model (estrannaise.js snapshot), not refit in this project. Provenance incomplete; post-removal behaviour is unvalidated.",
+    gel: "Fitted in this project to published summary statistics. Low confidence.",
+    oral: "Fitted in this project to 33 published summary observations. Bands reflect uncertainty of that fit, not between-person variability.",
+  };
+  const NOTICE_WARNING_CACHE = new Map();
 
   const state = {
     activeGroup: "injection",
@@ -111,6 +119,57 @@
     return MODEL_CHOICES.map((m) => '<option value="' + esc(m.id) + '"' + (m.id === selected ? " selected" : "") + ">" + esc(m.label) + "</option>").join("");
   }
   function isInjectionModel(modelId) { return E.getModelInfo(modelId).route === "injection"; }
+  function noticeRouteForModel(modelId) {
+    const route = E.getModelInfo(modelId).route;
+    if (route === "transdermal") return modelId === "gel" ? "gel" : "patch";
+    return route;
+  }
+  function presetModels(rec) {
+    const models = new Set();
+    for (const row of rec.repeatedDoses || []) if (row.model) models.add(row.model);
+    for (const row of rec.customDoses?.entries || []) if (row.model) models.add(row.model);
+    return [...models];
+  }
+  function presetOriginTags(rec) {
+    const routes = new Set(presetModels(rec).map(noticeRouteForModel));
+    const tags = [];
+    if (routes.has("oral") || routes.has("gel")) tags.push("fitted here");
+    if (routes.has("injection") || routes.has("patch")) tags.push("third-party model");
+    return tags;
+  }
+  function presetTagsHtml(rec) {
+    const tags = presetOriginTags(rec);
+    return tags.length
+      ? '<span class="preset-tags">' + tags.map((tag) => '<span class="preset-tag">' + esc(tag) + "</span>").join("") + "</span>"
+      : "";
+  }
+  // The steady-state series APIs do not return the existing route warnings;
+  // the exported one-shot curve functions do. Read only their warning text,
+  // using tiny cached probe curves, and never use those curves for display.
+  function engineWarningForModel(modelId) {
+    if (NOTICE_WARNING_CACHE.has(modelId)) return NOTICE_WARNING_CACHE.get(modelId);
+    let warning = "";
+    try {
+      const info = E.getModelInfo(modelId);
+      let curve;
+      if (info.route === "injection") {
+        curve = E.injectionCurve({ esterId: info.id, doseMg: 1, intervalDays: 7, horizonDays: 1, bandSamples: 1 });
+      } else if (info.route === "transdermal") {
+        const kind = modelId === "gel" ? "gel" : modelId;
+        curve = E.transdermalCurve({
+          kind, dose: kind === "gel" ? 0.75 : 50,
+          intervalDays: kind === "tw" ? 3.5 : (kind === "ow" ? 7 : 1), horizonDays: 1, bandSamples: 1,
+        });
+      } else if (info.route === "oral") {
+        curve = E.oralCurve({ doseMgE2: 2, intervalDays: 0.5, horizonDays: 1, bandSamples: 1 });
+      }
+      warning = Array.isArray(curve && curve.warnings)
+        ? (curve.warnings.find((item) => typeof item === "string" && item.startsWith("LOW CONFIDENCE")) || "")
+        : "";
+    } catch (err) { warning = ""; }
+    NOTICE_WARNING_CACHE.set(modelId, warning);
+    return warning;
+  }
   function normalizeCustomRow(row) {
     if (isInjectionModel(row.model)) {
       const copy = { ...row };
@@ -216,7 +275,7 @@
       '<button type="button" class="preset-card" data-preset="' + esc(rec.id) + '"' +
       (rec.disabled ? ' disabled aria-disabled="true"' : ' aria-pressed="' + (rec.id === state.presetId ? "true" : "false") + '"') + ">" +
       '<span class="preset-title">' + esc(rec.label) + (rec.disabled ? " (disabled)" : "") + "</span>" +
-      '<span class="preset-detail">' + esc(presetDetail(rec)) + "</span></button>"
+      '<span class="preset-detail">' + esc(presetDetail(rec)) + "</span>" + presetTagsHtml(rec) + "</button>"
     ).join("");
     wrap.querySelectorAll("[data-preset]").forEach((btn) => {
       if (btn.disabled) return;
@@ -542,6 +601,8 @@
       const doseText = trimNumber(row.dose) + " " + E.getModelInfo(row.model).doseUnit;
       series.push({
         ...raw,
+        noticeRoutes: [noticeRouteForModel(row.model)],
+        noticeEngineWarning: engineWarningForModel(row.model),
         showCurve: row.showCurve !== false,
         metricTitle: raw.label + " · steady-state",
         modelLabel: displayModel(row.model),
@@ -564,6 +625,7 @@
       });
       series.push({
         ...raw,
+        noticeRoutes: [...new Set(custom.map((row) => noticeRouteForModel(row.model)))],
         showCurve: state.customShowCurve,
         metricTitle: "Custom course · " + modelNames,
         modelLabel: modelNames,
@@ -638,10 +700,31 @@
   function visibleSeries(result) {
     return result.series.filter((s) => s.showCurve !== false || (state.showBand && s.allowBand && s.band));
   }
+  function engineNoticeWarning(series) {
+    return series.noticeEngineWarning || "";
+  }
+  function renderRouteNotice(result) {
+    const drawn = visibleSeries(result);
+    const routes = new Set();
+    for (const series of drawn) for (const route of series.noticeRoutes || []) routes.add(route);
+    $("route-notice").innerHTML = ROUTE_NOTICE_ORDER.filter((route) => routes.has(route)).map((route) => {
+      let engineWarning = "";
+      for (const series of drawn) {
+        if (!(series.noticeRoutes || []).includes(route)) continue;
+        engineWarning = engineNoticeWarning(series);
+        if (engineWarning) break;
+      }
+      return '<span class="route-notice-item" data-route-notice="' + route + '">' +
+        '<span class="route-notice-copy">' + esc(ROUTE_NOTICE_FALLBACK[route]) + "</span>" +
+        (engineWarning ? '<span class="route-notice-engine">' + esc(engineWarning) + "</span>" : "") +
+        "</span>";
+    }).join("");
+  }
   function renderAll(result) {
     $("chart-title").textContent = result.title;
     $("chart-subtitle").textContent = result.subtitle;
     const drawn = visibleSeries(result);
+    renderRouteNotice(result);
     if (!drawn.length) {
       if (chart) { chart.destroy(); chart = null; }
       $("chart-note").textContent = "No visible curves. Enable a curve or uncertainty band in the dose tables.";
