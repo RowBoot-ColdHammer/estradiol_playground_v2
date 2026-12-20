@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-V2 = HERE.parent / "estradiol_v2_2026"
+V2 = HERE.parent / "build_inputs" / "estradiol_v2_2026"
 OUT = HERE / "assets/model-data.js"
 
 

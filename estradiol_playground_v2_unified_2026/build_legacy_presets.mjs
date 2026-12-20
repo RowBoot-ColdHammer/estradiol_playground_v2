@@ -17,7 +17,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const source =
   process.argv[2] ||
-  "~/Documents/craft_anithing_folder/estrogen-playground/estradiol-playground/js/data/presets.js";
+  path.resolve(here, "../build_inputs/estradiol-playground/js/data/presets.js");
 const { Presets } = await import(pathToFileURL(source));
 const destination = path.join(here, "assets/preset-library.js");
 
