@@ -28,6 +28,8 @@ def main() -> None:
         ("./assets/preset-library.js", HERE / "assets/preset-library.js"),
         ("./assets/engine.js", HERE / "assets/engine.js"),
         ("./app.js", HERE / "app.js"),
+        ("./assets/reference-models.js", HERE / "assets/reference-models.js"),
+        ("./reference-mode.js", HERE / "reference-mode.js"),
     ):
         html = html.replace(
             f'  <script src="{src}" defer></script>',

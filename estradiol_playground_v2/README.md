@@ -196,6 +196,8 @@ python3 estradiol_playground_v2/build_model_data.py
 node estradiol_playground_v2/build_legacy_presets.mjs
 python3 estradiol_playground_v2/build_single.py
 node --test estradiol_playground_v2/tests/engine.test.mjs
+node --test estradiol_playground_v2/tests/reference_models.test.mjs estradiol_playground_v2/tests/engine.test.mjs
+python3 estradiol_playground_v2/tests/reference_mode_smoke.py
 .venv/bin/python estradiol_playground_v2/tests/ui_smoke.py
 ```
 
@@ -224,6 +226,17 @@ the standalone single-file build.
 - Menstrual/old regimens are historical simulation presets, not recommended
   treatment plans. Educational only.
 
+## Opt-in reference/test mode — placeholder only
+
+The calculator also exposes a separate, non-default **Reference/test mode** for the evidence-linked v0.1 prototypes. It is closed by default, does not change the production engine, model data, presets or default results, and is not equivalent to the current production calculations.
+
+- The toggle opens an on-page panel (or use `#reference-test-mode`); only an explicit opt-in runs it.
+- Supported scenarios are fixed: **ORAL-M0 / ORAL-S1** (single-dose 1 mg EV fasting reference tablet) and **TRANS-PATCH-M0 / TRANS-PATCH-S1** (original VIVELLE 0.05 mg/day matrix patch, abdomen, 84 h wear, label-tier mean). The only patch choice is the labelled geometric-midpoint placeholder `6.740178 h` or label-range sensitivity endpoints `5.9`/`7.7 h`.
+- Every result shows `PLACEHOLDER ONLY — NOT VALIDATED`, low-confidence limits, returned warnings, scoped time-course samples and repository-relative spec/v4 provenance hashes. Patch `Cmax`/`Tmax` fluctuation are shown as not predicted (the constant-input model is flat at steady state).
+- **INJ-EV-M0** (unresolved `k_rel`, `k_e`, `V_app`) and **SL-M0** (all kinetic parameters unresolved) are explicitly unavailable. Gel, spray, emulsion, reservoir and combination patches are not covered. There are no uncertainty bands, dosing recommendations or claims of clinical/external validation.
+- Implementation: `assets/reference-models.js` (standalone namespace `EstradiolReferenceModels`) and `reference-mode.js` (opt-in controller). The canonical evidence/spec package is under `researches/common/model_program/`; it links to and does not replace the canonical literature-audit archive.
+- Production assets `assets/engine.js`, `assets/model-data.js`, `assets/preset-library.js` and `app.js` are unchanged by this addition; the existing tests and default displayed results remain the baseline.
+
 ## File inventory
 
 | File | Purpose |
@@ -233,9 +246,13 @@ the standalone single-file build.
 | `assets/model-data.js` | Generated v2 parameters, posterior draws, menstrual reference data |
 | `assets/preset-library.js` | 44 normalized presets + original old format in comment |
 | `assets/chart.umd.min.js` | Vendored Chart.js 4.4.1 |
+| `assets/reference-models.js` | Separate `EstradiolReferenceModels` placeholder module (ORAL-M0, TRANS-PATCH-M0 only; no production side effects) |
+| `reference-mode.js` | Opt-in reference/test panel controller; closed by default |
 | `build_model_data.py` | Regenerate model data from frozen v2 package |
 | `build_legacy_presets.mjs` | Convert all old presets and keep old format as comment |
 | `build_single.py` | Inline everything into portable HTML |
-| `tests/engine.test.mjs`, `tests/ui_smoke.py` | Calculation + full browser regression |
+| `tests/engine.test.mjs`, `tests/ui_smoke.py` | Calculation + full browser regression (existing baseline) |
+| `tests/reference_models.test.mjs`, `tests/fixtures/reference_python_fixtures.json` | JS/Python contract, provenance hash, blocking and non-equivalence checks |
+| `tests/reference_mode_smoke.py` | Standard-library headless-Chrome smoke for source and portable opt-in mode |
 | `previews/` | Final light/dark/mobile/route/old-preset screenshots |
 | `estradiol_playground_v2_unified.html` | Final portable build |

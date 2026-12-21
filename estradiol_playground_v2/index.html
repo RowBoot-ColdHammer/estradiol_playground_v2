@@ -11,6 +11,8 @@
   <script src="./assets/preset-library.js" defer></script>
   <script src="./assets/engine.js" defer></script>
   <script src="./app.js" defer></script>
+  <script src="./assets/reference-models.js" defer></script>
+  <script src="./reference-mode.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#chart-controls">Skip to chart controls</a>
@@ -50,6 +52,70 @@
     </nav>
 
     <div class="route-notice" id="route-notice" role="status" aria-live="polite"></div>
+
+    <section class="reference-entry" id="reference-entry" aria-labelledby="reference-entry-title">
+      <div>
+        <h2 class="section-title" id="reference-entry-title">Reference/test mode — separate placeholder track</h2>
+        <p class="reference-entry-copy">Optional evidence-linked prototypes for ORAL-M0 and TRANS-PATCH-M0. Closed by default; it does not switch or replace the v2 production calculation.</p>
+      </div>
+      <button type="button" class="flat-button primary" id="reference-mode-toggle" aria-controls="reference-mode-panel" aria-expanded="false">Open reference/test mode</button>
+    </section>
+
+    <section class="reference-panel" id="reference-mode-panel" aria-labelledby="reference-mode-heading" hidden>
+      <div class="reference-panel-head">
+        <div>
+          <h2 id="reference-mode-heading">Reference/test mode — placeholder prototypes</h2>
+          <p>Separate, opt-in prototypes. They do not replace the production engine, model data, presets or baseline calculations.</p>
+        </div>
+        <button type="button" class="flat-button small" id="reference-mode-close">Close reference mode</button>
+      </div>
+      <div class="reference-warning" id="reference-mode-warning" role="note">
+        <strong>PLACEHOLDER ONLY — NOT VALIDATED · LOW CONFIDENCE · NOT MEDICAL ADVICE OR DOSING GUIDANCE.</strong>
+        <p>ORAL-M0 is derived from one small low-confidence oral study; TRANS-PATCH-M0 is a regulatory-label-tier steady-state mean model. They are structurally and numerically not equivalent to the current production engine. No uncertainty bands are implemented.</p>
+      </div>
+      <div class="reference-controls">
+        <label class="control reference-scenario-field" for="reference-model-select">
+          <span>Scoped scenario</span>
+          <select id="reference-model-select">
+            <option value="ORAL-M0">ORAL-M0 · ORAL-S1 fasting reference 1 mg EV</option>
+            <option value="TRANS-PATCH-M0">TRANS-PATCH-M0 · TRANS-PATCH-S1 original VIVELLE 0.05 mg/day</option>
+          </select>
+        </label>
+        <label class="control reference-scenario-field" id="reference-half-life-field" for="reference-patch-half-life" hidden>
+          <span>Patch half-life placeholder</span>
+          <select id="reference-patch-half-life">
+            <option value="6.740178039191547">Geometric midpoint 6.740178 h (placeholder)</option>
+            <option value="5.9">Label range lower endpoint 5.9 h (sensitivity)</option>
+            <option value="7.7">Label range upper endpoint 7.7 h (sensitivity)</option>
+          </select>
+        </label>
+        <button type="button" class="flat-button primary" id="reference-run-button">Run scoped scenario</button>
+      </div>
+      <p class="reference-error" id="reference-error" role="alert"></p>
+      <div class="reference-output" id="reference-output" aria-live="polite" hidden>
+        <h3 id="reference-output-title"></h3>
+        <p class="reference-output-summary" id="reference-output-summary"></p>
+        <div class="metrics-grid reference-metrics" id="reference-metrics"></div>
+        <h4>Returned warnings and scope limits</h4>
+        <ul class="reference-warnings" id="reference-warnings"></ul>
+        <h4>Scoped time-course samples (model output, not measurements)</h4>
+        <div class="table-scroll">
+          <table class="dose-table" id="reference-samples-table">
+            <thead id="reference-samples-head"></thead>
+            <tbody id="reference-samples-body"></tbody>
+          </table>
+        </div>
+        <p class="fine" id="reference-provenance"></p>
+      </div>
+      <div class="reference-unavailable">
+        <h3>Explicitly unavailable</h3>
+        <ul>
+          <li><strong>INJ-EV-M0</strong> is structural only: <code>k_rel</code>, <code>k_e</code> and <code>V_app</code> are unresolved, so no numerical prediction is permitted.</li>
+          <li><strong>SL-M0</strong> is a structural placeholder only: all kinetic parameters are unresolved, and sublingual remains outside the unified calculator.</li>
+          <li><strong>Gel, spray, emulsion, reservoir and combination patches</strong> are not covered by these prototypes.</li>
+        </ul>
+      </div>
+    </section>
 
     <section class="chart-card" id="chart-panel" role="tabpanel" aria-labelledby="tab-injection">
       <div class="chart-head">
