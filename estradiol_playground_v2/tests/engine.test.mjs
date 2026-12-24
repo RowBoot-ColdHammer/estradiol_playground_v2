@@ -218,4 +218,53 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
   assert.ok(withPatch.y.every(Number.isFinite) && withPatch.metrics.peak > 0);
 }
 
+// Exploratory sublingual route — single-dose anchor, experimental repeated
+// construction, 52-point assumption envelope and four-route superposition.
+{
+  const p = DATA.sublingual.point;
+  assert.ok(DATA.sublingual && DATA.sublingual.scenarios.length === 52);
+  assert.equal(E.modelRoute("sublingual"), "sublingual");
+  assert.equal(E.getModelInfo("sublingual").doseUnit, "mg E2");
+  assert.ok(E.terminalTimeForModel("sublingual") > 0);
+  assert.ok(Math.abs(E.sublingualSingleDose(1 / 24, 1, p) - 144) < 1e-6);
+  const single = E.sublingualCurve({ doseMgE2: 1, horizonDays: 1 });
+  assert.equal(single.x.length, 97);
+  assert.equal(single.bandSamples, 52);
+  assert.ok(Math.abs(single.metrics.peak - 144) < 0.01);
+  assert.ok(Math.abs(single.metrics.peakTimeDays * 24 - 1) < 1e-6);
+  assert.ok(single.y.every(Number.isFinite));
+  assert.ok(single.band.p05.every((v, i) => v <= single.band.p95[i] + 1e-8));
+  for (const [every, avg, peak] of [[24, 18.72037, 144.00035], [12, 37.44074, 144.27517], [8, 56.16111, 146.57562]]) {
+    const r = E.repeatedCurve({ modelId: "sublingual", dose: 1, every, everyUnit: "hours", horizonDays: 48, bandSamples: 96, allowBand: true });
+    assert.ok(Math.abs(r.metrics.average - avg) < 0.005, "sublingual q" + every + " avg " + r.metrics.average);
+    assert.ok(Math.abs(r.metrics.peak - peak) < 0.02, "sublingual q" + every + " peak " + r.metrics.peak);
+    assert.equal(r.bandSamples, 52);
+    assert.ok(r.band.p05.every((v, i) => v <= r.band.p95[i] + 1e-8));
+  }
+  // A custom single sublingual row is capped to the 52 anchor-grid draws.
+  const sc = E.scheduleCurve({
+    events: [{ modelId: "sublingual", dose: 1, timeDays: 0 }],
+    horizonDays: 1, stepDays: 0.25 / 24, bandSamples: 96, allowBand: true,
+  });
+  assert.equal(sc.bandSamples, 52);
+  assert.ok(Math.abs(sc.y[96] - E.sublingualSingleDose(1, 1, p)) < 1e-12);
+  assert.ok(sc.band.p05.every((v, i) => v <= sc.band.p95[i] + 1e-8));
+  // Four-route linear superposition on one shared time axis.
+  const events = [
+    { modelId: "EV", dose: 6, timeDays: 0 },
+    { modelId: "gel", dose: 0.75, timeDays: 0 },
+    { modelId: "tw", dose: 50, timeDays: 0 },
+    { modelId: "oral", dose: 2, timeDays: 0 },
+    { modelId: "sublingual", dose: 1, timeDays: 0 },
+  ];
+  const mix = E.scheduleCurve({ events, horizonDays: 7, stepDays: 0.125, bandSamples: 48, allowBand: true });
+  assert.equal(mix.bandSamples, 48);
+  assert.ok(mix.y.every(Number.isFinite));
+  const parts = events.map((e) => E.scheduleCurve({ events: [e], horizonDays: 7, stepDays: 0.125, bandSamples: 8 }));
+  for (const i of [0, 1, 10, 30, 56]) {
+    const sum = parts.reduce((acc, part) => acc + part.y[i], 0);
+    assert.ok(Math.abs(mix.y[i] - sum) < 1e-9, "four-route additivity " + mix.y[i] + " vs " + sum);
+  }
+}
+
 console.log("PASS: estradiol playground v2 unified engine checks");

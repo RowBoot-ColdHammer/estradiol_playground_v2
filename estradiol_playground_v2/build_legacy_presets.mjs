@@ -137,10 +137,41 @@ const appended = [
     repeatedDoses: [repeated("oral", 2, 8, "hours")], customDoses: custom },
   { id: "8mg_2x4", group: "oral", label: "Oral 8 mg/day", detail: "4 mg E2 every 12 h · 8 mg/day", windowDays: 30,
     repeatedDoses: [repeated("oral", 4, 12, "hours")], customDoses: custom },
+  // Exploratory sublingual route (frozen Stage 4 four-route package). Only the
+  // 1 mg single-dose scenario is an evidence-anchored exploratory curve; all
+  // repeated-dose views are labelled experimental assumptions.
+  { id: "sl_1mg_single", group: "sublingual", label: "Sublingual 1 mg single dose (exploratory)",
+    detail: "1 mg E2 single dose · Doll 2022 Cmax/Tmax/AUC-ratio anchor · LOW CONFIDENCE",
+    windowDays: 1, repeatedDoses: [],
+    customDoses: { showCurve: true, showBand: true, timeMode: "absolute",
+      entries: [{ model: "sublingual", dose: 1, time: 24, timeUnit: "hours", days: 1 }] } },
+  { id: "sl_1mg_q24", group: "sublingual", label: "Sublingual 1 mg every 24 h (experimental)",
+    detail: "Experimental repeated-dose superposition · not a validated steady state",
+    windowDays: 2, repeatedDoses: [repeated("sublingual", 1, 24, "hours")], customDoses: custom },
+  { id: "sl_1mg_q12", group: "sublingual", label: "Sublingual 1 mg every 12 h (experimental)",
+    detail: "Experimental repeated-dose superposition · not a validated steady state",
+    windowDays: 2, repeatedDoses: [repeated("sublingual", 1, 12, "hours")], customDoses: custom },
+  { id: "sl_0_5mg_single", group: "sublingual", label: "Sublingual 0.5 mg single dose (assumption)",
+    detail: "Linear 0.5x scaling of the 1 mg exploratory anchor · not measured",
+    windowDays: 1, repeatedDoses: [],
+    customDoses: { showCurve: true, showBand: true, timeMode: "absolute",
+      entries: [{ model: "sublingual", dose: 0.5, time: 24, timeUnit: "hours", days: 1 }] } },
+  // One-click four-route example for the Superimposition tab. Simulation
+  // example only; not a recommended combined regimen.
+  { id: "superimposition-four-routes", group: "superimposition",
+    label: "Four routes on one axis (simulation example)",
+    detail: "EV 6 mg weekly · gel 0.75 mg daily · patch tw 50 mcg/day · oral 2 mg q12h · sublingual 1 mg q12h (experimental)",
+    windowDays: 56,
+    repeatedDoses: [
+      repeated("EV", 6, 7, "days"), repeated("gel", 0.75, 24, "hours"),
+      repeated("tw", 50, 3.5, "days"), repeated("oral", 2, 12, "hours"),
+      repeated("sublingual", 1, 12, "hours"),
+    ],
+    customDoses: custom },
 ];
 for (const p of appended) {
   library.push({
-    ...p, source: "new v2 route preset", disabled: false, hidden: false,
+    ...p, source: p.source || "new v2 route preset", disabled: false, hidden: false,
     showMenstrual: false, showTargetRange: false,
   });
 }

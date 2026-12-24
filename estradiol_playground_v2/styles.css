@@ -25,6 +25,7 @@
   --ec: #b36b92;
   --eun: #b78000;
   --casubq: #56b4e9;
+  --sublingual: #cc79a7;
   --shadow: none;
   --radius: 7px;
 }
@@ -48,6 +49,7 @@
   --ec: #e29cc5;
   --eun: #f2bd45;
   --casubq: #56b4e9;
+  --sublingual: #e39ac5;
 }
 *,
 *::before,
@@ -174,6 +176,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .dot-injection { color: var(--eb); }
 .dot-transdermal { color: var(--een); }
 .dot-oral { color: var(--ev); }
+.dot-sublingual { color: var(--sublingual); }
 .dot-legacy { color: var(--eun); }
 .route-tab[aria-selected="true"] .dot { background: #fff; opacity: .9; }
 

@@ -32,6 +32,9 @@ def main():
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.goto(URL, wait_until="load")
         wait_ready(page)
+        assert page.evaluate("[...document.querySelectorAll('.route-tab')].map(b => b.textContent.trim())") == [
+            "Injections", "Transdermal", "Oral", "Sublingual", "Superimposition"
+        ]
 
         # Default new preset, old repeated-dose table, Chart.js renderer.
         assert page.inner_text("#chart-title") == "EV 6 mg weekly"
@@ -223,6 +226,34 @@ def main():
         assert "0–50.5 days" in page.inner_text("#chart-subtitle")
         assert "22 scheduled doses" in page.locator("#regimen-table tbody tr").inner_text()
 
+        # Sublingual route: exploratory low-confidence single-dose anchor plus
+        # experimental repeated views; route notice and custom-row support.
+        page.click("#tab-sublingual")
+        page.wait_for_function("document.querySelector('#chart-title').textContent.includes('Sublingual 1 mg single dose')")
+        wait_calc(page)
+        assert page.get_attribute("body", "data-active-tab") == "sublingual"
+        assert page.locator("#repeated-body tr[data-index]").count() == 0
+        assert page.input_value("#custom-body [data-field='model']") == "sublingual"
+        assert page.input_value("#custom-body [data-field='timeUnit']") == "hours"
+        assert page.inner_text("#metric-peak") == "144.0 pg/mL"
+        assert page.inner_text("#metric-average") == "18.7 pg/mL"
+        assert page.locator('#route-notice [data-route-notice="sublingual"]').is_visible()
+        assert "LOW CONFIDENCE" in page.inner_text('#route-notice [data-route-notice="sublingual"]')
+        page.select_option("#preset-select", "sl_1mg_q24")
+        page.wait_for_function("document.querySelector('#chart-title').textContent.includes('Sublingual 1 mg every 24 h')")
+        wait_calc(page)
+        assert page.input_value("#repeated-body [data-field='model']") == "sublingual"
+        assert page.input_value("#repeated-body [data-field='every']") == "24"
+        assert page.input_value("#repeated-body [data-field='everyUnit']") == "hours"
+        assert page.inner_text("#metric-peak") == "144.0 pg/mL"
+        assert page.inner_text("#metric-average") == "18.7 pg/mL"
+        assert "SUBLINGUAL IS EXPLORATORY LOW CONFIDENCE" in (page.text_content("#method-warnings") or "")
+        # Custom sublingual rows work like other non-injection rows.
+        page.click("#add-custom-button")
+        wait_calc(page)
+        assert page.input_value("#custom-body [data-field='model']") == "sublingual"
+        assert page.input_value("#custom-body [data-field='timeUnit']") == "hours"
+
         # Original old preset collection is normalized from the old formats.
         page.click("#tab-legacy")
         page.wait_for_function("document.querySelector('#chart-title').textContent.includes('Ester monotherapies comparison')")
@@ -237,7 +268,7 @@ def main():
         assert page.input_value("#preset-select") == "ester-monotherapies"
         assert page.locator(".metric-series").count() == 6
         assert page.input_value("#repeated-body [data-field='model']") == "EV"
-        assert page.locator("#preset-select option").count() == 43
+        assert page.locator("#preset-select option").count() == 48
         assert page.locator("#preset-select option:disabled").count() == 1
         # old v2 patch monotherapy -> two steady patch curves with wide bands
         page.select_option("#preset-select", "patch-monotherapy")
@@ -266,12 +297,22 @@ def main():
         assert "345.0 days" in page.inner_text("#chart-subtitle")
         # every enabled legacy preset loads and computes through the v2 engine
         ids = page.locator("#preset-buttons [data-preset]:not([disabled])").evaluate_all("els => els.map(b => b.dataset.preset)")
-        assert len(ids) == 29, len(ids)
+        assert len(ids) == 30, len(ids)
         for preset_id in ids:
             page.select_option("#preset-select", preset_id)
             wait_calc(page)
             assert page.input_value("#preset-select") == preset_id
             assert page.locator(".metric-series").count() >= 1, preset_id
+        # Four-route Superimposition: all four routes on one shared time axis.
+        page.select_option("#preset-select", "superimposition-four-routes")
+        page.wait_for_function("document.querySelector('#chart-title').textContent.includes('Four routes on one axis')")
+        wait_calc(page)
+        assert page.locator("#repeated-body tr[data-index]").count() == 5
+        assert page.locator(".metric-series").count() == 5
+        assert page.evaluate("Chart.getChart('chart-canvas').data.datasets.filter(d => d.role === 'line').length") == 5
+        notice_routes = page.locator("#route-notice [data-route-notice]").evaluate_all("els => els.map(e => e.dataset.routeNotice)")
+        assert {"injection", "gel", "patch", "oral", "sublingual"}.issubset(set(notice_routes))
+        assert "EXPLORATORY LOW CONFIDENCE" in page.inner_text('#route-notice [data-route-notice="sublingual"]')
         # disabled original joke is preserved as disabled option/card
         assert page.locator("#preset-select option:disabled").count() == 1
         assert page.locator("#preset-buttons [data-preset]:disabled").count() == 1
@@ -355,11 +396,16 @@ def main():
         single.on("pageerror", lambda e: errs.append(str(e)))
         single.goto(SINGLE, wait_until="load")
         wait_ready(single)
-        assert "No output here has been independently or externally validated. Not a dosing tool and not a prediction of an individual's blood test. Sublingual estradiol is not modelled." in " ".join(single.inner_text(".notice").split())
+        notice_text = " ".join(single.inner_text(".notice").split())
+        assert "No output here has been independently or externally validated. Not a dosing tool and not a prediction of an individual's blood test." in notice_text
+        assert "Sublingual estradiol is an exploratory low-confidence model anchored to one small single-dose study" in notice_text
+        assert "Sublingual estradiol is not modelled" not in notice_text
+        assert "Old presets" not in " ".join(single.inner_text(".route-tabs").split())
+        assert "Superimposition" in single.inner_text("#tab-legacy")
         assert single.locator("script[src]").count() == 0
         assert single.locator('link[rel="stylesheet"]').count() == 0
         assert single.inner_text("#metric-peak") == "476.9 pg/mL"
-        assert single.locator("#preset-select option").count() == 43
+        assert single.locator("#preset-select option").count() == 48
         assert single.locator("#repeated-body tr[data-index]").count() == 1
         single.click("#tab-oral")
         single.wait_for_function("document.querySelector('#chart-title').textContent.includes('Oral 4 mg/day')")
@@ -372,7 +418,7 @@ def main():
 
         # New UI provenance / validation notice assertions.
         legacy_cards = single.locator("#preset-buttons .preset-card")
-        assert legacy_cards.count() == 30
+        assert legacy_cards.count() == 31
         for i in range(legacy_cards.count()):
             assert "third-party model" in legacy_cards.nth(i).inner_text()
         assert single.locator("#route-notice [data-route-notice]").count() >= 1
@@ -434,7 +480,7 @@ def main():
 
         assert not errs, errs
         browser.close()
-    print("PASS: table UI, everyday hours, mixed custom rows, all 29 old presets, standalone build")
+    print("PASS: table UI, everyday hours, mixed custom rows, sublingual route, all 30 enabled Superimposition-group presets, four-route superimposition, standalone build")
 
 
 if __name__ == "__main__":

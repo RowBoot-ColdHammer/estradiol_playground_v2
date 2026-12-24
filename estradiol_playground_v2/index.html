@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Educational estradiol pharmacokinetics playground using corrected v2 injection, transdermal and oral models with Chart.js.">
+  <meta name="description" content="Educational estradiol pharmacokinetics playground using corrected v2 injection, transdermal and oral models plus an exploratory low-confidence sublingual model, with Chart.js.">
   <title>estradiol-playground — v2 unified</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./assets/chart.umd.min.js" defer></script>
@@ -22,7 +22,7 @@
         <div class="brand-mark" aria-hidden="true">E₂</div>
         <div>
           <h1>estradiol-playground <span class="version">v2 unified</span></h1>
-          <p>estradiol pharmacokinetics playground · injections, transdermal &amp; oral</p>
+          <p>estradiol pharmacokinetics playground · injections, transdermal, oral &amp; exploratory sublingual</p>
         </div>
       </div>
       <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch colour theme" title="Switch colour theme">◐</button>
@@ -31,7 +31,7 @@
     <section class="notice" aria-label="Important limitations">
       <strong>LOW CONFIDENCE · EDUCATIONAL MODEL ESTIMATE · NOT MEDICAL ADVICE.</strong>
       These are exploratory pharmacokinetic models, not a dosing recommendation or a prediction for an individual.
-      <span class="notice-validation">No output here has been independently or externally validated. Not a dosing tool and not a prediction of an individual's blood test. Sublingual estradiol is not modelled.</span>
+      <span class="notice-validation">No output here has been independently or externally validated. Not a dosing tool and not a prediction of an individual's blood test. Sublingual estradiol is an exploratory low-confidence model anchored to one small single-dose study; its repeated-dose/steady-state views are experimental assumptions, not validated steady state.</span>
       The shaded band is parameter uncertainty (deliberately wide, not a calibrated confidence interval).
       Serum E₂ is exogenous E₂ above zero; no endogenous baseline is added.
     </section>
@@ -46,8 +46,11 @@
       <button type="button" class="route-tab" id="tab-oral" role="tab" aria-selected="false" aria-controls="chart-panel" data-route="oral">
         <span class="dot dot-oral" aria-hidden="true"></span> Oral
       </button>
+      <button type="button" class="route-tab" id="tab-sublingual" role="tab" aria-selected="false" aria-controls="chart-panel" data-route="sublingual">
+        <span class="dot dot-sublingual" aria-hidden="true"></span> Sublingual
+      </button>
       <button type="button" class="route-tab" id="tab-legacy" role="tab" aria-selected="false" aria-controls="chart-panel" data-route="legacy">
-        <span class="dot dot-legacy" aria-hidden="true"></span> Old presets
+        <span class="dot dot-legacy" aria-hidden="true"></span> Superimposition
       </button>
     </nav>
 
@@ -111,7 +114,7 @@
         <h3>Explicitly unavailable</h3>
         <ul>
           <li><strong>INJ-EV-M0</strong> is structural only: <code>k_rel</code>, <code>k_e</code> and <code>V_app</code> are unresolved, so no numerical prediction is permitted.</li>
-          <li><strong>SL-M0</strong> is a structural placeholder only: all kinetic parameters are unresolved, and sublingual remains outside the unified calculator.</li>
+          <li><strong>SL-M0</strong> remains the earlier structural placeholder (kinetic parameters unresolved). The separate exploratory low-confidence <strong>SL-BATEMAN-X0</strong> model is exposed only in the main <em>Sublingual</em> tab; it is not a reference-mode model, is not validated, and repeated-dose views are experimental assumptions.</li>
           <li><strong>Gel, spray, emulsion, reservoir and combination patches</strong> are not covered by these prototypes.</li>
         </ul>
       </div>
@@ -286,8 +289,11 @@
               confidence intervals and are not predictions for an individual.
             </p>
             <p>
-              <strong>Sublingual estradiol is not simulated:</strong> the corrected v2 package does not
-              supply a sublingual PK model, and the oral model must not be repurposed as one.
+              <strong>Sublingual estradiol is simulated only as an exploratory low-confidence model</strong>
+              anchored to one small single-dose study (Doll 2022; accepted evidence abstract-only). Its
+              repeated-dose/steady-state views are experimental linear superpositions, not an
+              evidence-supported steady state, and no absolute bioavailability or volume is identified.
+              Oral parameters are not repurposed as sublingual parameters.
             </p>
           </div>
         </div>
@@ -297,8 +303,8 @@
     <footer>
       <p>
         Structure adapted from the saved estradiol-playground page. Calculations use the corrected
-        <code>estradiol_v2_2026</code> injection, transdermal and oral models; charts use Chart.js.
-        Educational and research use only.
+        <code>estradiol_v2_2026</code> injection, transdermal and oral models plus the exploratory
+        low-confidence sublingual model; charts use Chart.js. Educational and research use only.
       </p>
     </footer>
   </main>

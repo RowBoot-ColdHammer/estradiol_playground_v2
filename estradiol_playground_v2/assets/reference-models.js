@@ -186,7 +186,7 @@
     if (r.model_id === "ORAL-M0") return simulateOral(r);
     if (r.model_id === "TRANS-PATCH-M0") return simulateTransdermalPatch(r);
     if (r.model_id === "INJ-EV-M0") throw new Error("INJ-EV-M0: structural spec only; k_rel, k_e, V_app unresolved; no numerical prediction permitted");
-    if (r.model_id === "SL-M0") throw new Error("SL-M0: structural placeholder only; all kinetic parameters unresolved; sublingual remains outside unified calculator until explicit owner request");
+    if (r.model_id === "SL-M0") throw new Error("SL-M0: structural placeholder only; all kinetic parameters unresolved. The exploratory low-confidence SL-BATEMAN-X0 model is exposed only in the main Sublingual tab, not in this reference adapter");
     throw new Error("Unknown model_id: " + String(r.model_id) + "; supported: ORAL-M0, TRANS-PATCH-M0");
   }
 

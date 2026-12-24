@@ -82,7 +82,7 @@ def check_default(chrome: str, path: Path, label: str) -> None:
         "167.9 pg/mL",
         "reference-mode-panel",
         "reference-output",
-        "Sublingual estradiol is not modelled.",
+        "Sublingual estradiol is an exploratory low-confidence model anchored to one small single-dose study",
     ], label)
     assert is_hidden(dom, "reference-mode-panel"), f"{label}: panel must be closed by default"
     assert is_hidden(dom, "reference-output"), f"{label}: output must be hidden before opt-in"

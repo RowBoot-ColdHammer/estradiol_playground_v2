@@ -6008,5 +6008,175 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
     "hidden": false,
     "showMenstrual": false,
     "showTargetRange": false
+  },
+  {
+    "id": "sl_1mg_single",
+    "group": "sublingual",
+    "label": "Sublingual 1 mg single dose (exploratory)",
+    "detail": "1 mg E2 single dose · Doll 2022 Cmax/Tmax/AUC-ratio anchor · LOW CONFIDENCE",
+    "windowDays": 1,
+    "repeatedDoses": [],
+    "customDoses": {
+      "showCurve": true,
+      "showBand": true,
+      "timeMode": "absolute",
+      "entries": [
+        {
+          "model": "sublingual",
+          "dose": 1,
+          "time": 24,
+          "timeUnit": "hours",
+          "days": 1
+        }
+      ]
+    },
+    "source": "new v2 route preset",
+    "disabled": false,
+    "hidden": false,
+    "showMenstrual": false,
+    "showTargetRange": false
+  },
+  {
+    "id": "sl_1mg_q24",
+    "group": "sublingual",
+    "label": "Sublingual 1 mg every 24 h (experimental)",
+    "detail": "Experimental repeated-dose superposition · not a validated steady state",
+    "windowDays": 2,
+    "repeatedDoses": [
+      {
+        "model": "sublingual",
+        "dose": 1,
+        "every": 24,
+        "everyUnit": "hours",
+        "showCurve": true,
+        "showBand": true
+      }
+    ],
+    "customDoses": {
+      "showCurve": true,
+      "showBand": true,
+      "timeMode": "absolute",
+      "entries": []
+    },
+    "source": "new v2 route preset",
+    "disabled": false,
+    "hidden": false,
+    "showMenstrual": false,
+    "showTargetRange": false
+  },
+  {
+    "id": "sl_1mg_q12",
+    "group": "sublingual",
+    "label": "Sublingual 1 mg every 12 h (experimental)",
+    "detail": "Experimental repeated-dose superposition · not a validated steady state",
+    "windowDays": 2,
+    "repeatedDoses": [
+      {
+        "model": "sublingual",
+        "dose": 1,
+        "every": 12,
+        "everyUnit": "hours",
+        "showCurve": true,
+        "showBand": true
+      }
+    ],
+    "customDoses": {
+      "showCurve": true,
+      "showBand": true,
+      "timeMode": "absolute",
+      "entries": []
+    },
+    "source": "new v2 route preset",
+    "disabled": false,
+    "hidden": false,
+    "showMenstrual": false,
+    "showTargetRange": false
+  },
+  {
+    "id": "sl_0_5mg_single",
+    "group": "sublingual",
+    "label": "Sublingual 0.5 mg single dose (assumption)",
+    "detail": "Linear 0.5x scaling of the 1 mg exploratory anchor · not measured",
+    "windowDays": 1,
+    "repeatedDoses": [],
+    "customDoses": {
+      "showCurve": true,
+      "showBand": true,
+      "timeMode": "absolute",
+      "entries": [
+        {
+          "model": "sublingual",
+          "dose": 0.5,
+          "time": 24,
+          "timeUnit": "hours",
+          "days": 1
+        }
+      ]
+    },
+    "source": "new v2 route preset",
+    "disabled": false,
+    "hidden": false,
+    "showMenstrual": false,
+    "showTargetRange": false
+  },
+  {
+    "id": "superimposition-four-routes",
+    "group": "superimposition",
+    "label": "Four routes on one axis (simulation example)",
+    "detail": "EV 6 mg weekly · gel 0.75 mg daily · patch tw 50 mcg/day · oral 2 mg q12h · sublingual 1 mg q12h (experimental)",
+    "windowDays": 56,
+    "repeatedDoses": [
+      {
+        "model": "EV",
+        "dose": 6,
+        "every": 7,
+        "everyUnit": "days",
+        "showCurve": true,
+        "showBand": true
+      },
+      {
+        "model": "gel",
+        "dose": 0.75,
+        "every": 24,
+        "everyUnit": "hours",
+        "showCurve": true,
+        "showBand": true
+      },
+      {
+        "model": "tw",
+        "dose": 50,
+        "every": 3.5,
+        "everyUnit": "days",
+        "showCurve": true,
+        "showBand": true
+      },
+      {
+        "model": "oral",
+        "dose": 2,
+        "every": 12,
+        "everyUnit": "hours",
+        "showCurve": true,
+        "showBand": true
+      },
+      {
+        "model": "sublingual",
+        "dose": 1,
+        "every": 12,
+        "everyUnit": "hours",
+        "showCurve": true,
+        "showBand": true
+      }
+    ],
+    "customDoses": {
+      "showCurve": true,
+      "showBand": true,
+      "timeMode": "absolute",
+      "entries": []
+    },
+    "source": "new v2 route preset",
+    "disabled": false,
+    "hidden": false,
+    "showMenstrual": false,
+    "showTargetRange": false
   }
 ];

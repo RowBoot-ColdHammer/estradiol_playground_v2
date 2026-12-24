@@ -95,12 +95,16 @@ test("provenance paths resolve in the repository and all pinned hashes match rea
   assert.equal(patch.provenance.unified_spec_file, "researches/common/model_program/specs/unified/model_spec_v0.1.json");
 });
 
-test("production assets are untouched and remain demonstrably non-equivalent", () => {
+test("production assets match the four-route integration hashes and remain demonstrably non-equivalent", () => {
+  // Pinned hashes updated for the owner-approved 2026-12-24 four-route
+  // integration (exploratory sublingual route + Superimposition label). The
+  // reference adapters are still separate from the production engine and the
+  // ORAL-M0 / TRANS-PATCH-M0 non-equivalence checks below are unchanged.
   const pinned = {
-    "assets/engine.js": "9b3213db6d212fadd77fbd380adc1466220ab03816849707f71fd5cbeff0e9d3",
-    "assets/model-data.js": "7fa2e3d35773dbf195ad707444f077db50eecae53f63b64892d4fd153b29f365",
-    "assets/preset-library.js": "2a236c6ac8c67c7a23a3b92b03d586679a5b9c910283d8d725706038a4e84e7e",
-    "app.js": "0bc8866fb6bb77f26f20f332aa93c13da693459258fe301d265d40d3c024a7c5",
+    "assets/engine.js": "8943c6cf43830829e16a03d3c881392d35a485d3157db5e0da56bea54a51e9b2",
+    "assets/model-data.js": "edfa704f8eeacb3af55cd0ad55024e1280e8152235f1bcd272b737d1c16a4bff",
+    "assets/preset-library.js": "c97feb001cb8db3f1a6478a35e1474bcb426c0f85434d72f99ffd92c8f72a8bc",
+    "app.js": "553e12dcb44824ab17a6c478faca7a585f6c540f602233514a9d3e01bad1f852",
   };
   for (const [relative, digest] of Object.entries(pinned)) {
     assert.equal(sha256(path.join(root, relative)), digest, relative);

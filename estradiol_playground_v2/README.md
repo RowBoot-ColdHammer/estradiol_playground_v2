@@ -27,9 +27,14 @@ preset inputs and UI conventions were reused, never its PK outputs.
      3-compartment model, skin/serum persistence) and gel (3-compartment
      linear fit, 2000 wide draws);
    - saturable oral E2 (Bateman single-dose shape, periodic accumulation,
-     2000 wide draws).
+     2000 wide draws);
+   - **exploratory low-confidence sublingual** `SL-BATEMAN-X0` (Bateman anchor
+     to one small single-dose study; 52-point anchor assumption grid; not a
+     validated steady-state model). Only the 1 mg single-dose curve is an
+     evidence-anchored exploratory curve; repeated-dose sublingual views are
+     experimental linear superpositions.
 2. **Old table interface restored:** the old two-panel input is back:
-   in the **Old presets** tab the two panels sit **side by side** like the
+   in the **Superimposition** tab the two panels sit **side by side** like the
    original screenshot — repeated doses on the left, custom doses on the right
    — while the preset-card library is hidden there so the editor is immediately
    below the chart controls. On narrow screens (<980 px) the panels stack; the
@@ -98,7 +103,7 @@ preset inputs and UI conventions were reused, never its PK outputs.
 ## Presets: all old projects converted to the new format
 
 - **26 enabled visible old playground presets**, original order and labels,
-  are present in the **Old presets** tab:
+  are present in the **Superimposition** tab:
   Ester monotherapies comparison; EEn 7/10-day, EV 4-day, EC 7-day,
   EUn 14/30-day; patch monotherapies; EV→EEn; six missed/corrected/preempt
   regimens; four loading-dose monotherapies; EV→EEn loading; four WPATH
@@ -113,6 +118,13 @@ preset inputs and UI conventions were reused, never its PK outputs.
   in their route groups. The oral 6 mg/day preset is explicitly three evenly
   spaced 2 mg doses every 8 h.
 - New starter presets: EV 4/6/8 mg weekly, patch 100 mcg/day variants.
+- **Sublingual presets (4):** 1 mg single dose (exploratory), 0.5 mg single dose
+  (linear scaling assumption), 1 mg every 24 h and 1 mg every 12 h (experimental
+  repeated-dose superpositions; not validated steady state). The route tab opens
+  on the single-dose exploratory preset.
+- **Superimposition example (1):** a five-curve four-route simulation example
+  (EV, gel, twice-weekly patch, oral and sublingual) on one shared time axis;
+  simulation example only, not a regimen recommendation.
 
 ### New normalized preset format
 
@@ -140,8 +152,8 @@ preset inputs and UI conventions were reused, never its PK outputs.
 an older saved entry omitted it) and absent for injection rows.
 
 Model ids are unified (`EB`, `EV`, `EEn`, `EC`, `EUn`, `EUn casubq`, `tw`, `ow`,
-`gel`, `oral`). All **44** library entries (29 old playground incl. disabled +
-3 washout + 12 new) are generated into
+`gel`, `oral`, `sublingual`). All **49** library entries (29 old playground incl. disabled +
+3 washout + 12 earlier new + 4 sublingual + 1 four-route Superimposition example) are generated into
 [`assets/preset-library.js`](assets/preset-library.js).
 
 **Old format retained as a comment:** the complete original
@@ -206,7 +218,7 @@ hours/days everyday repetition, add/delete/clear, custom oral/gel mixing,
 non-injection bordered duration lines (12 h × 7 d = 14 doses; 8 h × 7 d = 21;
 12 h × 8 d = 16), sequential mixed phases (EEn q7 d ×2 then oral q12 h ×10 d:
 tablets start day 14, 20 tablet doses / 22 total, auto window 50.5 d),
-absolute/interval mode, all 29 enabled old presets, disabled original preset,
+absolute/interval mode, all 30 enabled Superimposition-group presets, disabled original preset,
 Chart.js shared-grid datasets and hover crosshair, menstrual overlay, units,
 band/log, theme, mobile width and
 the standalone single-file build.
@@ -220,6 +232,13 @@ the standalone single-file build.
 - Oral is a saturable summary-statistic fit; gel is a compromise fit; patch tw
   underestimates some labels. Wide bands are deliberately inflated, not
   calibrated confidence intervals.
+- Sublingual is an exploratory low-confidence model anchored to one small
+  single-dose study (Doll 2022; accepted rows abstract-only, n=10). Only the
+  1 mg single-dose curve is an evidence-anchored exploratory curve; repeated-dose
+  and alternate-dose sublingual views are experimental assumptions. Its band is
+  a 52-point anchor assumption-sensitivity envelope, not a confidence interval.
+- `Superimposition` adds exogenous concentration increments across routes on
+  one shared time axis under linear superposition; it models no interaction.
 - Output is exogenous serum E2 above zero; no endogenous baseline,
   between-person variance, drug interactions, antiandrogens, food, application
   site, washing, sunscreen or assay effects are modelled.
@@ -235,23 +254,25 @@ The calculator also exposes a separate, non-default **Reference/test mode** for 
 - Every result shows `PLACEHOLDER ONLY — NOT VALIDATED`, low-confidence limits, returned warnings, scoped time-course samples and repository-relative spec/v4 provenance hashes. Patch `Cmax`/`Tmax` fluctuation are shown as not predicted (the constant-input model is flat at steady state).
 - **INJ-EV-M0** (unresolved `k_rel`, `k_e`, `V_app`) and **SL-M0** (all kinetic parameters unresolved) are explicitly unavailable. Gel, spray, emulsion, reservoir and combination patches are not covered. There are no uncertainty bands, dosing recommendations or claims of clinical/external validation.
 - Implementation: `assets/reference-models.js` (standalone namespace `EstradiolReferenceModels`) and `reference-mode.js` (opt-in controller). The canonical evidence/spec package is under `researches/common/model_program/`; it links to and does not replace the canonical literature-audit archive.
-- Production assets `assets/engine.js`, `assets/model-data.js`, `assets/preset-library.js` and `app.js` are unchanged by this addition; the existing tests and default displayed results remain the baseline.
+- Reference mode remains separate and does not alter the production computation. The 2026-12-24 four-route program separately extended `assets/engine.js`, `assets/model-data.js`, `assets/preset-library.js` and `app.js` with the exploratory sublingual route and the `Superimposition` label; default injection/transdermal/oral numerical baselines remain unchanged.
 
 ## File inventory
 
 | File | Purpose |
 |---|---|
 | `index.html`, `styles.css`, `app.js` | Source page: old table editor + Chart.js |
-| `assets/engine.js` | Pure v2 formulas: single, periodic steady, transdermal, oral, mixed custom |
-| `assets/model-data.js` | Generated v2 parameters, posterior draws, menstrual reference data |
-| `assets/preset-library.js` | 44 normalized presets + original old format in comment |
+| `assets/engine.js` | Pure v2 formulas: single, periodic steady, transdermal, oral, exploratory sublingual, mixed custom |
+| `assets/model-data.js` | Generated v2 parameters, posterior draws, menstrual reference data, and the exploratory 52-point sublingual anchor grid |
+| `assets/preset-library.js` | 49 normalized presets + original old format in comment |
 | `assets/chart.umd.min.js` | Vendored Chart.js 4.4.1 |
 | `assets/reference-models.js` | Separate `EstradiolReferenceModels` placeholder module (ORAL-M0, TRANS-PATCH-M0 only; no production side effects) |
 | `reference-mode.js` | Opt-in reference/test panel controller; closed by default |
 | `build_model_data.py` | Regenerate model data from frozen v2 package |
 | `build_legacy_presets.mjs` | Convert all old presets and keep old format as comment |
 | `build_single.py` | Inline everything into portable HTML |
-| `tests/engine.test.mjs`, `tests/ui_smoke.py` | Calculation + full browser regression (existing baseline) |
+| `tests/engine.test.mjs`, `tests/ui_smoke.py` | Calculation + full browser regression (existing baseline plus sublingual/Superimposition checks) |
+| `tests/four_route_suite_parity.mjs` | Stage 5 parity of integrated calculator against the frozen Stage 4 four-route suite (27 production scenarios) |
+| `FOUR_ROUTE_INTEGRATION_LOG.md` | Stage 5 integration differences, validation evidence and the 0.25 h sublingual custom-grid fix |
 | `tests/reference_models.test.mjs`, `tests/fixtures/reference_python_fixtures.json` | JS/Python contract, provenance hash, blocking and non-equivalence checks |
 | `tests/reference_mode_smoke.py` | Standard-library headless-Chrome smoke for source and portable opt-in mode |
 | `previews/` | Final light/dark/mobile/route/old-preset screenshots |

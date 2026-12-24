@@ -16,11 +16,12 @@
   const $ = (id) => document.getElementById(id);
   const PRESET_BY_ID = new Map(LIBRARY.map((p) => [p.id, p]));
 
-  const TAB_LABELS = { injection: "Injections", transdermal: "Transdermal", oral: "Oral", legacy: "Old presets" };
+  const TAB_LABELS = { injection: "Injections", transdermal: "Transdermal", oral: "Oral", sublingual: "Sublingual", legacy: "Superimposition" };
   const ROUTE_DEFAULT = {
     injection: "ev-6-weekly",
     transdermal: "gel_1pump_midday",
     oral: "4mg_2x2",
+    sublingual: "sl_1mg_single",
     legacy: "ester-monotherapies",
   };
   const STEADY_COLORS = ["--eb", "--ec", "--een", "--eun", "--casubq", "--ev"];
@@ -29,6 +30,8 @@
     injection: { label: "Injections — new v2 dose presets", tabs: ["injection"] },
     transdermal: { label: "Transdermal — old v2 presets + dose variants", tabs: ["transdermal"] },
     oral: { label: "Oral — old v2 presets", tabs: ["oral"] },
+    sublingual: { label: "Sublingual — exploratory single-dose anchor + experimental repeated views", tabs: ["sublingual"] },
+    superimposition: { label: "Four-route superimposition examples", tabs: ["legacy"] },
     "old-playground": { label: "Old playground presets — normalized format, v2 calculation", tabs: ["legacy"] },
     "old-washout": { label: "Old washout presets — normalized format, v2 calculation", tabs: ["legacy"] },
   };
@@ -36,6 +39,7 @@
     EB: "EB — benzoate", EV: "EV — valerate", EEn: "EEn — enanthate",
     EC: "EC — cypionate", EUn: "EUn — undecylate", "EUn casubq": "EUn casubq — castor SC",
     tw: "tw — patch twice/wk", ow: "ow — patch once/wk", gel: "gel — gel E2", oral: "oral — oral E2",
+    sublingual: "sublingual — exploratory Bateman model",
   };
   const MODEL_CHOICES = [
     ...DATA.injectable.models.map((m) => ({ id: m.id, label: MODEL_SHORT[m.id] })),
@@ -43,6 +47,7 @@
     { id: "ow", label: MODEL_SHORT.ow },
     { id: "gel", label: MODEL_SHORT.gel },
     { id: "oral", label: MODEL_SHORT.oral },
+    { id: "sublingual", label: MODEL_SHORT.sublingual },
   ];
   const MODEL_DEFAULTS = {
     EB: { dose: 4, every: 7, everyUnit: "days", customTime: 4, customUnit: "days" },
@@ -55,13 +60,15 @@
     ow: { dose: 50, every: 7, everyUnit: "days", customTime: 7, customUnit: "days", customDays: 7 },
     gel: { dose: 0.75, every: 24, everyUnit: "hours", customTime: 12, customUnit: "hours", customDays: 7 },
     oral: { dose: 2, every: 12, everyUnit: "hours", customTime: 12, customUnit: "hours", customDays: 7 },
+    sublingual: { dose: 1, every: 24, everyUnit: "hours", customTime: 12, customUnit: "hours", customDays: 2 },
   };
-  const ROUTE_NOTICE_ORDER = ["injection", "patch", "gel", "oral"];
+  const ROUTE_NOTICE_ORDER = ["injection", "patch", "gel", "oral", "sublingual"];
   const ROUTE_NOTICE_FALLBACK = {
     injection: "Third-party model (estrannaise.js snapshot), not refit in this project. Provenance unverified, low confidence.",
     patch: "Third-party model (estrannaise.js snapshot), not refit in this project. Provenance incomplete; post-removal behaviour is unvalidated.",
     gel: "Fitted in this project to published summary statistics. Low confidence.",
     oral: "Fitted in this project to 33 published summary observations. Bands reflect uncertainty of that fit, not between-person variability.",
+    sublingual: "EXPLORATORY LOW CONFIDENCE: anchored to one small single-dose study (Doll 2022). Repeated-dose sublingual views are experimental, assumption-only superpositions, not validated steady state.",
   };
   const NOTICE_WARNING_CACHE = new Map();
 
@@ -105,7 +112,10 @@
   }
   function unitFactor() { return state.units === "pmol/L" ? E.PMOL_PER_PG : 1; }
   function unitLabel() { return state.units === "ng/L" ? "ng/L" : state.units; }
-  function tabForPreset(rec) { return rec.group === "old-playground" || rec.group === "old-washout" ? "legacy" : rec.group; }
+  function tabForPreset(rec) {
+    return rec.group === "old-playground" || rec.group === "old-washout" || rec.group === "superimposition"
+      ? "legacy" : rec.group;
+  }
   function toDays(value, unit) { return unit === "hours" ? value / 24 : value; }
   function displayModel(modelId) {
     const info = E.getModelInfo(modelId);
@@ -113,6 +123,7 @@
     if (modelId === "tw" || modelId === "ow") return "patch " + modelId;
     if (modelId === "gel") return "gel E2";
     if (modelId === "oral") return "oral E2";
+    if (modelId === "sublingual") return "sublingual E2 (exploratory)";
     return modelId;
   }
   function modelOptions(selected) {
@@ -135,6 +146,7 @@
     const tags = [];
     if (routes.has("oral") || routes.has("gel")) tags.push("fitted here");
     if (routes.has("injection") || routes.has("patch")) tags.push("third-party model");
+    if (routes.has("sublingual")) tags.push("exploratory low-confidence model");
     return tags;
   }
   function presetTagsHtml(rec) {
@@ -162,6 +174,8 @@
         });
       } else if (info.route === "oral") {
         curve = E.oralCurve({ doseMgE2: 2, intervalDays: 0.5, horizonDays: 1, bandSamples: 1 });
+      } else if (info.route === "sublingual") {
+        curve = E.sublingualCurve({ doseMgE2: 1, horizonDays: 1 });
       }
       warning = Array.isArray(curve && curve.warnings)
         ? (curve.warnings.find((item) => typeof item === "string" && item.startsWith("LOW CONFIDENCE")) || "")
@@ -283,6 +297,8 @@
     });
     $("preset-hint").textContent = state.activeGroup === "legacy"
       ? "all old projects converted to the new table format · v2 calculation"
+      : state.activeGroup === "sublingual"
+        ? "exploratory low-confidence examples · repeated views are experimental, not validated steady state"
       : "student examples from the corrected v2 models";
   }
 
@@ -559,6 +575,7 @@
   function defaultModelForTab() {
     if (state.activeGroup === "transdermal") return "gel";
     if (state.activeGroup === "oral") return "oral";
+    if (state.activeGroup === "sublingual") return "sublingual";
     return "EV";
   }
   function addRepeatedRow() {
@@ -618,8 +635,13 @@
       const hasInjection = custom.some((row) => isInjectionModel(row.model));
       const mixed = hasInjection && hasNonInjection;
       const modelNames = [...new Set(custom.map((row) => displayModel(row.model)))].join(", ");
+      // The sublingual Bateman peak is around 1 h; a 3 h custom-row grid would
+      // miss it (documented Stage 5 integration issue). Use the standalone
+      // sublingual step (0.25 h) whenever a custom course contains sublingual.
+      const hasSublingualCustom = custom.some((row) => row.model === "sublingual");
+      const customStepDays = hasSublingualCustom ? 0.25 / 24 : (horizon > 240 ? 0.25 : 0.125);
       const raw = E.scheduleCurve({
-        events, horizonDays: horizon, stepDays: horizon > 240 ? 0.25 : 0.125,
+        events, horizonDays: horizon, stepDays: customStepDays,
         bandSamples: 96, colorVar: "--ev", allowBand: state.customShowBand,
         label: "custom course · " + events.length + " dose" + (events.length === 1 ? "" : "s"),
       });
@@ -631,9 +653,9 @@
         modelLabel: modelNames,
         doseText: events.length + " scheduled dose" + (events.length === 1 ? "" : "s"),
         scheduleText: mixed
-          ? "finite course · sequential phases in table order (each injection consumes its interval; oral/gel/patch consumes its stated days)"
+          ? "finite course · sequential phases in table order (each injection consumes its interval; oral/gel/patch/sublingual consumes its stated days)"
           : hasNonInjection
-            ? "finite course · oral/gel/patch rows repeat sequentially for their stated days"
+            ? "finite course · oral/gel/patch/sublingual rows repeat sequentially for their stated days"
           : "finite course · " + (state.customMode === "intervals"
             ? "interval mode (first time ignored, later gaps cumulative, hours converted per row)"
             : "absolute day mode (row times from day 0, hours converted)"),
@@ -643,26 +665,32 @@
     if (!series.length) throw new Error("Add at least one valid row with dose and time, and keep a curve or band visible.");
     const rec = state.presetId ? PRESET_BY_ID.get(state.presetId) : null;
     const title = rec ? rec.label : "Custom schedule";
-    const subtitle = (rec ? (rec.group.startsWith("old-") ? "Old project preset" : "v2 preset") : "Edited table") +
+    const subtitleKind = rec
+      ? (rec.group.startsWith("old-") ? "Old project preset"
+        : rec.group === "sublingual" ? "Exploratory low-confidence sublingual preset"
+        : rec.group === "superimposition" ? "Four-route simulation preset" : "v2 preset")
+      : "Edited table";
+    const subtitle = subtitleKind +
       " · " + series.length + " visible curve" + (series.length === 1 ? "" : "s") +
       " · " + repeated.length + " steady-state row" + (repeated.length === 1 ? "" : "s") +
       " + " + (custom.length ? expandCustomEvents(custom).length : 0) + " custom dose" + ((custom.length ? expandCustomEvents(custom).length : 0) === 1 ? "" : "s") +
       " · " + (state.windowMode === "auto" ? "auto " : "") + "window 0–" + fmt(horizon, 1) + " days";
     const warnings = [
       "Repeated-dose rows use periodic steady-state solutions from the corrected v2 models; custom rows use finite linear superposition with the same v2 models.",
-      "When a custom table contains oral/gel/patch rows, rows are applied as sequential non-overlapping phases in table order: an injection row consumes its interval and a non-injection row repeats through its entered days before the next row starts. Non-injection dose count = ceil(duration / interval).",
+      "When a custom table contains oral/gel/patch/sublingual rows, rows are applied as sequential non-overlapping phases in table order: an injection row consumes its interval and a non-injection row repeats through its entered days before the next row starts. Non-injection dose count = ceil(duration / interval).",
       "LOW CONFIDENCE / exploratory educational models only: not medical advice, not a dosing tool, and not a validated individual prediction.",
-      "Bands use 96–400 posterior draws depending on the model and are deliberately wide parameter/setting uncertainty, not calibrated confidence intervals.",
+      "Bands are 5–95% model envelopes over stored parameter draws or the sublingual 52-point anchor assumption grid; they are not calibrated confidence intervals.",
     ];
     const modelsUsed = new Set([...repeated.map((r) => r.model), ...custom.map((r) => r.model)]);
     if (modelsUsed.has("EUn casubq")) warnings.push("EUn casubq is the v2 castor-oil subcutaneous ester model (313 draws), not interchangeable with IM EUn.");
+    if (modelsUsed.has("sublingual")) warnings.push("SUBLINGUAL IS EXPLORATORY LOW CONFIDENCE: anchored to one small single-dose study (Doll 2022); repeated-dose/steady-state sublingual rows are experimental linear superpositions, not an evidence-supported steady state. Its band is a 52-point anchor assumption-sensitivity envelope, not a confidence interval.");
     if (state.showMenstrual) warnings.push("Menstrual-cycle reference: dashed median and 5–95% band are linearly interpolated from stored daily reference values and repeated every 28 days.");
     if (rec && rec.group === "old-washout") warnings.push("Old washout preset: horizontal axis is time since first dose; the original 240-day follow-up after the last scheduled dose is included.");
     if (rec && rec.showMenstrual) warnings.push("Old menstrual-cycle timed preset retained as a historical comparison example, not a recommended regimen.");
     return {
       title, subtitle, series, horizonDays: horizon, isOld: Boolean(rec && rec.group.startsWith("old-")),
       methodTitle: "Calculation: " + title,
-      methodText: "Repeated rows are evaluated with the v2 periodic steady-state models (injection closed form, gel analytic 3-compartment, patch bolus/removal after a long periodic pre-roll, oral periodic solution). Custom rows are finite schedules summed linearly event-by-event; patches use their bolus-then-removal curve. Mixed custom tables run in table order as sequential phases, so oral/gel/patch repetition starts after the preceding row's interval/duration and does not overlap the earlier regimen window.",
+      methodText: "Repeated rows are evaluated with the v2 periodic steady-state models (injection closed form, gel analytic 3-compartment, patch bolus/removal after a long periodic pre-roll, oral periodic solution). The exploratory sublingual repeated view is an experimental linear superposition, not an evidence-supported steady state. Custom rows are finite schedules summed linearly event-by-event; patches use their bolus-then-removal curve. Mixed custom tables run in table order as sequential phases, so oral/gel/patch/sublingual repetition starts after the preceding row's interval/duration and does not overlap the earlier regimen window.",
       warnings,
       metricNote: "Point-estimate summaries: steady-state rows use the final plotted cycle; the finite custom course uses the whole window. These are model summaries, not target ranges or prediction intervals.",
     };
@@ -736,7 +764,7 @@
     $("chart-note").textContent = !state.showBand
       ? "Solid lines = point estimates · uncertainty bands hidden. Hover or tap to inspect."
       : banded.length
-        ? "Solid lines = model estimates · shaded areas = 5–95% bands across posterior draws (" + banded.map((s) => s.bandSamples).join(", ") + "). Hover or tap to inspect."
+        ? "Solid lines = model estimates · shaded areas = 5–95% model envelopes (parameter draws; sublingual uses its 52-point anchor grid; not confidence intervals) · draws (" + banded.map((s) => s.bandSamples).join(", ") + "). Hover or tap to inspect."
         : "Solid lines = point estimates · no uncertainty band is enabled for the visible rows. Hover or tap to inspect.";
     $("chart-meta").textContent = "v2 engine · old-style dose tables · exogenous E₂ above zero";
     $("result-line").textContent = result.subtitle;
@@ -1112,7 +1140,7 @@
       return true;
     } catch { return false; }
   }
-  const TABS_OK = ["injection", "transdermal", "oral", "legacy"];
+  const TABS_OK = ["injection", "transdermal", "oral", "sublingual", "legacy"];
 
   function bindEvents() {
     for (const btn of document.querySelectorAll(".route-tab")) {
