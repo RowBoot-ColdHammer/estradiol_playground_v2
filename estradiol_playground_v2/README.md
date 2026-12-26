@@ -275,5 +275,4 @@ The calculator also exposes a separate, non-default **Reference/test mode** for 
 | `FOUR_ROUTE_INTEGRATION_LOG.md` | Stage 5 integration differences, validation evidence and the 0.25 h sublingual custom-grid fix |
 | `tests/reference_models.test.mjs`, `tests/fixtures/reference_python_fixtures.json` | JS/Python contract, provenance hash, blocking and non-equivalence checks |
 | `tests/reference_mode_smoke.py` | Standard-library headless-Chrome smoke for source and portable opt-in mode |
-| `previews/` | Final light/dark/mobile/route/old-preset screenshots |
 | `estradiol_playground_v2_unified.html` | Final portable build |
