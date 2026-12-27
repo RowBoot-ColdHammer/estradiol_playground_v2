@@ -8,8 +8,8 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(here, "..", "src");
-const repoRoot = path.resolve(root, "..", "..", "..");
+const root = path.resolve(here, "..", "sim", "src");
+const repoRoot = path.resolve(here, "..", "..", "..");
 const require = createRequire(import.meta.url);
 const R = require(path.join(root, "assets", "reference-models.js"));
 const fixtures = JSON.parse(fs.readFileSync(path.join(here, "fixtures", "reference_python_fixtures.json"), "utf8"));

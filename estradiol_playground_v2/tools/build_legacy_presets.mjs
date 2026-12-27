@@ -19,7 +19,7 @@ const source =
   process.argv[2] ||
   path.resolve(tools, "../../build_inputs/estrannaise.js/src/presets.js");
 const { Presets } = await import(pathToFileURL(source));
-const destination = path.resolve(tools, "../src/assets/preset-library.js");
+const destination = path.resolve(tools, "../sim/src/assets/preset-library.js");
 
 const MODEL_MAP = {
   "EB im": "EB", "EV im": "EV", "EEn im": "EEn", "EC im": "EC", "EUn im": "EUn",

@@ -10,8 +10,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = (ROOT / "src" / "index.html").resolve().as_uri()
-SINGLE = (ROOT / "build" / "estradiol_playground_v2_unified.html").resolve().as_uri()
+URL = (ROOT / "sim" / "index.html").resolve().as_uri()
+SINGLE = (ROOT / "sim" / "build" / "standalone-app.html").resolve().as_uri()
 
 
 def wait_ready(page):

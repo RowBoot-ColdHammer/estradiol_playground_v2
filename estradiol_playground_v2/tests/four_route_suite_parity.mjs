@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(here, "..");
-const sourceRoot = path.join(projectRoot, "src");
+const sourceRoot = path.join(projectRoot, "sim", "src");
 const repoRoot = path.resolve(projectRoot, "../..");
 const suite = path.join(repoRoot, "researches/common/model_program/four_route_simulation_20261224");
 

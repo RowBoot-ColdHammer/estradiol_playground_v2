@@ -17,7 +17,7 @@ SUBLINGUAL_MODELS = (
     PROJECT.parent.parent
     / "researches/common/model_program/four_route_simulation_20261224/models/models.json"
 )
-OUT = PROJECT / "src/assets/model-data.js"
+OUT = PROJECT / "sim/src/assets/model-data.js"
 
 
 def embedded_json(html_path: Path, name: str) -> dict:

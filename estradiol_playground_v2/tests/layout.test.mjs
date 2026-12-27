@@ -9,25 +9,27 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(here, "..");
 
 const requiredFiles = [
-  "src/index.html",
-  "src/app.js",
-  "src/styles.css",
-  "src/reference-mode.js",
-  "src/assets/chart.umd.min.js",
-  "src/assets/engine.js",
-  "src/assets/model-data.js",
-  "src/assets/preset-library.js",
-  "src/assets/reference-models.js",
+  "sim/index.html",
+  "sim/src/app.js",
+  "sim/src/styles.css",
+  "sim/src/reference-mode.js",
+  "sim/src/assets/chart.umd.min.js",
+  "sim/src/assets/engine.js",
+  "sim/src/assets/model-data.js",
+  "sim/src/assets/preset-library.js",
+  "sim/src/assets/reference-models.js",
   "tools/build_model_data.py",
   "tools/build_legacy_presets.mjs",
   "tools/build_single.py",
   "tests/layout.test.mjs",
-  "build/estradiol_playground_v2_unified.html",
+  "sim/build/standalone-app.html",
   "README.md",
   "FOUR_ROUTE_INTEGRATION_LOG.md",
 ];
 
 const retiredRootPaths = [
+  "src",
+  "build",
   "app.js",
   "index.html",
   "styles.css",
@@ -37,6 +39,11 @@ const retiredRootPaths = [
   "build_legacy_presets.mjs",
   "build_single.py",
   "estradiol_playground_v2_unified.html",
+  "sim/app.js",
+  "sim/styles.css",
+  "sim/reference-mode.js",
+  "sim/assets",
+  "sim/build/estradiol_playground_v2_unified.html",
 ];
 
 test("simulator sources, tools, tests and build output use the fixed Cargo-style layout", () => {

@@ -6,8 +6,9 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
 PROJECT = TOOLS.parent
-SRC = PROJECT / "src"
-OUT = PROJECT / "build" / "estradiol_playground_v2_unified.html"
+SIM = PROJECT / "sim"
+SRC = SIM / "src"
+OUT = SIM / "build" / "standalone-app.html"
 
 
 def inline(path: Path) -> str:
@@ -17,29 +18,29 @@ def inline(path: Path) -> str:
 
 
 def main() -> None:
-    html = (SRC / "index.html").read_text(encoding="utf-8")
+    html = (SIM / "index.html").read_text(encoding="utf-8")
     html = re.sub(
-        r'\s*<link rel="stylesheet" href="\./styles\.css">',
+        r'\s*<link rel="stylesheet" href="\./src/styles\.css">',
         "\n  <style>\n" + inline(SRC / "styles.css") + "\n  </style>",
         html,
         count=1,
     )
     for src, path in (
-        ("./assets/chart.umd.min.js", SRC / "assets/chart.umd.min.js"),
-        ("./assets/model-data.js", SRC / "assets/model-data.js"),
-        ("./assets/preset-library.js", SRC / "assets/preset-library.js"),
-        ("./assets/engine.js", SRC / "assets/engine.js"),
-        ("./app.js", SRC / "app.js"),
-        ("./assets/reference-models.js", SRC / "assets/reference-models.js"),
-        ("./reference-mode.js", SRC / "reference-mode.js"),
+        ("./src/assets/chart.umd.min.js", SRC / "assets/chart.umd.min.js"),
+        ("./src/assets/model-data.js", SRC / "assets/model-data.js"),
+        ("./src/assets/preset-library.js", SRC / "assets/preset-library.js"),
+        ("./src/assets/engine.js", SRC / "assets/engine.js"),
+        ("./src/app.js", SRC / "app.js"),
+        ("./src/assets/reference-models.js", SRC / "assets/reference-models.js"),
+        ("./src/reference-mode.js", SRC / "reference-mode.js"),
     ):
         html = html.replace(
             f'  <script src="{src}" defer></script>',
             "  <script>\n" + inline(path) + "\n  </script>",
             1,
         )
-    if re.search(r'<script src=|href="\./styles\.css"', html):
-        missing = re.findall(r'(?:<script src=|href="\./styles\.css")[^>]*', html)
+    if re.search(r'<script src=|href="\./src/styles\.css"', html):
+        missing = re.findall(r'(?:<script src=|href="\./src/styles\.css")[^>]*', html)
         raise RuntimeError("Not all external assets were inlined: " + repr(missing))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
