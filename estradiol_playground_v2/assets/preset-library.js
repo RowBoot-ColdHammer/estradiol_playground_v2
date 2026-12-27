@@ -1,7 +1,7 @@
 /*
  * ORIGINAL OLD FORMAT — preserved verbatim as a comment for provenance.
  * It is NOT executed. Runtime definitions below use the normalized v2 table format.
- * Source: estrogen-playground/estradiol-playground/js/data/presets.js (MIT).
+ * Source: estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix).
  *
  * Original washout format also retained:
  *   const PRESETS = {
@@ -2408,8 +2408,8 @@
 window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   {
     "id": "empty",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "empty",
     "detail": null,
     "hidden": true,
@@ -2429,8 +2429,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "default",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "default",
     "detail": null,
     "hidden": true,
@@ -2487,8 +2487,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "ester-monotherapies",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "Ester monotherapies comparison",
     "detail": null,
     "hidden": false,
@@ -2557,8 +2557,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "een-monotherapy-7",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EEn monotherapy (7 days)",
     "detail": null,
     "hidden": false,
@@ -2636,8 +2636,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "een-monotherapy-10",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EEn monotherapy (10 days)",
     "detail": null,
     "hidden": false,
@@ -2703,8 +2703,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "ev-monotherapy-4",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EV monotherapy (4 days)",
     "detail": null,
     "hidden": false,
@@ -2770,8 +2770,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "ec-monotherapy-7",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EC monotherapy (7 days)",
     "detail": null,
     "hidden": false,
@@ -2843,8 +2843,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "eun-monotherapy-14",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EUn monotherapy (14 days)",
     "detail": null,
     "hidden": false,
@@ -2958,8 +2958,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "eun-monotherapy-30",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EUn monotherapy (30 days)",
     "detail": null,
     "hidden": false,
@@ -3055,8 +3055,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "patch-monotherapy",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "Patch monotherapies (once/twice weekly)",
     "detail": null,
     "hidden": false,
@@ -3093,8 +3093,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "ev34-to-een47-monotherapy",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EV (4 days) to EEn (7 days)",
     "detail": null,
     "hidden": false,
@@ -3199,8 +3199,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "missed-een-dose-7",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "Missed EEn dose",
     "detail": null,
     "hidden": false,
@@ -3302,8 +3302,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "missed-ev-dose-4",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "Missed EV dose",
     "detail": null,
     "hidden": false,
@@ -3405,8 +3405,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "correct-missed-een-dose-7",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "Correct missed EEn dose",
     "detail": null,
     "hidden": false,
@@ -3508,8 +3508,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "correct-missed-ev-dose-4",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "Correct missed EV dose",
     "detail": null,
     "hidden": false,
@@ -3605,8 +3605,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "preemptcorrect-missed-een-dose-7",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "Preempt/correct missed EEn dose",
     "detail": null,
     "hidden": false,
@@ -3708,8 +3708,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "preemptcorrect-missed-ev-dose-4",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "Preempt/correct missed EV dose",
     "detail": null,
     "hidden": false,
@@ -3805,8 +3805,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "een-monotherapy-loadingdose",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EEn mono with 8mg loading dose",
     "detail": null,
     "hidden": false,
@@ -3872,8 +3872,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "ev-monotherapy-loadingdose",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EV mono with 6mg loading dose",
     "detail": null,
     "hidden": false,
@@ -3939,8 +3939,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "ec-monotherapy-loadingdose",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EC mono with 8mg loading dose",
     "detail": null,
     "hidden": false,
@@ -4006,8 +4006,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "eun-monotherapy-loadingdose",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EUn mono with 100mg loading dose",
     "detail": null,
     "hidden": false,
@@ -4097,8 +4097,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "ev-to-een-loadingdose",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EV to EEn with 7 mg loading dose",
     "detail": null,
     "hidden": false,
@@ -4203,8 +4203,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "wpath-toolittle-toospaced",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EV/EC 5mg/14days (too variable)",
     "detail": null,
     "hidden": false,
@@ -4241,8 +4241,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "wpath-toomuch-toospaced",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EV/EC 30mg/14days (extreme)",
     "detail": null,
     "hidden": false,
@@ -4279,8 +4279,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "wpath-toolittle",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EV/EC 2mg/7days (low & needs AA)",
     "detail": null,
     "hidden": false,
@@ -4317,8 +4317,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "wpath-toomuch",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "EV/EC 10mg/7days (too much)",
     "detail": null,
     "hidden": false,
@@ -4355,8 +4355,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "mimic-menstrual-cycle-ebeen",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "Mimic menstrual cycle (EB/EEn)",
     "detail": null,
     "hidden": false,
@@ -4413,8 +4413,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "mimic-menstrual-cycle-eveen",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "Mimic menstrual cycle (EV/EEn)",
     "detail": null,
     "hidden": false,
@@ -4471,8 +4471,8 @@ window.ESTRADIOL_PRESET_LIBRARY_V2 = [
   },
   {
     "id": "peak-eb-brainworms",
-    "group": "old-playground",
-    "source": "original playground presets.js",
+    "group": "estrannaise",
+    "source": "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     "label": "Peak brainworms (EB tid) (access denied)",
     "detail": null,
     "hidden": false,

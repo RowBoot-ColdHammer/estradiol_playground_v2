@@ -95,16 +95,15 @@ test("provenance paths resolve in the repository and all pinned hashes match rea
   assert.equal(patch.provenance.unified_spec_file, "researches/common/model_program/specs/unified/model_spec_v0.1.json");
 });
 
-test("production assets match the four-route integration hashes and remain demonstrably non-equivalent", () => {
-  // Pinned hashes updated for the owner-approved 2026-12-24 four-route
-  // integration (exploratory sublingual route + Superimposition label). The
-  // reference adapters are still separate from the production engine and the
-  // ORAL-M0 / TRANS-PATCH-M0 non-equivalence checks below are unchanged.
+test("production assets match their current hashes and remain demonstrably non-equivalent", () => {
+  // Pinned hashes updated for the owner-approved 2026-12-27 snapshot
+  // retirement: attribution metadata and legacy group logic changed, while
+  // the 49-record semantic payload stayed byte-for-byte equivalent.
   const pinned = {
     "assets/engine.js": "8943c6cf43830829e16a03d3c881392d35a485d3157db5e0da56bea54a51e9b2",
     "assets/model-data.js": "edfa704f8eeacb3af55cd0ad55024e1280e8152235f1bcd272b737d1c16a4bff",
-    "assets/preset-library.js": "c97feb001cb8db3f1a6478a35e1474bcb426c0f85434d72f99ffd92c8f72a8bc",
-    "app.js": "553e12dcb44824ab17a6c478faca7a585f6c540f602233514a9d3e01bad1f852",
+    "assets/preset-library.js": "49c029d56c32796718479e696fa983a7f890c4a82f64bb95300dd1a56dae4274",
+    "app.js": "514bee62bdda6edebfae95e320bca828d366c167d904bf699b50a75c7541aaaf",
   };
   for (const [relative, digest] of Object.entries(pinned)) {
     assert.equal(sha256(path.join(root, relative)), digest, relative);
@@ -143,4 +142,26 @@ test("production assets match the four-route integration hashes and remain demon
   assert.ok(Math.abs(currentPatchTmax - referencePatchTmax) > 50);
   assert.equal(referencePatch.metrics.cmax_pg_per_mL, null);
   assert.ok(currentPatchPeak !== referencePatchPeak);
+});
+
+test("estrannaise.js preset provenance retains the 49-record semantic baseline", () => {
+  const sourceText = fs.readFileSync(path.join(root, "assets/preset-library.js"), "utf8");
+  const context = { window: {} };
+  const vm = require("node:vm");
+  vm.runInNewContext(sourceText, context, { filename: "assets/preset-library.js" });
+  const library = context.window.ESTRADIOL_PRESET_LIBRARY_V2;
+  const expectedSource = "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)";
+
+  assert.equal(library.length, 49);
+  assert.equal(library.filter((record) => record.group === "estrannaise").length, 29);
+  for (const record of library.filter((item) => item.group === "estrannaise")) {
+    assert.equal(record.source, expectedSource, record.id);
+  }
+  assert.match(sourceText, /Source: estrannaise\.js src\/presets\.js \(MIT; Copyright \(c\) 2025 alix\)\./);
+  assert.ok(!sourceText.includes("old-playground"));
+  assert.ok(!sourceText.includes("original playground presets.js"));
+
+  const semantic = library.map(({ group, source, ...record }) => record);
+  const semanticHash = crypto.createHash("sha256").update(JSON.stringify(semantic)).digest("hex");
+  assert.equal(semanticHash, "705aba46ec4f84524847ba6cacf422a0a1e5647280ad604708800041f0df50df");
 });

@@ -1,8 +1,9 @@
 # Estradiol Playground — v2 Unified (table interface)
 
-Educational estradiol pharmacokinetics playground built from the uploaded
-`estradiol-playground` structure, the old project's dose-table interface, and
-the corrected `estradiol_v2_2026` calculation models.
+Educational estradiol pharmacokinetics playground. Its old dose-table UI
+conventions came from the earlier local `estradiol-playground` project; the
+inherited estrannaise.js model definitions and corrected `estradiol_v2_2026`
+models supply the calculations.
 
 **LOW CONFIDENCE · educational/research only · not medical advice or a dosing
 tool.**
@@ -13,12 +14,19 @@ tool.**
 - Portable single file: [`estradiol_playground_v2_unified.html`](estradiol_playground_v2_unified.html)
   (inline CSS, Chart.js 4.4.1, model data and preset library; no network calls)
 
-## What changed from the uploaded playground
+## Provenance of the interface and presets
 
-The uploaded ZIP was only a saved page; the eleven modules imported by its
-`app_4b8L.js` were missing. The complete original source was found locally at
-`craft_anithing_folder/estrogen-playground/estradiol-playground`; only its
-preset inputs and UI conventions were reused, never its PK outputs.
+The owner's provenance statement is that `estradiol-playground` was an earlier
+local project that grew into this project. Only the old dose-table UI structure
+(layout, style and behaviour conventions) came from it; no source code and no
+preset data did. Historical snapshot metadata conflicts with that statement and
+is disclosed in `../../references_source_code/SOURCE.md`.
+
+The 29 normalized presets in the `estrannaise` group instead come from
+`calculator/build_inputs/estrannaise.js/src/presets.js`, which was moved
+byte-for-byte from the estrannaise.js source and remains MIT, Copyright (c)
+2025 alix. The generator records that attribution in the generated source
+header and in each record's `source` field.
 
 1. **Calculation:** replaced with the corrected `estradiol_v2_2026` models:
    - injectable EB, EV, EEn, EC, EUn and EUn casubq (`d,k1,k2,k3`
@@ -100,9 +108,9 @@ preset inputs and UI conventions were reused, never its PK outputs.
    (`auto`, 30, 56, 112 days), units (`pg/mL`, `pmol/L`, `ng/L`), menstrual
    overlay, band/log toggles, reset, copy share URL, CSV export and theme.
 
-## Presets: all old projects converted to the new format
+## Presets: normalized legacy and current-route definitions
 
-- **26 enabled visible old playground presets**, original order and labels,
+- **26 enabled visible estrannaise.js presets**, original order and labels,
   are present in the **Superimposition** tab:
   Ester monotherapies comparison; EEn 7/10-day, EV 4-day, EC 7-day,
   EUn 14/30-day; patch monotherapies; EV→EEn; six missed/corrected/preempt
@@ -152,7 +160,7 @@ preset inputs and UI conventions were reused, never its PK outputs.
 an older saved entry omitted it) and absent for injection rows.
 
 Model ids are unified (`EB`, `EV`, `EEn`, `EC`, `EUn`, `EUn casubq`, `tw`, `ow`,
-`gel`, `oral`, `sublingual`). All **49** library entries (29 old playground incl. disabled +
+`gel`, `oral`, `sublingual`). All **49** library entries (29 estrannaise.js presets incl. disabled +
 3 washout + 12 earlier new + 4 sublingual + 1 four-route Superimposition example) are generated into
 [`assets/preset-library.js`](assets/preset-library.js).
 

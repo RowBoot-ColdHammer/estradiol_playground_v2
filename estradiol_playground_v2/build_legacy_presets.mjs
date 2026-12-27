@@ -2,7 +2,7 @@
 /**
  * Convert every old preset definition to the unified v2 preset format.
  *
- * - Old playground presets: copied from the original MIT project's presets.js.
+ * - Estrannaise.js presets: copied from its MIT-licensed src/presets.js.
  * - Old washout presets: ported from estradiol_v2_2026 washout template.
  * - New v2 route presets are included in the same normalized library.
  *
@@ -17,7 +17,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const source =
   process.argv[2] ||
-  path.resolve(here, "../build_inputs/estradiol-playground/js/data/presets.js");
+  path.resolve(here, "../build_inputs/estrannaise.js/src/presets.js");
 const { Presets } = await import(pathToFileURL(source));
 const destination = path.join(here, "assets/preset-library.js");
 
@@ -32,13 +32,13 @@ const model = (name) => {
 
 const library = [];
 
-// Original playground presets → new table-oriented format.
+// Estrannaise.js presets → new table-oriented format.
 for (const [id, p] of Object.entries(Presets)) {
   if (id.startsWith("_")) continue;
   library.push({
     id,
-    group: "old-playground",
-    source: "original playground presets.js",
+    group: "estrannaise",
+    source: "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)",
     label: p.label || id,
     detail: null,
     hidden: p.hidden === true,
@@ -181,7 +181,7 @@ const output = [
   "/*",
   " * ORIGINAL OLD FORMAT — preserved verbatim as a comment for provenance.",
   " * It is NOT executed. Runtime definitions below use the normalized v2 table format.",
-  " * Source: estrogen-playground/estradiol-playground/js/data/presets.js (MIT).",
+  " * Source: estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix).",
   " *",
   " * Original washout format also retained:",
   " *   const PRESETS = {",

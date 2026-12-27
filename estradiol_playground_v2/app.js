@@ -1,8 +1,10 @@
 /*
  * Estradiol Playground v2 Unified — table-driven UI controller.
  *
- * The input model is the old playground's two-table interface, extended with
- * transdermal gel, patches and oral estradiol and with hour/day repeat units.
+ * The input model is the old dose-table interface from the earlier local
+ * estradiol-playground project, extended with transdermal gel, patches and
+ * oral estradiol and with hour/day repeat units. Only those UI conventions
+ * came from the earlier project; no source code or preset data did.
  * All old presets are loaded from the normalized preset-library (original old
  * format remains there only as a comment). All calculations come from
  * assets/engine.js — corrected v2 models only. Charts use Chart.js 4.4.1.
@@ -32,7 +34,7 @@
     oral: { label: "Oral — old v2 presets", tabs: ["oral"] },
     sublingual: { label: "Sublingual — exploratory single-dose anchor + experimental repeated views", tabs: ["sublingual"] },
     superimposition: { label: "Four-route superimposition examples", tabs: ["legacy"] },
-    "old-playground": { label: "Old playground presets — normalized format, v2 calculation", tabs: ["legacy"] },
+    estrannaise: { label: "estrannaise.js presets — normalized format, v2 calculation", tabs: ["legacy"] },
     "old-washout": { label: "Old washout presets — normalized format, v2 calculation", tabs: ["legacy"] },
   };
   const MODEL_SHORT = {
@@ -112,8 +114,11 @@
   }
   function unitFactor() { return state.units === "pmol/L" ? E.PMOL_PER_PG : 1; }
   function unitLabel() { return state.units === "ng/L" ? "ng/L" : state.units; }
+  function isLegacyProjectGroup(group) {
+    return group === "estrannaise" || group === "old-washout";
+  }
   function tabForPreset(rec) {
-    return rec.group === "old-playground" || rec.group === "old-washout" || rec.group === "superimposition"
+    return isLegacyProjectGroup(rec.group) || rec.group === "superimposition"
       ? "legacy" : rec.group;
   }
   function toDays(value, unit) { return unit === "hours" ? value / 24 : value; }
@@ -279,7 +284,7 @@
     if (nRepeated) bits.push(nRepeated + " steady-state row" + (nRepeated === 1 ? "" : "s"));
     if (nCustom) bits.push(nCustom + " custom dose" + (nCustom === 1 ? "" : "s"));
     if (rec.showMenstrual) bits.push("menstrual overlay");
-    return (rec.group === "old-playground" ? "Old playground" : "Old project") + " input · " + bits.join(" + ");
+    return (rec.group === "estrannaise" ? "estrannaise.js" : "Old project") + " input · " + bits.join(" + ");
   }
 
   function renderPresetCards() {
@@ -296,7 +301,7 @@
       btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
     });
     $("preset-hint").textContent = state.activeGroup === "legacy"
-      ? "all old projects converted to the new table format · v2 calculation"
+      ? "legacy presets converted to the new table format · v2 calculation"
       : state.activeGroup === "sublingual"
         ? "exploratory low-confidence examples · repeated views are experimental, not validated steady state"
       : "student examples from the corrected v2 models";
@@ -666,7 +671,8 @@
     const rec = state.presetId ? PRESET_BY_ID.get(state.presetId) : null;
     const title = rec ? rec.label : "Custom schedule";
     const subtitleKind = rec
-      ? (rec.group.startsWith("old-") ? "Old project preset"
+      ? (rec.group === "estrannaise" ? "estrannaise.js preset"
+        : rec.group === "old-washout" ? "Old washout preset"
         : rec.group === "sublingual" ? "Exploratory low-confidence sublingual preset"
         : rec.group === "superimposition" ? "Four-route simulation preset" : "v2 preset")
       : "Edited table";
@@ -688,7 +694,7 @@
     if (rec && rec.group === "old-washout") warnings.push("Old washout preset: horizontal axis is time since first dose; the original 240-day follow-up after the last scheduled dose is included.");
     if (rec && rec.showMenstrual) warnings.push("Old menstrual-cycle timed preset retained as a historical comparison example, not a recommended regimen.");
     return {
-      title, subtitle, series, horizonDays: horizon, isOld: Boolean(rec && rec.group.startsWith("old-")),
+      title, subtitle, series, horizonDays: horizon, isOld: Boolean(rec && isLegacyProjectGroup(rec.group)),
       methodTitle: "Calculation: " + title,
       methodText: "Repeated rows are evaluated with the v2 periodic steady-state models (injection closed form, gel analytic 3-compartment, patch bolus/removal after a long periodic pre-roll, oral periodic solution). The exploratory sublingual repeated view is an experimental linear superposition, not an evidence-supported steady state. Custom rows are finite schedules summed linearly event-by-event; patches use their bolus-then-removal curve. Mixed custom tables run in table order as sequential phases, so oral/gel/patch/sublingual repetition starts after the preceding row's interval/duration and does not overlap the earlier regimen window.",
       warnings,
