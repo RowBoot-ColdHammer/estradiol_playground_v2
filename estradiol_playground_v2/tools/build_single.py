@@ -4,8 +4,10 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-OUT = HERE / "estradiol_playground_v2_unified.html"
+TOOLS = Path(__file__).resolve().parent
+PROJECT = TOOLS.parent
+SRC = PROJECT / "src"
+OUT = PROJECT / "build" / "estradiol_playground_v2_unified.html"
 
 
 def inline(path: Path) -> str:
@@ -15,21 +17,21 @@ def inline(path: Path) -> str:
 
 
 def main() -> None:
-    html = (HERE / "index.html").read_text(encoding="utf-8")
+    html = (SRC / "index.html").read_text(encoding="utf-8")
     html = re.sub(
         r'\s*<link rel="stylesheet" href="\./styles\.css">',
-        "\n  <style>\n" + inline(HERE / "styles.css") + "\n  </style>",
+        "\n  <style>\n" + inline(SRC / "styles.css") + "\n  </style>",
         html,
         count=1,
     )
     for src, path in (
-        ("./assets/chart.umd.min.js", HERE / "assets/chart.umd.min.js"),
-        ("./assets/model-data.js", HERE / "assets/model-data.js"),
-        ("./assets/preset-library.js", HERE / "assets/preset-library.js"),
-        ("./assets/engine.js", HERE / "assets/engine.js"),
-        ("./app.js", HERE / "app.js"),
-        ("./assets/reference-models.js", HERE / "assets/reference-models.js"),
-        ("./reference-mode.js", HERE / "reference-mode.js"),
+        ("./assets/chart.umd.min.js", SRC / "assets/chart.umd.min.js"),
+        ("./assets/model-data.js", SRC / "assets/model-data.js"),
+        ("./assets/preset-library.js", SRC / "assets/preset-library.js"),
+        ("./assets/engine.js", SRC / "assets/engine.js"),
+        ("./app.js", SRC / "app.js"),
+        ("./assets/reference-models.js", SRC / "assets/reference-models.js"),
+        ("./reference-mode.js", SRC / "reference-mode.js"),
     ):
         html = html.replace(
             f'  <script src="{src}" defer></script>',
@@ -39,6 +41,7 @@ def main() -> None:
     if re.search(r'<script src=|href="\./styles\.css"', html):
         missing = re.findall(r'(?:<script src=|href="\./styles\.css")[^>]*', html)
         raise RuntimeError("Not all external assets were inlined: " + repr(missing))
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     print("wrote", OUT, OUT.stat().st_size, "bytes")
 

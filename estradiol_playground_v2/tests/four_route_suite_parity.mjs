@@ -16,8 +16,9 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const calculatorRoot = path.resolve(here, "..");
-const repoRoot = path.resolve(calculatorRoot, "../..");
+const projectRoot = path.resolve(here, "..");
+const sourceRoot = path.join(projectRoot, "src");
+const repoRoot = path.resolve(projectRoot, "../..");
 const suite = path.join(repoRoot, "researches/common/model_program/four_route_simulation_20261224");
 
 const context = { console };
@@ -25,7 +26,7 @@ context.globalThis = context;
 context.window = context;
 vm.createContext(context);
 for (const file of ["assets/model-data.js", "assets/engine.js"]) {
-  vm.runInContext(fs.readFileSync(path.join(calculatorRoot, file), "utf8"), context, { filename: file });
+  vm.runInContext(fs.readFileSync(path.join(sourceRoot, file), "utf8"), context, { filename: file });
 }
 const E = context.EstradiolEngine;
 const matrix = JSON.parse(fs.readFileSync(path.join(suite, "scenarios/scenario_matrix.json"), "utf8"));

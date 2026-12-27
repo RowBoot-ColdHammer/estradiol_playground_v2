@@ -16,8 +16,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "index.html"
-PORTABLE = ROOT / "estradiol_playground_v2_unified.html"
+SOURCE = ROOT / "src" / "index.html"
+PORTABLE = ROOT / "build" / "estradiol_playground_v2_unified.html"
 
 
 def find_chrome() -> str:

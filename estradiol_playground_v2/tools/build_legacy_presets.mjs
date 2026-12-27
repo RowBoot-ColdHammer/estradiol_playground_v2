@@ -14,12 +14,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const here = path.dirname(fileURLToPath(import.meta.url));
+const tools = path.dirname(fileURLToPath(import.meta.url));
 const source =
   process.argv[2] ||
-  path.resolve(here, "../build_inputs/estrannaise.js/src/presets.js");
+  path.resolve(tools, "../../build_inputs/estrannaise.js/src/presets.js");
 const { Presets } = await import(pathToFileURL(source));
-const destination = path.join(here, "assets/preset-library.js");
+const destination = path.resolve(tools, "../src/assets/preset-library.js");
 
 const MODEL_MAP = {
   "EB im": "EB", "EV im": "EV", "EEn im": "EEn", "EC im": "EC", "EUn im": "EUn",

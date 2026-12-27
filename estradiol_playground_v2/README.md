@@ -10,9 +10,32 @@ tool.**
 
 ## Open
 
-- Source page: [`index.html`](index.html)
-- Portable single file: [`estradiol_playground_v2_unified.html`](estradiol_playground_v2_unified.html)
+- Source page: [`src/index.html`](src/index.html)
+- Portable single file: [`build/estradiol_playground_v2_unified.html`](build/estradiol_playground_v2_unified.html)
   (inline CSS, Chart.js 4.4.1, model data and preset library; no network calls)
+
+## Project layout contract
+
+The project uses a Cargo-style folder layout for its source, tools, tests and
+generated output. It remains a static HTML/JavaScript simulator; no Rust target
+or `Cargo.toml` is part of this layout.
+
+This layout is fixed for subsequent simulator iterations. Keep browser runtime
+files and their data assets under `src/` (and `src/assets/`), generators under
+`tools/`, checks under `tests/`, and generated deliverables under `build/`.
+Do not recreate the former runtime, tool or generated-output files at the
+project root; `tests/layout.test.mjs` enforces this contract.
+
+- `src/` — browser sources and data assets (`index.html`, `app.js`, `styles.css`,
+  `reference-mode.js` and `assets/`).
+- `tools/` — source-to-output generators: `build_model_data.py`,
+  `build_legacy_presets.mjs` and `build_single.py`.
+- `tests/` — JavaScript and Python checks.
+- `build/` — generated deliverables; `build_single.py` writes
+  `build/estradiol_playground_v2_unified.html`.
+
+From this directory, rebuild the portable interface with
+`python3 tools/build_single.py`.
 
 ## Provenance of the interface and presets
 
@@ -136,7 +159,7 @@ header and in each record's `source` field.
 
 ### New normalized preset format
 
-`build_legacy_presets.mjs` converts everything to one table-oriented format:
+`tools/build_legacy_presets.mjs` converts everything to one table-oriented format:
 
 ```js
 {
@@ -162,11 +185,11 @@ an older saved entry omitted it) and absent for injection rows.
 Model ids are unified (`EB`, `EV`, `EEn`, `EC`, `EUn`, `EUn casubq`, `tw`, `ow`,
 `gel`, `oral`, `sublingual`). All **49** library entries (29 estrannaise.js presets incl. disabled +
 3 washout + 12 earlier new + 4 sublingual + 1 four-route Superimposition example) are generated into
-[`assets/preset-library.js`](assets/preset-library.js).
+[`src/assets/preset-library.js`](src/assets/preset-library.js).
 
 **Old format retained as a comment:** the complete original
 `presets.js` object is written verbatim into the top block comment of
-`assets/preset-library.js`; the old washout preset shape is also quoted in
+`src/assets/preset-library.js`; the old washout preset shape is also quoted in
 that comment. It is not executed.
 
 ### Recalculation rules for old inputs
@@ -210,15 +233,17 @@ path); the full arrays remain in `model-data.js`.
 
 ## Rebuild and test
 
+From this directory:
+
 ```bash
-cd ~/deepseek-harness/default-workspace
-python3 estradiol_playground_v2/build_model_data.py
-node estradiol_playground_v2/build_legacy_presets.mjs
-python3 estradiol_playground_v2/build_single.py
-node --test estradiol_playground_v2/tests/engine.test.mjs
-node --test estradiol_playground_v2/tests/reference_models.test.mjs estradiol_playground_v2/tests/engine.test.mjs
-python3 estradiol_playground_v2/tests/reference_mode_smoke.py
-.venv/bin/python estradiol_playground_v2/tests/ui_smoke.py
+python3 tools/build_model_data.py
+node tools/build_legacy_presets.mjs
+python3 tools/build_single.py
+node --test tests/engine.test.mjs
+node --test tests/layout.test.mjs
+node --test tests/reference_models.test.mjs tests/engine.test.mjs
+python3 tests/reference_mode_smoke.py
+.venv/bin/python tests/ui_smoke.py
 ```
 
 `ui_smoke.py` (Playwright + system Chrome) checks the old table editing,
@@ -261,26 +286,27 @@ The calculator also exposes a separate, non-default **Reference/test mode** for 
 - Supported scenarios are fixed: **ORAL-M0 / ORAL-S1** (single-dose 1 mg EV fasting reference tablet) and **TRANS-PATCH-M0 / TRANS-PATCH-S1** (original VIVELLE 0.05 mg/day matrix patch, abdomen, 84 h wear, label-tier mean). The only patch choice is the labelled geometric-midpoint placeholder `6.740178 h` or label-range sensitivity endpoints `5.9`/`7.7 h`.
 - Every result shows `PLACEHOLDER ONLY — NOT VALIDATED`, low-confidence limits, returned warnings, scoped time-course samples and repository-relative spec/v4 provenance hashes. Patch `Cmax`/`Tmax` fluctuation are shown as not predicted (the constant-input model is flat at steady state).
 - **INJ-EV-M0** (unresolved `k_rel`, `k_e`, `V_app`) and **SL-M0** (all kinetic parameters unresolved) are explicitly unavailable. Gel, spray, emulsion, reservoir and combination patches are not covered. There are no uncertainty bands, dosing recommendations or claims of clinical/external validation.
-- Implementation: `assets/reference-models.js` (standalone namespace `EstradiolReferenceModels`) and `reference-mode.js` (opt-in controller). The canonical evidence/spec package is under `researches/common/model_program/`; it links to and does not replace the canonical literature-audit archive.
-- Reference mode remains separate and does not alter the production computation. The 2026-12-24 four-route program separately extended `assets/engine.js`, `assets/model-data.js`, `assets/preset-library.js` and `app.js` with the exploratory sublingual route and the `Superimposition` label; default injection/transdermal/oral numerical baselines remain unchanged.
+- Implementation: `src/assets/reference-models.js` (standalone namespace `EstradiolReferenceModels`) and `src/reference-mode.js` (opt-in controller). The canonical evidence/spec package is under `researches/common/model_program/`; it links to and does not replace the canonical literature-audit archive.
+- Reference mode remains separate and does not alter the production computation. The 2026-12-24 four-route program separately extended `src/assets/engine.js`, `src/assets/model-data.js`, `src/assets/preset-library.js` and `src/app.js` with the exploratory sublingual route and the `Superimposition` label; default injection/transdermal/oral numerical baselines remain unchanged.
 
 ## File inventory
 
 | File | Purpose |
 |---|---|
-| `index.html`, `styles.css`, `app.js` | Source page: old table editor + Chart.js |
-| `assets/engine.js` | Pure v2 formulas: single, periodic steady, transdermal, oral, exploratory sublingual, mixed custom |
-| `assets/model-data.js` | Generated v2 parameters, posterior draws, menstrual reference data, and the exploratory 52-point sublingual anchor grid |
-| `assets/preset-library.js` | 49 normalized presets + original old format in comment |
-| `assets/chart.umd.min.js` | Vendored Chart.js 4.4.1 |
-| `assets/reference-models.js` | Separate `EstradiolReferenceModels` placeholder module (ORAL-M0, TRANS-PATCH-M0 only; no production side effects) |
-| `reference-mode.js` | Opt-in reference/test panel controller; closed by default |
-| `build_model_data.py` | Regenerate model data from frozen v2 package |
-| `build_legacy_presets.mjs` | Convert all old presets and keep old format as comment |
-| `build_single.py` | Inline everything into portable HTML |
+| `src/index.html`, `src/styles.css`, `src/app.js` | Source page: old table editor + Chart.js |
+| `src/assets/engine.js` | Pure v2 formulas: single, periodic steady, transdermal, oral, exploratory sublingual, mixed custom |
+| `src/assets/model-data.js` | Generated v2 parameters, posterior draws, menstrual reference data, and the exploratory 52-point sublingual anchor grid |
+| `src/assets/preset-library.js` | 49 normalized presets + original old format in comment |
+| `src/assets/chart.umd.min.js` | Vendored Chart.js 4.4.1 |
+| `src/assets/reference-models.js` | Separate `EstradiolReferenceModels` placeholder module (ORAL-M0, TRANS-PATCH-M0 only; no production side effects) |
+| `src/reference-mode.js` | Opt-in reference/test panel controller; closed by default |
+| `tools/build_model_data.py` | Regenerate model data from frozen v2 package |
+| `tools/build_legacy_presets.mjs` | Convert all old presets and keep old format as comment |
+| `tools/build_single.py` | Inline everything into portable HTML |
 | `tests/engine.test.mjs`, `tests/ui_smoke.py` | Calculation + full browser regression (existing baseline plus sublingual/Superimposition checks) |
+| `tests/layout.test.mjs` | Guard for the fixed Cargo-style project layout |
 | `tests/four_route_suite_parity.mjs` | Stage 5 parity of integrated calculator against the frozen Stage 4 four-route suite (27 production scenarios) |
 | `FOUR_ROUTE_INTEGRATION_LOG.md` | Stage 5 integration differences, validation evidence and the 0.25 h sublingual custom-grid fix |
 | `tests/reference_models.test.mjs`, `tests/fixtures/reference_python_fixtures.json` | JS/Python contract, provenance hash, blocking and non-equivalence checks |
 | `tests/reference_mode_smoke.py` | Standard-library headless-Chrome smoke for source and portable opt-in mode |
-| `estradiol_playground_v2_unified.html` | Final portable build |
+| `build/estradiol_playground_v2_unified.html` | Final portable build |

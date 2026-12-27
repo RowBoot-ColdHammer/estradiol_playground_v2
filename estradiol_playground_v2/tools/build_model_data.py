@@ -10,13 +10,14 @@ import json
 import re
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-V2 = HERE.parent / "build_inputs" / "estradiol_v2_2026"
+TOOLS = Path(__file__).resolve().parent
+PROJECT = TOOLS.parent
+V2 = PROJECT.parent / "build_inputs" / "estradiol_v2_2026"
 SUBLINGUAL_MODELS = (
-    HERE.parent.parent
+    PROJECT.parent.parent
     / "researches/common/model_program/four_route_simulation_20261224/models/models.json"
 )
-OUT = HERE / "assets/model-data.js"
+OUT = PROJECT / "src/assets/model-data.js"
 
 
 def embedded_json(html_path: Path, name: str) -> dict:

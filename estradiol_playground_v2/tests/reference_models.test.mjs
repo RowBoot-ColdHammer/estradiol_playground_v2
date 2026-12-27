@@ -8,8 +8,8 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(here, "..");
-const repoRoot = path.resolve(root, "..", "..");
+const root = path.resolve(here, "..", "src");
+const repoRoot = path.resolve(root, "..", "..", "..");
 const require = createRequire(import.meta.url);
 const R = require(path.join(root, "assets", "reference-models.js"));
 const fixtures = JSON.parse(fs.readFileSync(path.join(here, "fixtures", "reference_python_fixtures.json"), "utf8"));
@@ -101,8 +101,8 @@ test("production assets match their current hashes and remain demonstrably non-e
   // the 49-record semantic payload stayed byte-for-byte equivalent.
   const pinned = {
     "assets/engine.js": "8943c6cf43830829e16a03d3c881392d35a485d3157db5e0da56bea54a51e9b2",
-    "assets/model-data.js": "edfa704f8eeacb3af55cd0ad55024e1280e8152235f1bcd272b737d1c16a4bff",
-    "assets/preset-library.js": "49c029d56c32796718479e696fa983a7f890c4a82f64bb95300dd1a56dae4274",
+    "assets/model-data.js": "d0b7662e8c262c1bb9136508f1c24f0ff83a7df7f6ddb1f2620c2d44b52647db",
+    "assets/preset-library.js": "197f88aedd93108e85e60abbe06d01eefaf7efac6198e6fe8aa98a6661bdeb0b",
     "app.js": "514bee62bdda6edebfae95e320bca828d366c167d904bf699b50a75c7541aaaf",
   };
   for (const [relative, digest] of Object.entries(pinned)) {
