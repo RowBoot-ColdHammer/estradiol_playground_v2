@@ -6,23 +6,12 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..", "src");
-const context = { console };
-context.globalThis = context;
-context.window = context;
-vm.createContext(context);
-for (const file of [
-  "assets/model-data.js",
-  "engine.js",
-  "engine-injection.js",
-  "engine-oral.js",
-  "engine-sublingual.js",
-  "engine-transdermal.js",
-  "engine-schedule.js",
-]) {
-  vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
-}
-const E = context.EstradiolEngine;
-const DATA = context.ESTRADIOL_MODEL_DATA;
+globalThis.window = globalThis;
+vm.runInThisContext(fs.readFileSync(path.join(root, "assets/model-data.js"), "utf8"), {
+  filename: "assets/model-data.js",
+});
+const { Engine: E } = await import("../src/pk/api.js");
+const DATA = globalThis.ESTRADIOL_MODEL_DATA;
 
 assert.ok(E && DATA);
 assert.equal(DATA.injectable.models.length, 6);
@@ -35,11 +24,16 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
 
 // Equal-rate stability: the k1=k2=k3 limit must equal 0.5 t^2 exp(-k t).
 {
-  const k = 0.37, t = 2.5;
+  const k = 0.37,
+    t = 2.5;
   const got = E.makeExpDD2(k, k, k)(t);
   const want = 0.5 * t * t * Math.exp(-k * t);
   assert.ok(Math.abs(got - want) < 1e-12);
-  for (const rates of [[1, 1 + 1e-10, 2], [1, 2, 2 + 1e-10], [1, 2, 3]]) {
+  for (const rates of [
+    [1, 1 + 1e-10, 2],
+    [1, 2, 2 + 1e-10],
+    [1, 2, 3],
+  ]) {
     const v = E.makeExpDD2(...rates)(t);
     assert.ok(Number.isFinite(v));
   }
@@ -48,8 +42,12 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
 // Corrected injectable model: EV 6 mg every 7 d, common v2 example.
 {
   const r = E.injectionCurve({
-    esterId: "EV", doseMg: 6, intervalDays: 7, horizonDays: 112,
-    stepDays: 1 / 24, bandSamples: 64,
+    esterId: "EV",
+    doseMg: 6,
+    intervalDays: 7,
+    horizonDays: 112,
+    stepDays: 1 / 24,
+    bandSamples: 64,
   });
   assert.equal(r.route, "injection");
   assert.equal(r.x.length, 112 * 24 + 1);
@@ -64,12 +62,20 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
   }
   // Dose linearity for this linear model.
   const r2 = E.injectionCurve({
-    esterId: "EV", doseMg: 12, intervalDays: 7, horizonDays: 112,
-    stepDays: 1 / 24, bandSamples: 1,
+    esterId: "EV",
+    doseMg: 12,
+    intervalDays: 7,
+    horizonDays: 112,
+    stepDays: 1 / 24,
+    bandSamples: 1,
   });
   const r1 = E.injectionCurve({
-    esterId: "EV", doseMg: 6, intervalDays: 7, horizonDays: 112,
-    stepDays: 1 / 24, bandSamples: 1,
+    esterId: "EV",
+    doseMg: 6,
+    intervalDays: 7,
+    horizonDays: 112,
+    stepDays: 1 / 24,
+    bandSamples: 1,
   });
   for (const i of [0, 48, 168, 300, 1000, r1.x.length - 1]) {
     assert.ok(Math.abs(r2.y[i] - 2 * r1.y[i]) < 1e-7);
@@ -82,9 +88,10 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
   assert.ok(Math.abs(E.oralAUCInf(2, p) - 1606.5934) < 1);
   assert.ok(E.oralAUCInf(4, p) / E.oralAUCInf(2, p) < 2);
   let sum = 0;
-  const N = 24000, T = 30;
+  const N = 24000,
+    T = 30;
   for (let i = 0; i <= N; i++) {
-    const t = T * i / N;
+    const t = (T * i) / N;
     sum += E.oralSingleDose(t, 2, p) * (i === 0 || i === N ? 0.5 : 1) * (T / N) * 24;
   }
   const auc = E.oralAUCInf(2, p);
@@ -93,8 +100,11 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
   assert.ok(Math.abs(m.average - 133.8828) < 0.2, "oral Cavg " + m.average);
   assert.ok(m.peak > m.trough && m.peak > m.average);
   const r = E.oralCurve({
-    doseMgE2: 2, intervalDays: 0.5, horizonDays: 30,
-    stepDays: 0.125, bandSamples: 24,
+    doseMgE2: 2,
+    intervalDays: 0.5,
+    horizonDays: 30,
+    stepDays: 0.125,
+    bandSamples: 24,
   });
   assert.ok(r.y.length > 200);
   assert.ok(Math.abs(r.metrics.average - m.average) < 0.01);
@@ -118,7 +128,9 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
     assert.ok(r.x.length > 1000);
     assert.ok(r.band.p05.length === r.x.length);
   }
-  assert.throws(() => E.transdermalCurve({ kind: "tw", dose: 50, intervalDays: 7, horizonDays: 56 }));
+  assert.throws(() =>
+    E.transdermalCurve({ kind: "tw", dose: 50, intervalDays: 7, horizonDays: 56 }),
+  );
   const pmol = E.convert(100, "pmol/L");
   assert.ok(Math.abs(pmol - 367.13) < 1e-9);
 }
@@ -128,25 +140,38 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
 {
   const model = DATA.injectable.models.find((m) => m.modelKey === "EEn im");
   const p = model.params;
-  const dose = 4, T = 7;
+  const dose = 4,
+    T = 7;
   const a = E.injectionSteadyValue(0, dose, T, p);
   const b = E.injectionSteadyValue(T, dose, T, p);
   assert.ok(Math.abs(a - b) < 1e-10, "periodic boundary");
   let area = 0;
   const N = 12000;
-  for (let i = 0; i < N; i++) area += E.injectionSteadyValue(i / N * T, dose, T, p) * (T / N);
-  const expectedAverage = dose * p[0] / (p[3] * T);
-  assert.ok(Math.abs(area / T - expectedAverage) / expectedAverage < 2e-4, `steady average ${area / T} vs ${expectedAverage}`);
+  for (let i = 0; i < N; i++) {
+    area += E.injectionSteadyValue((i / N) * T, dose, T, p) * (T / N);
+  }
+  const expectedAverage = (dose * p[0]) / (p[3] * T);
+  assert.ok(
+    Math.abs(area / T - expectedAverage) / expectedAverage < 2e-4,
+    `steady average ${area / T} vs ${expectedAverage}`,
+  );
   const s = E.injectionSteadyCurve({
-    modelId: "EEn im", doseMg: dose, intervalDays: T, horizonDays: 35,
-    stepDays: 0.125, bandSamples: 24,
+    modelId: "EEn im",
+    doseMg: dose,
+    intervalDays: T,
+    horizonDays: 35,
+    stepDays: 0.125,
+    bandSamples: 24,
   });
   assert.equal(s.kind, "steady-injection");
   assert.ok(Math.abs(s.metrics.average - expectedAverage) < 0.3);
   assert.ok(s.band.p05.every((v, i) => v <= s.band.p95[i] + 1e-9));
   // EUn casubq is now available to legacy presets too.
   const sc = E.injectionSteadyCurve({
-    modelId: "EUn casubq", doseMg: 40, intervalDays: 30, horizonDays: 200,
+    modelId: "EUn casubq",
+    doseMg: 40,
+    intervalDays: 30,
+    horizonDays: 200,
     bandSamples: 16,
   });
   assert.ok(sc.metrics.peak > sc.metrics.trough && sc.metrics.average > 0);
@@ -169,9 +194,10 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
   assert.ok(Math.abs(r.y[idx] - ref) < 1e-9);
   assert.ok(r.metrics.peak >= r.metrics.average);
   assert.equal(r.kind, "custom-injection");
-  assert.ok(Math.abs(E.terminalTimeDays("EV im") - 5 * Math.LN2 * (
-    1 / pv[1] + 1 / pv[2] + 1 / pv[3]
-  )) < 1e-12);
+  assert.ok(
+    Math.abs(E.terminalTimeDays("EV im") - 5 * Math.LN2 * (1 / pv[1] + 1 / pv[2] + 1 / pv[3])) <
+      1e-12,
+  );
 }
 
 // Unified repeated-dose interface: injections, gel, patches, and oral all use
@@ -187,14 +213,24 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
     ["oral", 2, 8, "hours", 30, 217.92, 175.22, 200.82],
   ];
   for (const [modelId, dose, every, everyUnit, horizonDays, peak, trough, avg] of cases) {
-    const r = E.repeatedCurve({ modelId, dose, every, everyUnit, horizonDays, bandSamples: 24, allowBand: true });
+    const r = E.repeatedCurve({
+      modelId,
+      dose,
+      every,
+      everyUnit,
+      horizonDays,
+      bandSamples: 24,
+      allowBand: true,
+    });
     assert.ok(Math.abs(r.metrics.peak - peak) < 0.3, modelId + " peak " + r.metrics.peak);
     assert.ok(Math.abs(r.metrics.trough - trough) < 0.3, modelId + " trough " + r.metrics.trough);
     assert.ok(Math.abs(r.metrics.average - avg) < 0.2, modelId + " avg " + r.metrics.average);
     assert.ok(r.x.length > 100 && r.band.p05.every((v, i) => v <= r.band.p95[i] + 1e-8));
   }
   // Patch interval is model-fixed.
-  assert.throws(() => E.repeatedCurve({ modelId: "tw", dose: 50, every: 7, everyUnit: "days", horizonDays: 14 }));
+  assert.throws(() =>
+    E.repeatedCurve({ modelId: "tw", dose: 50, every: 7, everyUnit: "days", horizonDays: 14 }),
+  );
   assert.equal(E.terminalTimeForModel("gel") > 0, true);
   assert.equal(E.terminalTimeForModel("oral") > 0, true);
 }
@@ -213,15 +249,27 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
   const pv = E.getInjectionModel("EV").params;
   const iv = 3 * pv[0] * pv[1] * pv[2] * E.makeExpDD2(pv[1], pv[2], pv[3])(t);
   const ov = E.oralSingleDose(t - 1, 2, DATA.oral.point);
-  const gv = 0.75 * DATA.transdermal.point.gel[0] * DATA.transdermal.point.gel[1] *
-    DATA.transdermal.point.gel[2] * E.makeExpDD2(
-      DATA.transdermal.point.gel[1], DATA.transdermal.point.gel[2], DATA.transdermal.point.gel[3]
+  const gv =
+    0.75 *
+    DATA.transdermal.point.gel[0] *
+    DATA.transdermal.point.gel[1] *
+    DATA.transdermal.point.gel[2] *
+    E.makeExpDD2(
+      DATA.transdermal.point.gel[1],
+      DATA.transdermal.point.gel[2],
+      DATA.transdermal.point.gel[3],
     )((t - 2.5) * 24);
+
   assert.ok(Math.abs(r.y[idx] - (iv + ov + gv)) < 1e-7, `${r.y[idx]} vs ${iv + ov + gv}`);
   assert.ok(r.metrics.peak >= r.metrics.average && r.metrics.average > 0);
   const withPatch = E.scheduleCurve({
-    events: [{ modelId: "tw", dose: 50, timeDays: 0 }, { modelId: "gel", dose: 0.75, timeDays: 1 }],
-    horizonDays: 10, stepDays: 0.125, bandSamples: 8,
+    events: [
+      { modelId: "tw", dose: 50, timeDays: 0 },
+      { modelId: "gel", dose: 0.75, timeDays: 1 },
+    ],
+    horizonDays: 10,
+    stepDays: 0.125,
+    bandSamples: 8,
   });
   assert.ok(withPatch.y.every(Number.isFinite) && withPatch.metrics.peak > 0);
 }
@@ -242,17 +290,38 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
   assert.ok(Math.abs(single.metrics.peakTimeDays * 24 - 1) < 1e-6);
   assert.ok(single.y.every(Number.isFinite));
   assert.ok(single.band.p05.every((v, i) => v <= single.band.p95[i] + 1e-8));
-  for (const [every, avg, peak] of [[24, 18.72037, 144.00035], [12, 37.44074, 144.27517], [8, 56.16111, 146.57562]]) {
-    const r = E.repeatedCurve({ modelId: "sublingual", dose: 1, every, everyUnit: "hours", horizonDays: 48, bandSamples: 96, allowBand: true });
-    assert.ok(Math.abs(r.metrics.average - avg) < 0.005, "sublingual q" + every + " avg " + r.metrics.average);
-    assert.ok(Math.abs(r.metrics.peak - peak) < 0.02, "sublingual q" + every + " peak " + r.metrics.peak);
+  for (const [every, avg, peak] of [
+    [24, 18.72037, 144.00035],
+    [12, 37.44074, 144.27517],
+    [8, 56.16111, 146.57562],
+  ]) {
+    const r = E.repeatedCurve({
+      modelId: "sublingual",
+      dose: 1,
+      every,
+      everyUnit: "hours",
+      horizonDays: 48,
+      bandSamples: 96,
+      allowBand: true,
+    });
+    assert.ok(
+      Math.abs(r.metrics.average - avg) < 0.005,
+      "sublingual q" + every + " avg " + r.metrics.average,
+    );
+    assert.ok(
+      Math.abs(r.metrics.peak - peak) < 0.02,
+      "sublingual q" + every + " peak " + r.metrics.peak,
+    );
     assert.equal(r.bandSamples, 52);
     assert.ok(r.band.p05.every((v, i) => v <= r.band.p95[i] + 1e-8));
   }
   // A custom single sublingual row is capped to the 52 anchor-grid draws.
   const sc = E.scheduleCurve({
     events: [{ modelId: "sublingual", dose: 1, timeDays: 0 }],
-    horizonDays: 1, stepDays: 0.25 / 24, bandSamples: 96, allowBand: true,
+    horizonDays: 1,
+    stepDays: 0.25 / 24,
+    bandSamples: 96,
+    allowBand: true,
   });
   assert.equal(sc.bandSamples, 52);
   assert.ok(Math.abs(sc.y[96] - E.sublingualSingleDose(1, 1, p)) < 1e-12);
@@ -265,10 +334,18 @@ assert.equal(DATA.transdermal.wide.tw.length, 2000);
     { modelId: "oral", dose: 2, timeDays: 0 },
     { modelId: "sublingual", dose: 1, timeDays: 0 },
   ];
-  const mix = E.scheduleCurve({ events, horizonDays: 7, stepDays: 0.125, bandSamples: 48, allowBand: true });
+  const mix = E.scheduleCurve({
+    events,
+    horizonDays: 7,
+    stepDays: 0.125,
+    bandSamples: 48,
+    allowBand: true,
+  });
   assert.equal(mix.bandSamples, 48);
   assert.ok(mix.y.every(Number.isFinite));
-  const parts = events.map((e) => E.scheduleCurve({ events: [e], horizonDays: 7, stepDays: 0.125, bandSamples: 8 }));
+  const parts = events.map((e) =>
+    E.scheduleCurve({ events: [e], horizonDays: 7, stepDays: 0.125, bandSamples: 8 }),
+  );
   for (const i of [0, 1, 10, 30, 56]) {
     const sum = parts.reduce((acc, part) => acc + part.y[i], 0);
     assert.ok(Math.abs(mix.y[i] - sum) < 1e-9, "four-route additivity " + mix.y[i] + " vs " + sum);

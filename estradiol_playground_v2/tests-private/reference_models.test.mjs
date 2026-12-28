@@ -6,12 +6,14 @@ import path from "node:path";
 import test from "node:test";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..", "sim", "src");
 const repoRoot = path.resolve(here, "..", "..", "..");
 const require = createRequire(import.meta.url);
-const R = require(path.join(root, "assets", "reference-models.js"));
+await import("../sim/src/assets/reference-models.js");
+const R = globalThis.EstradiolReferenceModels;
 const fixtures = JSON.parse(fs.readFileSync(path.join(here, "fixtures", "reference_python_fixtures.json"), "utf8"));
 const sha256 = (file) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 
@@ -95,47 +97,38 @@ test("provenance paths resolve in the repository and all pinned hashes match rea
   assert.equal(patch.provenance.unified_spec_file, "unified model_spec_v0.1.json (external research record; not included in this package)");
 });
 
-test("production assets match their current hashes and remain demonstrably non-equivalent", () => {
-  // Pinned hashes updated after the 2026-12-28 app/engine module splits;
-  // shared app state stays in app.js, UI responsibilities move to app-*.js,
-  // and engine.js plus its route modules keep the calculation code unchanged.
+test("production assets match their current hashes and remain demonstrably non-equivalent", async () => {
+  // Pinned hashes updated after the 2026-12-28 PK/UI module split;
+  // the pk modules hold the calculation code unchanged and the ui modules
+  // hold the browser responsibilities.
   const pinned = {
-    "engine.js": "a05f810b04ad1dd5e843feeb007dc8d8abca27ca98715c090c751bd1557e08e1",
-    "engine-injection.js": "75a681e2301b15d3ee6213dbcb76f7152c6ffabc0c4852adf6aaf17d5aae47a8",
-    "engine-oral.js": "9d8e5c964417b61903117d83c9ca6d1813af1d2caa3030ee73a6fd4ebfe7974d",
-    "engine-sublingual.js": "2e06f080cefd649e3a8fa0f863773dcf5547d74dbb615e0bde32dae1c17e650b",
-    "engine-transdermal.js": "d367e1aa27c49020d1e04fc558746bdd9d0e5348a6ac0e9f209d469976b8f62b",
-    "engine-schedule.js": "275152286a935bc99466f5b9e55af0ee7b5bfc9ae847b7f2e4755a9682a4ce60",
+    "pk/core.js": "f3d4f87c2f1de8f364219f72ff0548cb218652bc5c5669b5cd6c23ced96014fc",
+    "pk/injection.js": "81e034e714c1968e77fc1a2c5ac4212e710099b35249faeb8478736b24b08ed7",
+    "pk/oral.js": "3499a9794499c220c6d340b33f44c62c6499b65f365ebf95437e71cdb4fc8ea9",
+    "pk/sublingual.js": "c9f25b68734f7f5ad1265028891642a72585442e38a1972cd461026b4d307a3c",
+    "pk/transdermal.js": "0b714ce53356dcff7ec83f8c2911b2dafa28559fa205c5dceaa5b2f2bea6744b",
+    "pk/api.js": "ea1e145d8815d67a734a3f730898c7f694a19a8476d1843bc21ba9c865f7dae4",
     "assets/model-data.js": "981295c7b8231cd375827380f5d1dd115dfacffcf71ac08d120dc868c2a79966",
     "assets/preset-library.js": "04c47fe5da87ae568b3af49c8ce8a63f2a44958df4e4a52c920ee12e95203393",
-    "app.js": "932e0668c9b62cf2d73025e85a3189c9ef8954987c4c284ed354b74f4cc0e82a",
-    "app-controls.js": "e5006ba34d7f97bb80bdc8146fa7f85062c35e4a93c5295253db1ef622fed1eb",
-    "app-tables.js": "739be812af40cdc13d1786fec44be1beef377e62860c6c2235998cf464617a4a",
-    "app-results.js": "acbf02e4355dcf3b3e7ff230e92d3783f09699d6f7dfd190e63315b07040b19c",
-    "app-chart.js": "fe155cdfa8977d077a7dfff7d4964213a2b7c268a5ea820f822184097ac45079",
-    "app-init.js": "5ef5cc95c7d239756e72f3dfd92b3e4c4c9f36f879a8c53b1e140fa978a9d1fc",
+    "ui/context.js": "b7a115738e6d6f5961ad634f1712caf4fe22f498e5e8998fff72e0b745d11bdc",
+    "ui/controls.js": "2fb799c720e9430eb08574828ff535e629ec89b766e58f2452f7841d37d8b3eb",
+    "ui/tables.js": "79193d8c52e1fc46763d28692798b2451105eb8ae08bf1e27f25dea312235d08",
+    "ui/results.js": "d4ae7473fcc8b8d12f7a7e3031b66d317438f4b5ea26f7263ba47908cfac9ac7",
+    "ui/chart.js": "e7125b91b8c1e3f5572dc1f1309b73031795d5576f4f1b155c43e26ca3cdc166",
+    "ui/bootstrap.js": "67ec1c6a4f4e66d00e957e7cf77e328ea6f1bec3e50bab62474f0da8f87f5b09",
+    "ui/main.js": "ef7a7abd4dbdd9a7ff5b30c40ad739b5be74ed198530ac5511f2ff6fa2f9d0e3",
+    "reference/panel.js": "959e2e7e8b4cb839ab4cb3408c53ffc0e2626b4ab2f25486f5c1230061c081c6",
+    "vendor/chart.umd.min.js": "81ffafe13c37e1b25793b020d446f4d9739b949dadb7f9f79d709a0cad781c2f",
   };
   for (const [relative, digest] of Object.entries(pinned)) {
     assert.equal(sha256(path.join(root, relative)), digest, relative);
   }
 
-  const context = { console };
-  context.window = context;
-  context.globalThis = context;
-  const vm = require("node:vm");
-  vm.createContext(context);
-  for (const relative of [
-    "assets/model-data.js",
-    "engine.js",
-    "engine-injection.js",
-    "engine-oral.js",
-    "engine-sublingual.js",
-    "engine-transdermal.js",
-    "engine-schedule.js",
-  ]) {
-    vm.runInContext(fs.readFileSync(path.join(root, relative), "utf8"), context, { filename: relative });
-  }
-  const E = context.EstradiolEngine;
+  globalThis.window = globalThis;
+  vm.runInThisContext(fs.readFileSync(path.join(root, "assets/model-data.js"), "utf8"), {
+    filename: "assets/model-data.js",
+  });
+  const { Engine: E } = await import("../sim/src/pk/api.js");
   const oralDoseEq = 272.4 / 356.5;
   const currentOral = Array.from({ length: 289 }, (_, i) =>
     i === 0 ? 0 : E.oralSingleDose((i * 0.25) / 24, oralDoseEq, E._DATA.oral.point));
@@ -165,7 +158,6 @@ test("production assets match their current hashes and remain demonstrably non-e
 test("estrannaise.js preset provenance retains the 49-record semantic baseline", () => {
   const sourceText = fs.readFileSync(path.join(root, "assets/preset-library.js"), "utf8");
   const context = { window: {} };
-  const vm = require("node:vm");
   vm.runInNewContext(sourceText, context, { filename: "assets/preset-library.js" });
   const library = context.window.ESTRADIOL_PRESET_LIBRARY_V2;
   const expectedSource = "estrannaise.js src/presets.js (MIT; Copyright (c) 2025 alix)";

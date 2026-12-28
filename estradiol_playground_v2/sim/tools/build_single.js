@@ -1,17 +1,20 @@
 #!/usr/bin/env node
-/* Inline every runtime asset under src/ into one portable HTML file (works from file://). */
-"use strict";
+/* Bundle the ES-module browser entry and inline every runtime asset into one portable HTML file. */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import * as esbuild from "esbuild";
 
-const fs = require("node:fs");
-const path = require("node:path");
-
-const TOOLS = __dirname;
+const TOOLS = path.dirname(fileURLToPath(import.meta.url));
 const SIM = path.resolve(TOOLS, "..");
 const SRC = path.join(SIM, "src");
 const OUT = path.join(SIM, "build", "standalone-app.html");
 // Legacy preset input for build_legacy_presets.mjs; not a browser asset.
 const SOURCE_ONLY = "assets/legacy/";
-const SOURCE_REG = /<script\b[^>]*\bsrc="(\.\/src\/[^"]+)"[^>]*>\s*<\/script>|<link\b[^>]*\bhref="(\.\/src\/[^"]+)"[^>]*>/g;
+const ENTRY_REL = "ui/main.js";
+const SOURCE_TAG_REG =
+  /<script\b[^>]*\bsrc="(\.\/src\/[^"]+)"[^>]*>\s*<\/script>|<link\b[^>]*\bhref="(\.\/src\/[^"]+)"[^>]*>/g;
+const MODULE_ATTR_REG = /\btype\s*=\s*["']module["']/;
 
 function walkFiles(dir) {
   const files = [];
@@ -67,13 +70,43 @@ function resolveAsset(ref) {
   return { absolute, relative };
 }
 
-function main() {
-  const runtimeFiles = walkFiles(SRC).filter((file) => !relativeToSrc(file).startsWith(SOURCE_ONLY));
-  const byRelative = new Map(runtimeFiles.map((file) => [relativeToSrc(file), file]));
+async function bundleEntry() {
+  const result = await esbuild.build({
+    absWorkingDir: SIM,
+    entryPoints: ["src/" + ENTRY_REL],
+    bundle: true,
+    write: false,
+    format: "esm",
+    platform: "browser",
+    target: "es2022",
+    charset: "utf8",
+    metafile: true,
+    logLevel: "silent",
+  });
+  const output = result.outputFiles[0];
+  if (!output) {
+    throw new Error("esbuild produced no JavaScript output");
+  }
+  const inputs = new Set(
+    Object.keys(result.metafile.inputs).map((file) => {
+      const absolute = path.isAbsolute(file) ? file : path.resolve(SIM, file);
+      return path.relative(SIM, absolute).split(path.sep).join("/");
+    }),
+  );
+  return { code: output.text, inputs };
+}
+
+async function main() {
+  const runtimeFiles = walkFiles(SRC)
+    .map(relativeToSrc)
+    .filter((relative) => !relative.startsWith(SOURCE_ONLY));
+  const bundle = await bundleEntry();
+  const withBundle = bundle.code.replaceAll("</script", "<\\/script");
   let html = fs.readFileSync(path.join(SIM, "index.html"), "utf8");
   const used = new Set();
+  let moduleEntries = 0;
 
-  html = html.replace(SOURCE_REG, (tag, scriptRef, linkRef) => {
+  html = html.replace(SOURCE_TAG_REG, (tag, scriptRef, linkRef) => {
     const ref = scriptRef || linkRef;
     const { absolute, relative } = resolveAsset(ref);
     if (!fs.existsSync(absolute)) {
@@ -85,6 +118,13 @@ function main() {
       if (!relative.endsWith(".js")) {
         throw new Error("Only JavaScript scripts can be inlined as <script>: " + ref);
       }
+      if (MODULE_ATTR_REG.test(tag)) {
+        if (relative !== ENTRY_REL) {
+          throw new Error("Unexpected module entry: " + ref + "; expected src/" + ENTRY_REL);
+        }
+        moduleEntries++;
+        return '<script type="module">' + withBundle + "</script>";
+      }
       return "<script>" + oneLineScript(text) + "</script>";
     }
     if (!relative.endsWith(".css")) {
@@ -93,9 +133,22 @@ function main() {
     return "<style>" + oneLineStyle(text) + "</style>";
   });
 
-  const unused = [...byRelative.keys()].filter((relative) => !used.has(relative));
-  if (unused.length) {
-    throw new Error("src files not referenced by index.html: " + JSON.stringify(unused));
+  if (moduleEntries !== 1) {
+    throw new Error("index.html must reference exactly one module entry: src/" + ENTRY_REL);
+  }
+  const uncovered = [];
+  for (const relative of runtimeFiles) {
+    const moduleFile = /^(pk|ui|reference)\//.test(relative);
+    if (moduleFile) {
+      if (!bundle.inputs.has("src/" + relative)) {
+        uncovered.push(relative);
+      }
+    } else if (!used.has(relative)) {
+      uncovered.push(relative);
+    }
+  }
+  if (uncovered.length) {
+    throw new Error("src files not included in the build: " + JSON.stringify(uncovered));
   }
   const external = html.match(/(?:src|href)="\.\/src\/[^"]*"/g) || [];
   if (external.length) {
@@ -103,7 +156,18 @@ function main() {
   }
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, html, "utf8");
-  console.log("wrote", OUT, fs.statSync(OUT).size, "bytes", "inlined", used.size, "src files");
+  console.log(
+    "wrote",
+    OUT,
+    fs.statSync(OUT).size,
+    "bytes",
+    "bundled",
+    bundle.inputs.size,
+    "JS modules;",
+    "inlined",
+    used.size,
+    "direct src files",
+  );
 }
 
-main();
+await main();

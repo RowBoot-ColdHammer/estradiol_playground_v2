@@ -1,15 +1,14 @@
 import js from "@eslint/js";
 import globals from "globals";
+import prettier from "eslint-plugin-prettier/recommended";
 
 export default [
   {
-    ignores: [
-      "node_modules/**",
-      "src/chart.umd.min.js",
-    ],
+    // Lint every JS/MJS file except node_modules, protected assets and vendor code.
+    ignores: ["node_modules/**", "src/assets/**", "src/vendor/**"],
   },
   {
-    files: ["**/*.js"],
+    files: ["**/*.js", "**/*.mjs"],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "module",
@@ -17,7 +16,6 @@ export default [
         ...globals.browser,
         ...globals.es2021,
         Chart: "readonly",
-        module: "readonly",
       },
     },
     rules: {
@@ -27,11 +25,18 @@ export default [
     },
   },
   {
-    files: ["tools/**/*.js"],
+    files: ["tests/**/*.mjs", "tools/**/*.js", "tools/**/*.mjs"],
     languageOptions: {
       globals: {
         ...globals.node,
       },
+    },
+  },
+  prettier,
+  {
+    files: ["**/*.js", "**/*.mjs"],
+    rules: {
+      curly: ["error", "all"],
     },
   },
 ];

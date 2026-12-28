@@ -14,17 +14,29 @@ and CSV export.
 
 ## Package contents
 
-- `index.html` — source entry page.
-- `src/` — browser runtime (`app.js`, `app-controls.js`, `app-tables.js`,
-  `app-results.js`, `app-chart.js`, `app-init.js`, `styles.css`,
-  `reference-mode.js`) and its assets (`src/assets/`). `app.js` holds shared
-  state and helpers; the five `app-*.js` modules hold presets/controls,
-  tables, result assembly, charting and startup wiring respectively.
+- `index.html` — source entry page; loads the classic payloads and the
+  `src/ui/main.js` ES-module entry point.
+- `src/` — ES-module browser runtime and its assets. `src/pk/` contains the calculation
+  modules (`core.js`, route models `injection.js`, `oral.js`, `sublingual.js`,
+  `transdermal.js`, and `api.js` for the unified schedule API). `src/ui/`
+  contains the browser layer (`main.js`, `context.js`, `controls.js`,
+  `tables.js`, `results.js`, `chart.js`, `bootstrap.js`). `styles.css` stays
+  in `src/`. The opt-in
+  reference/test panel lives in `src/reference/panel.js`; model and preset
+  payloads live in `src/assets/`.
+- `src/vendor/` — fixed third-party code kept for the offline single-file
+  build, currently `chart.umd.min.js`. This directory is excluded from ESLint.
+  Prefer an npm dependency when practical; vendor a file only when its version
+  is effectively fixed and the minimal standalone build needs it inlined.
 - `tools/` — the Node builders `build_legacy_presets.mjs` and
   `build_single.js`.
-- `tests/` — self-contained JavaScript math tests and their local fixture data.
-- `doc/` — the [documentation index](doc/README.md) and the
-  [injectable estradiol mathematics report](doc/researches/injection_mathematics.md).
+- `.prettierrc.json` — Prettier settings used by the ESLint integration.
+- `tests/` — the self-contained JavaScript math tests and their local fixture data.
+  The browser-controller characterization test lives outside the public package
+  at `../ui-test/app.test.mjs`.
+- `doc/` — the [documentation index](doc/README.md) and the five mathematical
+  reports for the injection, transdermal, oral, sublingual and Superimposition
+  views.
 - `build/standalone-app.html` — the offline single-file build.
 - [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
@@ -57,26 +69,34 @@ npm test
 `npm run build` regenerates `src/assets/preset-library.js` from
 `src/assets/legacy/estrannaise.js/src/presets.js` and then rebuilds
 `build/standalone-app.html` from `index.html` and `src/` with the two scripts
-in `tools/`. The HTML builder recursively scans `src/`, resolves every
-`./src/...` script and stylesheet reference in `index.html`, and inlines each
-runtime `.js`/`.css` file as a one-line `<script>`/`<style>` block; it fails if
-a runtime file is unreferenced or any `./src/` reference remains. JavaScript
-line comments are removed before newline compaction, and the build-only
-`src/assets/legacy/` preset input is excluded.
+in `tools/`. The HTML builder bundles the `src/ui/main.js` ES-module entry and
+its imports with esbuild, inlines the bundle as a `<script type="module">`,
+and inlines the directly referenced classic scripts and stylesheet as
+`<script>`/`<style>` blocks. It fails if a runtime module is unreachable from
+the entry, a runtime file is not included, or any `./src/` reference remains.
+The build-only `src/assets/legacy/` preset input is excluded.
+
+`npm run lint` runs Prettier through `eslint-plugin-prettier`. Prettier formats
+with a 100-character print width, two-space indentation, and wraps long
+imports with one binding per line; commas count toward that width. ESLint also
+requires braces for every control-flow block. Protected assets and vendor code
+are excluded from linting and formatting.
 
 `npm test` runs the self-contained JavaScript math tests: the engine test
 (`tests/engine.test.mjs`) and the four-route suite parity check
 (`tests/four_route_suite_parity.mjs`) against its local copy of the known
 scenario matrix, summaries and scenario CSVs under `tests/data/four_route/`.
-The build and test scripts use only Node.js built-ins; `npm install` is needed
-only for the ESLint tooling. The build, lint and test scripts require Node.js
-`^20.19.0 || ^22.13.0 || >=24`; Python 3 is required only for the optional
-`npm start` static server.
+The test scripts use only Node.js built-ins; `npm install` is needed for the
+ESLint tooling and the esbuild bundler used by `npm run build`. The build, lint
+and test scripts require Node.js `^20.19.0 || ^22.13.0 || >=24`; Python 3 is
+required only for the optional `npm start` static server.
 
 ## Model notes and provenance limits
 
 The simulator is a static JavaScript implementation. Its runtime equations are
-in `src/engine.js` and the route modules `src/engine-*.js`; the parameter payload, stored draws and exploratory
+in `src/pk/core.js`, the route modules
+`src/pk/{injection,oral,sublingual,transdermal}.js`, and the unified schedule
+API `src/pk/api.js`; the parameter payload, stored draws and exploratory
 sublingual anchor grid are in `src/assets/model-data.js`; and the generated
 preset library is in `src/assets/preset-library.js`.
 

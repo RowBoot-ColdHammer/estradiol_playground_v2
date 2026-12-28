@@ -20,11 +20,13 @@ The browser application is a static HTML/JavaScript package under `sim/`; no
 Rust target or `Cargo.toml` is part of this layout.
 
 - `sim/index.html` — browser entry page.
-- `sim/src/` — runtime code and data assets (`app.js`, `app-controls.js`,
-  `app-tables.js`, `app-results.js`, `app-chart.js`, `app-init.js`,
-  `styles.css`, `reference-mode.js` and `assets/`). `app.js` holds the shared
-  state and helpers; the five `app-*.js` modules hold presets/controls,
-  tables, result assembly, charting and startup wiring respectively.
+- `sim/src/` — ES-module browser runtime and its assets. `src/pk/` holds the
+  calculation modules (`core.js`, `injection.js`, `oral.js`, `sublingual.js`,
+  `transdermal.js`, `api.js`); `src/ui/` holds the browser layer (`main.js`,
+  `context.js`, `controls.js`, `tables.js`, `results.js`, `chart.js`,
+  `bootstrap.js`); the opt-in reference panel is `src/reference/panel.js`.
+  `src/assets/` holds generated data and preset payloads, `src/vendor/` holds
+  the fixed Chart.js bundle, and `styles.css` remains at `src/`.
 - `sim/tools/` — Node generators: `build_legacy_presets.mjs` for the preset
   library and `build_single.js` for the portable HTML file.
 - `sim/tests/` — self-contained JavaScript math checks: the engine test and
@@ -34,7 +36,8 @@ Rust target or `Cargo.toml` is part of this layout.
   fixtures, kept outside the public `sim/` package.
 - `sim/src/assets/legacy/estrannaise.js/src/presets.js` — byte-identical estrannaise.js
   preset source used by the preset builder.
-- `ui-test/` — Python browser smoke tests.
+- `ui-test/` — workspace-only JS UI characterization and Python browser smoke
+  tests, all outside the public `sim/` package.
 - `tools/build_model_data.py` — Python generator for
   `sim/src/assets/model-data.js`; it reads `../build_inputs/estradiol_v2_2026/`.
 - `sim/build/standalone-app.html` — generated portable single-file deliverable.
@@ -49,7 +52,7 @@ The owner's provenance statement is that `estradiol-playground` was an earlier
 local project that grew into this project. Only the old dose-table UI structure
 (layout, style and behaviour conventions) came from it; no source code and no
 preset data did. Historical snapshot metadata conflicts with that statement and
-is disclosed in `../../references_source_code/SOURCE.md`.
+is disclosed in `../../docs/THIRD_PARTY_NOTICES/SOURCE.md`.
 
 The 29 normalized presets in the `estrannaise` group instead come from
 `sim/src/assets/legacy/estrannaise.js/src/presets.js`, a byte-identical copy of the
@@ -257,7 +260,9 @@ writes `sim/build/standalone-app.html`). The Node builder
 Python copy has been removed. `npm test` runs only the self-contained
 JavaScript math checks in `sim/`: the engine test and the four-route parity
 runner. The workspace-only reference-model provenance test lives in
-`tests-private/` and is not part of the public package.
+`tests-private/`, and the JS UI characterization test is
+`ui-test/app.test.mjs` (`node --test ui-test/app.test.mjs` from this directory);
+both are outside the public package.
 
 `ui_smoke.py` (Playwright + system Chrome) checks the old table editing,
 hours/days everyday repetition, add/delete/clear, custom oral/gel mixing,
@@ -299,20 +304,20 @@ The calculator also exposes a separate, non-default **Reference/test mode** for 
 - Supported scenarios are fixed: **ORAL-M0 / ORAL-S1** (single-dose 1 mg EV fasting reference tablet) and **TRANS-PATCH-M0 / TRANS-PATCH-S1** (original VIVELLE 0.05 mg/day matrix patch, abdomen, 84 h wear, label-tier mean). The only patch choice is the labelled geometric-midpoint placeholder `6.740178 h` or label-range sensitivity endpoints `5.9`/`7.7 h`.
 - Every result shows `PLACEHOLDER ONLY — NOT VALIDATED`, low-confidence limits, returned warnings, scoped time-course samples and repository-relative spec/v4 provenance hashes. Patch `Cmax`/`Tmax` fluctuation are shown as not predicted (the constant-input model is flat at steady state).
 - **INJ-EV-M0** (unresolved `k_rel`, `k_e`, `V_app`) and **SL-M0** (all kinetic parameters unresolved) are explicitly unavailable. Gel, spray, emulsion, reservoir and combination patches are not covered. There are no uncertainty bands, dosing recommendations or claims of clinical/external validation.
-- Implementation: `sim/src/assets/reference-models.js` (standalone namespace `EstradiolReferenceModels`) and `sim/src/reference-mode.js` (opt-in controller). The canonical evidence/spec package is under `researches/common/model_program/`; it links to and does not replace the canonical literature-audit archive.
-- Reference mode remains separate and does not alter the production computation. The 2026-12-24 four-route program separately extended the engine formulas (now `sim/src/engine*.js`), `sim/src/assets/model-data.js`, `sim/src/assets/preset-library.js` and the UI controller (now `sim/src/app*.js`) with the exploratory sublingual route and the `Superimposition` label; default injection/transdermal/oral numerical baselines remain unchanged.
+- Implementation: `sim/src/assets/reference-models.js` (standalone namespace `EstradiolReferenceModels`) and `sim/src/reference/panel.js` (opt-in controller). The canonical evidence/spec package is under `researches/common/model_program/`; it links to and does not replace the canonical literature-audit archive.
+- Reference mode remains separate and does not alter the production computation. The 2026-12-24 four-route program separately extended the engine formulas (now `sim/src/pk/*.js`), `sim/src/assets/model-data.js`, `sim/src/assets/preset-library.js` and the UI controller (now `sim/src/ui/*.js`) with the exploratory sublingual route and the `Superimposition` label; default injection/transdermal/oral numerical baselines remain unchanged.
 
 ## File inventory
 
 | File | Purpose |
 |---|---|
-| `sim/index.html`, `sim/src/styles.css`, `sim/src/app.js`, `sim/src/app-controls.js`, `sim/src/app-tables.js`, `sim/src/app-results.js`, `sim/src/app-chart.js`, `sim/src/app-init.js` | Source page: old table editor + Chart.js; the controller is split into six loaded modules |
-| `sim/src/engine.js`, `sim/src/engine-injection.js`, `sim/src/engine-oral.js`, `sim/src/engine-sublingual.js`, `sim/src/engine-transdermal.js`, `sim/src/engine-schedule.js` | Pure v2 formulas: single, periodic steady, transdermal, oral, exploratory sublingual, mixed custom |
+| `sim/index.html`, `sim/src/styles.css`, `sim/src/ui/main.js`, `sim/src/ui/context.js`, `sim/src/ui/controls.js`, `sim/src/ui/tables.js`, `sim/src/ui/results.js`, `sim/src/ui/chart.js`, `sim/src/ui/bootstrap.js` | Source page: old table editor + Chart.js; the controller is split into modules loaded from `main.js` |
+| `sim/src/pk/core.js`, `sim/src/pk/injection.js`, `sim/src/pk/oral.js`, `sim/src/pk/sublingual.js`, `sim/src/pk/transdermal.js`, `sim/src/pk/api.js` | Pure v2 formulas: single, periodic steady, transdermal, oral, exploratory sublingual, mixed custom |
 | `sim/src/assets/model-data.js` | Generated v2 parameters, posterior draws, menstrual reference data, and the exploratory 52-point sublingual anchor grid |
 | `sim/src/assets/preset-library.js` | 49 normalized presets generated by `sim/tools/build_legacy_presets.mjs` |
-| `sim/src/chart.umd.min.js` | Vendored Chart.js 4.4.1 |
+| `sim/src/vendor/chart.umd.min.js` | Vendored Chart.js 4.4.1 |
 | `sim/src/assets/reference-models.js` | Separate `EstradiolReferenceModels` placeholder module (ORAL-M0, TRANS-PATCH-M0 only; no production side effects) |
-| `sim/src/reference-mode.js` | Opt-in reference/test panel controller; closed by default |
+| `sim/src/reference/panel.js` | Opt-in reference/test panel controller; closed by default |
 | `sim/README.md`, `sim/LICENSE`, `sim/package.json`, `sim/eslint.config.mjs` | Simulator package overview, MIT license, npm scripts and ESLint configuration |
 | `sim/tools/build_legacy_presets.mjs` | Convert estrannaise.js and v2 route presets into `sim/src/assets/preset-library.js` |
 | `sim/tools/build_single.js` | Inline CSS/JS/Chart.js into `sim/build/standalone-app.html` |
@@ -323,4 +328,5 @@ The calculator also exposes a separate, non-default **Reference/test mode** for 
 | `FOUR_ROUTE_INTEGRATION_LOG.md` | Stage 5 integration differences, validation evidence and the 0.25 h sublingual custom-grid fix |
 | `tests-private/reference_models.test.mjs`, `tests-private/fixtures/reference_python_fixtures.json` | Workspace-only JS/Python contract, provenance hash, blocking and non-equivalence checks; not part of the public package |
 | `ui-test/reference_mode_smoke.py` | Standard-library headless-Chrome smoke for source and portable opt-in mode |
+| `ui-test/app.test.mjs` | Workspace-only JS characterization test of the UI controller modules (not part of the public `sim/` test set) |
 | `sim/build/standalone-app.html` | Final portable build |
