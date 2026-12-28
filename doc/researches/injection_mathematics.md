@@ -675,7 +675,7 @@ Paths are relative to the simulator package root for artifacts included in this 
 | `src/assets/preset-library.js` | `e0b62ee69484c61b044c8626125c4449e13ccae02b09563af4454871a3cacf9e` | `ev-4-weekly`, `ev-6-weekly`, `ev-8-weekly` definitions (112-day windows, repeated rows) |
 | `tests/engine.test.mjs` | `1e8468bdb5547e38be1abdac170d6efee0769be6a4a9f781262b666799da4183` | Numerical anchors, equal-rate checks, dose linearity, steady-state identities, schedule superposition |
 | `tests/four_route_suite_parity.mjs` | `58e91b2381753bd69f987c1679af1a6aeb75ed3192b8710b4c814279d4d2456a` | 27/27 parity of the integrated simulator against the local four-route dataset |
-| `index.html` | `719ba1170440417c5c5c44c8aac64478ee8318366b0df26b89e4eb75ee9b9d65` | Browser entry page and classic-script/module loading order |
+| `index.html` | `78e4fdc3f033d72d1456794bfbabb0d615acfeaaf66367c7a37ebab43368981e` | Browser entry page and classic-script/module loading order |
 | `tests/data/four_route/` | scenario matrix `5588d920a84164cbb84d67e4c10cbc6e9f7da5a1f4fd583e853568daeb6babc1` | Local known scenario inputs and reference outputs used by the parity check |
 | Simulator README (`README.md`) | `a5ce3aecd05513e8796b3e5904f3f05caa205c55674f4586cc4d8374227095fd` | Route status, preset behavior, numeric anchors, provenance limits |
 | Workspace frozen v2 source payload `model_data.json` (not included in this package) | `9118556916c91324cc022ffb6b168a77906fab38c350db47d9956f8981371c56` | Frozen source payload copied into `model-data.js` (`PKParameters`, `mcmcSamplesPK`) |

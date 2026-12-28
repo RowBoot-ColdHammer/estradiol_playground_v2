@@ -420,7 +420,7 @@ These are model outputs at example presets (30-day steady-state grid; 96-draw ba
 | `src/assets/preset-library.js` | `e0b62ee69484c61b044c8626125c4449e13ccae02b09563af4454871a3cacf9e` | Oral presets `4mg_2x2`, `6mg_3x2`, `8mg_2x4` |
 | `tests/engine.test.mjs` | `1e8468bdb5547e38be1abdac170d6efee0769be6a4a9f781262b666799da4183` | Oral AUC, integral, average and tolerance checks |
 | `tests/four_route_suite_parity.mjs` | `58e91b2381753bd69f987c1679af1a6aeb75ed3192b8710b4c814279d4d2456a` | 27/27 parity of the integrated simulator against the local four-route dataset |
-| `index.html` | `719ba1170440417c5c5c44c8aac64478ee8318366b0df26b89e4eb75ee9b9d65` | Browser entry page and classic-script/module loading order |
+| `index.html` | `78e4fdc3f033d72d1456794bfbabb0d615acfeaaf66367c7a37ebab43368981e` | Browser entry page and classic-script/module loading order |
 | `tests/data/four_route/` | scenario matrix `5588d920a84164cbb84d67e4c10cbc6e9f7da5a1f4fd583e853568daeb6babc1` | Local reference scenario inputs/outputs |
 | Simulator README (`README.md`) | `a5ce3aecd05513e8796b3e5904f3f05caa205c55674f4586cc4d8374227095fd` | Route status, preset behavior, numeric anchors and provenance limits |
 | Workspace lineage table `PARAMETERS.csv` (not included in this package) | `69924fc96e79f0a99ebc61d171bd7c1a4cf6fe75545cda743fd1ccd2b1548714` | Oral parameter values, units, local-fit status and source list |

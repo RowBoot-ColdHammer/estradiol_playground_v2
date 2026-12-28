@@ -285,7 +285,7 @@ The report passed its internal implementation accuracy gate on 2026-12-28 at thi
 | `src/assets/preset-library.js` | `e0b62ee69484c61b044c8626125c4449e13ccae02b09563af4454871a3cacf9e` | `ester-monotherapies`, `superimposition-four-routes`, group/count data |
 | `tests/engine.test.mjs` | `1e8468bdb5547e38be1abdac170d6efee0769be6a4a9f781262b666799da4183` | Five-event additivity check and route checks |
 | `tests/four_route_suite_parity.mjs` | `58e91b2381753bd69f987c1679af1a6aeb75ed3192b8710b4c814279d4d2456a` | 27/27 single-route parity |
-| `index.html` | `719ba1170440417c5c5c44c8aac64478ee8318366b0df26b89e4eb75ee9b9d65` | Tab label, custom-table hint and script order |
+| `index.html` | `78e4fdc3f033d72d1456794bfbabb0d615acfeaaf66367c7a37ebab43368981e` | Tab label, custom-table hint and script order |
 | `tests/data/four_route/` | matrix `5588d920a84164cbb84d67e4c10cbc6e9f7da5a1f4fd583e853568daeb6babc1` | Local scenario inputs and outputs |
 | `tests/data/four_route/outputs/sublingual_scenarios.csv` | `3731b5c32e249cc9e7b62fa1aabe0bd565d98aa48795741ed01a7f8b22400818` | Sublingual reference curves used by parity |
 | `tests/data/four_route/outputs/sublingual_summary.json` | `49579ddaa9260a578f95ee99163053968ad98b281efd2f5c62a5ed5761a4c906` | Sublingual reference metrics used by parity |
