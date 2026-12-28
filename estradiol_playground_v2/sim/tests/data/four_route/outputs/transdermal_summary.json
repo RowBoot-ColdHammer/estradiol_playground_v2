@@ -1,0 +1,597 @@
+{
+  "schema_version": "estradiol-four-route-output-summary-1.0",
+  "route": "transdermal",
+  "generated_by": "frozen Stage 4 four-route simulation runner",
+  "generated_at": "2026-12-24",
+  "units": {
+    "time": "hours since first dose",
+    "concentration": "pg/mL"
+  },
+  "baseline": "exogenous estradiol increment above zero baseline; no endogenous baseline is added",
+  "summary_kind": "derived_central_metrics_from_raw_model_output; not an independent estimate",
+  "inputs": {
+    "scenario_matrix_sha256": "5588d920a84164cbb84d67e4c10cbc6e9f7da5a1f4fd583e853568daeb6babc1",
+    "models_json_sha256": "bd021f497240c58b0e8d9b4725f296a7d76175ec86a0b94d337cc3a18503cdf2",
+    "model_data_sha256": "7fa2e3d35773dbf195ad707444f077db50eecae53f63b64892d4fd153b29f365",
+    "oral_m0_spec_sha256": "9ddaea67973e842db58f6bab6ce4b7472d0fa52add23fd563dbe2d3dc84c31fb"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "TRD-S1",
+      "title": "Gel 0.75 mg E2 every 24 h, periodic steady state",
+      "route": "transdermal",
+      "model_id": "TRANS-GEL-M0",
+      "model_version": "v2-2026",
+      "model_key": "gel",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "project-local exploratory fit to published summary statistics"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 0.75,
+        "unit": "mg E2 per application",
+        "schedule": "every 24 h",
+        "interval_h": 24.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 0.75,
+        "grid": "uniform",
+        "n_rows": 1793
+      },
+      "band": {
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "evenly_spaced_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced stored deliberately wide gel-fit draws; not a calibrated confidence interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 34.34666694584473,
+        "peakTimeDays": 55.34375,
+        "trough": 27.235409488036566,
+        "troughTimeDays": 55.0,
+        "average": 31.45620442653275,
+        "end": 27.235409488036566,
+        "cycleStartDays": 55.0,
+        "cycleDays": 1.0
+      },
+      "central_curve": {
+        "max_pg_ml": 34.34666694584473,
+        "min_pg_ml": 27.235409488036566,
+        "first_pg_ml": 27.235409488036566,
+        "last_pg_ml": 27.235409488036566
+      },
+      "band_curve": {
+        "p05_min": 17.68126902708474,
+        "p05_max": 21.296543314086104,
+        "p95_min": 44.04375868166576,
+        "p95_max": 52.270925981046034,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/transdermal_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-321",
+        "E2L-322",
+        "E2L-323",
+        "E2L-157"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "linear_time_invariant_models",
+        "steady_state_periodic_representation"
+      ],
+      "limitations": [
+        "Deliberately wide band is not a calibrated confidence interval."
+      ],
+      "gaps": [
+        "sparse heterogeneous gel data; product/formulation differences; no washing/site/skin-temperature model"
+      ],
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s1"
+    },
+    {
+      "scenario_id": "TRD-S2",
+      "title": "Gel 0.75 mg E2 every 12 h, periodic steady state",
+      "route": "transdermal",
+      "model_id": "TRANS-GEL-M0",
+      "model_version": "v2-2026",
+      "model_key": "gel",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "project-local exploratory fit to published summary statistics"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 0.75,
+        "unit": "mg E2 per application",
+        "schedule": "every 12 h",
+        "interval_h": 12.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 0.75,
+        "grid": "uniform",
+        "n_rows": 1793
+      },
+      "band": {
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "evenly_spaced_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced stored deliberately wide gel-fit draws; not a calibrated confidence interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 64.43865440828502,
+        "peakTimeDays": 55.71875,
+        "trough": 60.64689359026006,
+        "troughTimeDays": 55.5,
+        "average": 62.912408853065486,
+        "end": 60.64689359026006,
+        "cycleStartDays": 55.5,
+        "cycleDays": 0.5
+      },
+      "central_curve": {
+        "max_pg_ml": 64.43865440828502,
+        "min_pg_ml": 60.64689359026006,
+        "first_pg_ml": 60.64689359026006,
+        "last_pg_ml": 60.64689359026006
+      },
+      "band_curve": {
+        "p05_min": 38.83503052770692,
+        "p05_max": 40.403374642757626,
+        "p95_min": 95.31950551229086,
+        "p95_max": 99.87320214241169,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/transdermal_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-321",
+        "E2L-322",
+        "E2L-323",
+        "E2L-157"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "linear_time_invariant_models",
+        "steady_state_periodic_representation"
+      ],
+      "limitations": [
+        "Deliberately wide band is not a calibrated confidence interval."
+      ],
+      "gaps": [
+        "sparse heterogeneous gel data; product/formulation differences; no washing/site/skin-temperature model"
+      ],
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s2"
+    },
+    {
+      "scenario_id": "TRD-S3",
+      "title": "Twice-weekly patch 50 mcg/day, periodic steady state",
+      "route": "transdermal",
+      "model_id": "TRANS-PATCH-M0",
+      "model_version": "v2-2026",
+      "model_key": "tw",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "inherited estrannaise.js patch model with label-context comparison"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 50.0,
+        "unit": "mcg/day nominal release",
+        "schedule": "wear/change every 3.5 days",
+        "interval_h": 84.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 5377
+      },
+      "band": {
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "evenly_spaced_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced stored wide patch-model draws; not a calibrated confidence interval and not validated.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 45.910146493755505,
+        "peakTimeDays": 53.3125,
+        "trough": 23.114492831854076,
+        "troughTimeDays": 52.510416666666664,
+        "average": 35.06844907141532,
+        "end": 23.138857690469344,
+        "cycleStartDays": 52.5,
+        "cycleDays": 3.5
+      },
+      "central_curve": {
+        "max_pg_ml": 45.910146493755505,
+        "min_pg_ml": 23.114492831854076,
+        "first_pg_ml": 23.138857690469344,
+        "last_pg_ml": 23.138857690469344
+      },
+      "band_curve": {
+        "p05_min": 16.43439162023824,
+        "p05_max": 33.647532555243586,
+        "p95_min": 36.43253666763077,
+        "p95_max": 69.97811447418123,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/transdermal_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-280",
+        "E2L-281",
+        "E2L-282",
+        "E2L-292",
+        "E2L-295",
+        "E2L-293",
+        "E2L-294"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "linear_time_invariant_models",
+        "steady_state_periodic_representation"
+      ],
+      "limitations": [
+        "Patch wear/removal is a model mechanism; removal tail is not validated."
+      ],
+      "gaps": [
+        "twice-weekly model known to run below some labels",
+        "post-removal tail lacks direct human validation",
+        "residual patch mass unresolved"
+      ],
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s3"
+    },
+    {
+      "scenario_id": "TRD-S4",
+      "title": "Once-weekly patch 50 mcg/day, periodic steady state",
+      "route": "transdermal",
+      "model_id": "TRANS-PATCH-M0",
+      "model_version": "v2-2026",
+      "model_key": "ow",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "inherited estrannaise.js patch model with label-context comparison"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 50.0,
+        "unit": "mcg/day nominal release",
+        "schedule": "wear/change every 7 days",
+        "interval_h": 168.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 5377
+      },
+      "band": {
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "evenly_spaced_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced stored wide patch-model draws; not a calibrated confidence interval and not validated.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 56.82791535470381,
+        "peakTimeDays": 49.822916666666664,
+        "trough": 29.994086560352947,
+        "troughTimeDays": 49.0,
+        "average": 43.129561991458736,
+        "end": 29.994086560352947,
+        "cycleStartDays": 49.0,
+        "cycleDays": 7.0
+      },
+      "central_curve": {
+        "max_pg_ml": 56.82791535470381,
+        "min_pg_ml": 29.994086560352947,
+        "first_pg_ml": 29.994086560352947,
+        "last_pg_ml": 29.994086560352947
+      },
+      "band_curve": {
+        "p05_min": 17.973304433427884,
+        "p05_max": 36.26036567592321,
+        "p95_min": 43.37675427355742,
+        "p95_max": 79.58268518827114,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/transdermal_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-069",
+        "E2L-070",
+        "E2L-093",
+        "E2L-094",
+        "E2L-295",
+        "E2L-310"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "linear_time_invariant_models",
+        "steady_state_periodic_representation"
+      ],
+      "limitations": [
+        "Patch wear/removal is a model mechanism; removal tail is not validated."
+      ],
+      "gaps": [
+        "once-weekly patch Cmax is lower than some labels",
+        "post-removal tail lacks direct human validation",
+        "residual patch mass unresolved"
+      ],
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s4"
+    },
+    {
+      "scenario_id": "TRD-S5",
+      "title": "Twice-weekly patch 100 mcg/day, periodic steady state",
+      "route": "transdermal",
+      "model_id": "TRANS-PATCH-M0",
+      "model_version": "v2-2026",
+      "model_key": "tw",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "inherited estrannaise.js patch model with label-context comparison"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 100.0,
+        "unit": "mcg/day nominal release",
+        "schedule": "wear/change every 3.5 days",
+        "interval_h": 84.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 5377
+      },
+      "band": {
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "evenly_spaced_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced stored wide patch-model draws; not a calibrated confidence interval and not validated.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 91.82029298751101,
+        "peakTimeDays": 53.3125,
+        "trough": 46.22898566370815,
+        "troughTimeDays": 52.510416666666664,
+        "average": 70.13689814283065,
+        "end": 46.27771538093869,
+        "cycleStartDays": 52.5,
+        "cycleDays": 3.5
+      },
+      "central_curve": {
+        "max_pg_ml": 91.82029298751101,
+        "min_pg_ml": 46.22898566370815,
+        "first_pg_ml": 46.27771538093869,
+        "last_pg_ml": 46.27771538093869
+      },
+      "band_curve": {
+        "p05_min": 32.86878324047648,
+        "p05_max": 67.29506511048717,
+        "p95_min": 72.86507333526154,
+        "p95_max": 139.95622894836245,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/transdermal_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-280",
+        "E2L-281",
+        "E2L-282",
+        "E2L-292",
+        "E2L-295",
+        "E2L-293",
+        "E2L-294"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "linear_time_invariant_models",
+        "steady_state_periodic_representation"
+      ],
+      "limitations": [
+        "Patch wear/removal is a model mechanism; removal tail is not validated."
+      ],
+      "gaps": [
+        "twice-weekly model known to run below some labels",
+        "post-removal tail lacks direct human validation",
+        "residual patch mass unresolved"
+      ],
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s5"
+    },
+    {
+      "scenario_id": "TRD-S6",
+      "title": "Twice-weekly patch 50 mcg/day, three applications then stop",
+      "route": "transdermal",
+      "model_id": "TRANS-PATCH-M0",
+      "model_version": "v2-2026",
+      "model_key": "tw",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "inherited estrannaise.js patch model with label-context comparison"
+      },
+      "calculation_kind": "finite_schedule",
+      "dose": {
+        "value": 50,
+        "unit": "mcg/day nominal release",
+        "schedule": "applications at days 0, 3.5 and 7; removed 3.5 days after each application; no further applications",
+        "interval_h": 84.0,
+        "n_doses": 3,
+        "events": [
+          {
+            "time_h": 0.0,
+            "dose": 50
+          },
+          {
+            "time_h": 84.0,
+            "dose": 50
+          },
+          {
+            "time_h": 168.0,
+            "dose": 50
+          }
+        ]
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 840.0,
+        "step_h": 0.5,
+        "grid": "uniform",
+        "n_rows": 1681
+      },
+      "band": {
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "first_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced stored wide patch-model draws; not a calibrated confidence interval and not validated.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 45.91014649375571,
+        "peakTimeDays": 7.8125,
+        "trough": 0.0,
+        "troughTimeDays": 0.0,
+        "average": 10.520534542845866,
+        "end": 1.6794578785951083e-44,
+        "cycleStartDays": 0.0,
+        "cycleDays": 35.0
+      },
+      "central_curve": {
+        "max_pg_ml": 45.91014649375571,
+        "min_pg_ml": 0.0,
+        "first_pg_ml": 0.0,
+        "last_pg_ml": 1.6794578785951083e-44
+      },
+      "band_curve": {
+        "p05_min": 0.0,
+        "p05_max": 30.737702879327443,
+        "p95_min": 0.0,
+        "p95_max": 71.92993571828049,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/transdermal_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-280",
+        "E2L-281",
+        "E2L-282",
+        "E2L-292",
+        "E2L-295",
+        "E2L-293",
+        "E2L-294"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "patch_bolus_then_removal_mechanism",
+        "washout_extrapolation_after_last_dose"
+      ],
+      "limitations": [
+        "Post-removal tail is a model mechanism and is not directly validated."
+      ],
+      "gaps": [
+        "no dense post-removal human curve",
+        "residual patch mass unresolved"
+      ],
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s6"
+    },
+    {
+      "scenario_id": "TRD-S7",
+      "title": "Gel 0.75 mg E2 single application",
+      "route": "transdermal",
+      "model_id": "TRANS-GEL-M0",
+      "model_version": "v2-2026",
+      "model_key": "gel",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "project-local exploratory fit to published summary statistics"
+      },
+      "calculation_kind": "single_dose",
+      "dose": {
+        "value": 0.75,
+        "unit": "mg E2 per application",
+        "schedule": "single application at t=0",
+        "interval_h": null,
+        "n_doses": 1
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 120.0,
+        "step_h": 0.5,
+        "grid": "uniform",
+        "n_rows": 241
+      },
+      "band": {
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "first_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced stored deliberately wide gel-fit draws; not a calibrated confidence interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 11.8771373302312,
+        "peakTimeDays": 0.5208333333333334,
+        "trough": -3.4349502870476237e-15,
+        "troughTimeDays": 0.0,
+        "average": 5.637810419241984,
+        "end": 1.5482295076251913,
+        "cycleStartDays": 0.0,
+        "cycleDays": 5.0
+      },
+      "central_curve": {
+        "max_pg_ml": 11.8771373302312,
+        "min_pg_ml": -3.4349502870476237e-15,
+        "first_pg_ml": -3.4349502870476237e-15,
+        "last_pg_ml": 1.5482295076251913
+      },
+      "band_curve": {
+        "p05_min": -4.986872303350719e-15,
+        "p05_max": 5.372752065376117,
+        "p95_min": 8.810666336717334e-15,
+        "p95_max": 19.167812635056375,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/transdermal_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-321",
+        "E2L-322",
+        "E2L-323",
+        "E2L-157"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "single_application_superposition"
+      ],
+      "limitations": [
+        "Single-application curve is a model estimate."
+      ],
+      "gaps": [
+        "product/formulation differences; sparse data"
+      ],
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s7"
+    }
+  ]
+}

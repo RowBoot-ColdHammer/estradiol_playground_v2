@@ -1,0 +1,2057 @@
+{
+  "schema_version": "estradiol-four-route-scenario-matrix-1.0",
+  "prepared_at": "2026-12-24",
+  "package_id": "four_route_simulation_20261224",
+  "conventions": {
+    "time_unit": "hours since first dose (all routes)",
+    "concentration_unit": "pg/mL",
+    "baseline": "exogenous estradiol increment above zero; no endogenous baseline is added",
+    "band_rule": "Steady-state scenarios: 96 evenly spaced draws (injection 313 total, others 2000 total); finite/single scenarios: first 96 draws. Sublingual: all 52 anchor-grid points at every time point. Bands are envelopes, not confidence intervals.",
+    "rows_are_not_measurements": "Every output row is a model-derived calculation, never a measured concentration or a clinical target."
+  },
+  "scenarios": [
+    {
+      "scenario_id": "INJ-S1",
+      "title": "EV 6 mg every 7 days, periodic steady state",
+      "route": "injection",
+      "model_id": "INJ-ESTER-M0",
+      "model_version": "v2-2026",
+      "model_key": "EV",
+      "product": "Estradiol valerate injection (ester, intramuscular), generic ester model",
+      "population_context": "Adult injection PK summary context; inherited model parameters are not specific to the simulated regimen.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 6,
+        "unit": "mg ester",
+        "schedule": "every 7 days",
+        "interval_h": 168.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 2688.0,
+        "step_h": 1.0,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-001",
+        "E2L-002",
+        "E2L-003",
+        "E2L-004",
+        "E2L-072"
+      ],
+      "evidence_role": "route and model provenance context only; numeric parameters are inherited, not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_inherited_not_reevidenced_in_this_package",
+        "linear_superposition_time_invariant",
+        "periodic_steady_state_requires_stable_regimen"
+      ],
+      "band": {
+        "draw_source": "injectable.models[model_key].samples (313 draws)",
+        "draw_count": 313,
+        "kind": "posterior_parameter_draw_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced inherited estrannaise.js posterior parameter draws; parameter-uncertainty envelope only, not a confidence interval, prediction interval or between-person variability.",
+        "draw_rule": "evenly_spaced_96_of_313"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "inherited third-party model (estrannaise.js); provenance unverified"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Not a validated model; no individual prediction; high-dose/high-ester region is extrapolation."
+      ],
+      "gaps": [
+        "ester hydrolysis rate constants not recovered; no local refit"
+      ],
+      "notes": "Production engine repeated-dose path (injectionSteadyCurve).",
+      "report_section": "CALCULATION_REPORT_injection.md#inj-s1"
+    },
+    {
+      "scenario_id": "INJ-S2",
+      "title": "EV 4 mg every 7 days, periodic steady state",
+      "route": "injection",
+      "model_id": "INJ-ESTER-M0",
+      "model_version": "v2-2026",
+      "model_key": "EV",
+      "product": "Estradiol valerate injection (ester, intramuscular), generic ester model",
+      "population_context": "Adult injection PK summary context; inherited model parameters are not specific to the simulated regimen.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 4,
+        "unit": "mg ester",
+        "schedule": "every 7 days",
+        "interval_h": 168.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 2688.0,
+        "step_h": 1.0,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-001",
+        "E2L-002",
+        "E2L-003",
+        "E2L-004",
+        "E2L-072"
+      ],
+      "evidence_role": "route and model provenance context only; numeric parameters are inherited, not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_inherited_not_reevidenced_in_this_package",
+        "linear_superposition_time_invariant",
+        "periodic_steady_state_requires_stable_regimen"
+      ],
+      "band": {
+        "draw_source": "injectable.models[model_key].samples (313 draws)",
+        "draw_count": 313,
+        "kind": "posterior_parameter_draw_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced inherited estrannaise.js posterior parameter draws; parameter-uncertainty envelope only, not a confidence interval, prediction interval or between-person variability.",
+        "draw_rule": "evenly_spaced_96_of_313"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "inherited third-party model (estrannaise.js); provenance unverified"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Not a validated model; no individual prediction; high-dose/high-ester region is extrapolation."
+      ],
+      "gaps": [
+        "ester hydrolysis rate constants not recovered; no local refit"
+      ],
+      "notes": "Production engine repeated-dose path (injectionSteadyCurve).",
+      "report_section": "CALCULATION_REPORT_injection.md#inj-s2"
+    },
+    {
+      "scenario_id": "INJ-S3",
+      "title": "EV 8 mg every 7 days, periodic steady state",
+      "route": "injection",
+      "model_id": "INJ-ESTER-M0",
+      "model_version": "v2-2026",
+      "model_key": "EV",
+      "product": "Estradiol valerate injection (ester, intramuscular), generic ester model",
+      "population_context": "Adult injection PK summary context; inherited model parameters are not specific to the simulated regimen.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 8,
+        "unit": "mg ester",
+        "schedule": "every 7 days",
+        "interval_h": 168.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 2688.0,
+        "step_h": 1.0,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-001",
+        "E2L-002",
+        "E2L-003",
+        "E2L-004",
+        "E2L-072"
+      ],
+      "evidence_role": "route and model provenance context only; numeric parameters are inherited, not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_inherited_not_reevidenced_in_this_package",
+        "linear_superposition_time_invariant",
+        "periodic_steady_state_requires_stable_regimen"
+      ],
+      "band": {
+        "draw_source": "injectable.models[model_key].samples (313 draws)",
+        "draw_count": 313,
+        "kind": "posterior_parameter_draw_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced inherited estrannaise.js posterior parameter draws; parameter-uncertainty envelope only, not a confidence interval, prediction interval or between-person variability.",
+        "draw_rule": "evenly_spaced_96_of_313"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "inherited third-party model (estrannaise.js); provenance unverified"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Not a validated model; no individual prediction; high-dose/high-ester region is extrapolation."
+      ],
+      "gaps": [
+        "ester hydrolysis rate constants not recovered; no local refit"
+      ],
+      "notes": "Production engine repeated-dose path (injectionSteadyCurve).",
+      "report_section": "CALCULATION_REPORT_injection.md#inj-s3"
+    },
+    {
+      "scenario_id": "INJ-S4",
+      "title": "EV 6 mg single dose",
+      "route": "injection",
+      "model_id": "INJ-ESTER-M0",
+      "model_version": "v2-2026",
+      "model_key": "EV",
+      "product": "Estradiol valerate injection (ester, intramuscular), generic ester model",
+      "population_context": "Adult injection PK summary context; inherited model parameters.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "single_dose",
+      "dose": {
+        "value": 6,
+        "unit": "mg ester",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 1.0,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-001",
+        "E2L-002",
+        "E2L-003",
+        "E2L-004",
+        "E2L-072"
+      ],
+      "evidence_role": "route and model provenance context only; numeric parameters are inherited",
+      "assumption_flags": [
+        "model_parameters_inherited_not_reevidenced_in_this_package",
+        "single_dose_superposition"
+      ],
+      "band": {
+        "draw_source": "injectable.models[model_key].samples (313 draws)",
+        "draw_count": 313,
+        "kind": "posterior_parameter_draw_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced inherited estrannaise.js posterior parameter draws; parameter-uncertainty envelope only, not a confidence interval, prediction interval or between-person variability.",
+        "draw_rule": "first_96_of_313"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "inherited third-party model (estrannaise.js); provenance unverified"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Single-dose response is a model estimate."
+      ],
+      "gaps": [
+        "no local refit"
+      ],
+      "notes": "Production single-dose closed form (injectionValue).",
+      "report_section": "CALCULATION_REPORT_injection.md#inj-s4"
+    },
+    {
+      "scenario_id": "INJ-S5",
+      "title": "EV 6 mg every 7 days for four doses, then stop",
+      "route": "injection",
+      "model_id": "INJ-ESTER-M0",
+      "model_version": "v2-2026",
+      "model_key": "EV",
+      "product": "Estradiol valerate injection (ester, intramuscular), generic ester model",
+      "population_context": "Adult injection PK summary context; inherited model parameters.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "finite_schedule",
+      "dose": {
+        "value": 6,
+        "unit": "mg ester",
+        "schedule": "days 0, 7, 14 and 21 only; no further doses",
+        "interval_h": 168.0,
+        "n_doses": 4,
+        "events": [
+          {
+            "time_h": 0.0,
+            "dose": 6
+          },
+          {
+            "time_h": 168.0,
+            "dose": 6
+          },
+          {
+            "time_h": 336.0,
+            "dose": 6
+          },
+          {
+            "time_h": 504.0,
+            "dose": 6
+          }
+        ]
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 1.0,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-001",
+        "E2L-002",
+        "E2L-003",
+        "E2L-004",
+        "E2L-072"
+      ],
+      "evidence_role": "route and model provenance context only; numeric parameters are inherited",
+      "assumption_flags": [
+        "model_parameters_inherited_not_reevidenced_in_this_package",
+        "linear_superposition_time_invariant",
+        "washout_extrapolation_after_last_dose"
+      ],
+      "band": {
+        "draw_source": "injectable.models[model_key].samples (313 draws)",
+        "draw_count": 313,
+        "kind": "posterior_parameter_draw_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced inherited estrannaise.js posterior parameter draws; parameter-uncertainty envelope only, not a confidence interval, prediction interval or between-person variability.",
+        "draw_rule": "first_96_of_313"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "inherited third-party model (estrannaise.js); provenance unverified"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Washout length is a model property, not an observed stopping study."
+      ],
+      "gaps": [
+        "no local refit"
+      ],
+      "notes": "Production finite-superposition path (injectionScheduleCurve / scheduleCurve).",
+      "report_section": "CALCULATION_REPORT_injection.md#inj-s5"
+    },
+    {
+      "scenario_id": "INJ-S6",
+      "title": "EEn 4 mg every 7 days, periodic steady state",
+      "route": "injection",
+      "model_id": "INJ-ESTER-M0",
+      "model_version": "v2-2026",
+      "model_key": "EEn",
+      "product": "Estradiol enanthate injection (ester, intramuscular), generic ester model",
+      "population_context": "Adult injection PK summary context; inherited model parameters.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 4,
+        "unit": "mg ester",
+        "schedule": "every 7 days",
+        "interval_h": 168.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 2688.0,
+        "step_h": 1.0,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-072"
+      ],
+      "evidence_role": "route and three-compartment model context only; numeric parameters are inherited",
+      "assumption_flags": [
+        "model_parameters_inherited_not_reevidenced_in_this_package",
+        "linear_superposition_time_invariant"
+      ],
+      "band": {
+        "draw_source": "injectable.models[EEn].samples (313 draws)",
+        "draw_count": 313,
+        "kind": "posterior_parameter_draw_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced inherited estrannaise.js posterior parameter draws; parameter-uncertainty envelope only, not a confidence interval, prediction interval or between-person variability.",
+        "draw_rule": "evenly_spaced_96_of_313"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "inherited third-party model (estrannaise.js); provenance unverified"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Alternate ester; parameters are not interchangeable with EV."
+      ],
+      "gaps": [
+        "no local refit"
+      ],
+      "notes": "Production repeated-dose path for an alternate ester.",
+      "report_section": "CALCULATION_REPORT_injection.md#inj-s6"
+    },
+    {
+      "scenario_id": "TRD-S1",
+      "title": "Gel 0.75 mg E2 every 24 h, periodic steady state",
+      "route": "transdermal",
+      "model_id": "TRANS-GEL-M0",
+      "model_version": "v2-2026",
+      "model_key": "gel",
+      "product": "Transdermal estradiol gel, 0.75 mg E2 per application (EstroGel-style pump context; product-specific absorption not modelled)",
+      "population_context": "Adult transdermal gel summary-statistic fit context (mixed published populations); not an individual prediction.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 0.75,
+        "unit": "mg E2 per application",
+        "schedule": "every 24 h",
+        "interval_h": 24.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 0.75,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-321",
+        "E2L-322",
+        "E2L-323",
+        "E2L-157"
+      ],
+      "evidence_role": "route/model provenance and label context only; fitted or inherited numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "linear_time_invariant_models",
+        "steady_state_periodic_representation"
+      ],
+      "band": {
+        "draw_source": "transdermal.wide.gel (2000 draws)",
+        "draw_count": 2000,
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced stored deliberately wide gel-fit draws; not a calibrated confidence interval.",
+        "draw_rule": "evenly_spaced_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "project-local exploratory fit to published summary statistics"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Deliberately wide band is not a calibrated confidence interval."
+      ],
+      "gaps": [
+        "sparse heterogeneous gel data; product/formulation differences; no washing/site/skin-temperature model"
+      ],
+      "notes": "Production transdermalSteadyCurve gel path.",
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s1"
+    },
+    {
+      "scenario_id": "TRD-S2",
+      "title": "Gel 0.75 mg E2 every 12 h, periodic steady state",
+      "route": "transdermal",
+      "model_id": "TRANS-GEL-M0",
+      "model_version": "v2-2026",
+      "model_key": "gel",
+      "product": "Transdermal estradiol gel, 0.75 mg E2 per application (EstroGel-style pump context; product-specific absorption not modelled)",
+      "population_context": "Adult transdermal gel summary-statistic fit context (mixed published populations); not an individual prediction.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 0.75,
+        "unit": "mg E2 per application",
+        "schedule": "every 12 h",
+        "interval_h": 12.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 0.75,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-321",
+        "E2L-322",
+        "E2L-323",
+        "E2L-157"
+      ],
+      "evidence_role": "route/model provenance and label context only; fitted or inherited numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "linear_time_invariant_models",
+        "steady_state_periodic_representation"
+      ],
+      "band": {
+        "draw_source": "transdermal.wide.gel (2000 draws)",
+        "draw_count": 2000,
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced stored deliberately wide gel-fit draws; not a calibrated confidence interval.",
+        "draw_rule": "evenly_spaced_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "project-local exploratory fit to published summary statistics"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Deliberately wide band is not a calibrated confidence interval."
+      ],
+      "gaps": [
+        "sparse heterogeneous gel data; product/formulation differences; no washing/site/skin-temperature model"
+      ],
+      "notes": "Production transdermalSteadyCurve gel path.",
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s2"
+    },
+    {
+      "scenario_id": "TRD-S3",
+      "title": "Twice-weekly patch 50 mcg/day, periodic steady state",
+      "route": "transdermal",
+      "model_id": "TRANS-PATCH-M0",
+      "model_version": "v2-2026",
+      "model_key": "tw",
+      "product": "Twice-weekly transdermal patch, nominal 50 mcg/day (model-generic; matrix/reservoir not asserted)",
+      "population_context": "Adult patch label/legacy PK context (mixed populations; model generic).",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 50.0,
+        "unit": "mcg/day nominal release",
+        "schedule": "wear/change every 3.5 days",
+        "interval_h": 84.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-280",
+        "E2L-281",
+        "E2L-282",
+        "E2L-292",
+        "E2L-295",
+        "E2L-293",
+        "E2L-294"
+      ],
+      "evidence_role": "route/model provenance and label context only; fitted or inherited numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "linear_time_invariant_models",
+        "steady_state_periodic_representation"
+      ],
+      "band": {
+        "draw_source": "transdermal.wide.{tw|ow} (2000 draws)",
+        "draw_count": 2000,
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced stored wide patch-model draws; not a calibrated confidence interval and not validated.",
+        "draw_rule": "evenly_spaced_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "inherited estrannaise.js patch model with label-context comparison"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Patch wear/removal is a model mechanism; removal tail is not validated."
+      ],
+      "gaps": [
+        "twice-weekly model known to run below some labels",
+        "post-removal tail lacks direct human validation",
+        "residual patch mass unresolved"
+      ],
+      "notes": "Production transdermalSteadyCurve patch path with 120-day periodic pre-roll.",
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s3"
+    },
+    {
+      "scenario_id": "TRD-S4",
+      "title": "Once-weekly patch 50 mcg/day, periodic steady state",
+      "route": "transdermal",
+      "model_id": "TRANS-PATCH-M0",
+      "model_version": "v2-2026",
+      "model_key": "ow",
+      "product": "Once-weekly transdermal patch, nominal 50 mcg/day (model-generic; matrix/reservoir not asserted)",
+      "population_context": "Adult patch label/legacy PK context (mixed populations; model generic).",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 50.0,
+        "unit": "mcg/day nominal release",
+        "schedule": "wear/change every 7 days",
+        "interval_h": 168.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-069",
+        "E2L-070",
+        "E2L-093",
+        "E2L-094",
+        "E2L-295",
+        "E2L-310"
+      ],
+      "evidence_role": "route/model provenance and label context only; fitted or inherited numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "linear_time_invariant_models",
+        "steady_state_periodic_representation"
+      ],
+      "band": {
+        "draw_source": "transdermal.wide.{tw|ow} (2000 draws)",
+        "draw_count": 2000,
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced stored wide patch-model draws; not a calibrated confidence interval and not validated.",
+        "draw_rule": "evenly_spaced_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "inherited estrannaise.js patch model with label-context comparison"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Patch wear/removal is a model mechanism; removal tail is not validated."
+      ],
+      "gaps": [
+        "once-weekly patch Cmax is lower than some labels",
+        "post-removal tail lacks direct human validation",
+        "residual patch mass unresolved"
+      ],
+      "notes": "Production transdermalSteadyCurve patch path with 120-day periodic pre-roll.",
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s4"
+    },
+    {
+      "scenario_id": "TRD-S5",
+      "title": "Twice-weekly patch 100 mcg/day, periodic steady state",
+      "route": "transdermal",
+      "model_id": "TRANS-PATCH-M0",
+      "model_version": "v2-2026",
+      "model_key": "tw",
+      "product": "Twice-weekly transdermal patch, nominal 100 mcg/day (model-generic; matrix/reservoir not asserted)",
+      "population_context": "Adult patch label/legacy PK context (mixed populations; model generic).",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 100.0,
+        "unit": "mcg/day nominal release",
+        "schedule": "wear/change every 3.5 days",
+        "interval_h": 84.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 1344.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-280",
+        "E2L-281",
+        "E2L-282",
+        "E2L-292",
+        "E2L-295",
+        "E2L-293",
+        "E2L-294"
+      ],
+      "evidence_role": "route/model provenance and label context only; fitted or inherited numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "linear_time_invariant_models",
+        "steady_state_periodic_representation"
+      ],
+      "band": {
+        "draw_source": "transdermal.wide.{tw|ow} (2000 draws)",
+        "draw_count": 2000,
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced stored wide patch-model draws; not a calibrated confidence interval and not validated.",
+        "draw_rule": "evenly_spaced_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "inherited estrannaise.js patch model with label-context comparison"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Patch wear/removal is a model mechanism; removal tail is not validated."
+      ],
+      "gaps": [
+        "twice-weekly model known to run below some labels",
+        "post-removal tail lacks direct human validation",
+        "residual patch mass unresolved"
+      ],
+      "notes": "Production transdermalSteadyCurve patch path with 120-day periodic pre-roll.",
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s5"
+    },
+    {
+      "scenario_id": "TRD-S6",
+      "title": "Twice-weekly patch 50 mcg/day, three applications then stop",
+      "route": "transdermal",
+      "model_id": "TRANS-PATCH-M0",
+      "model_version": "v2-2026",
+      "model_key": "tw",
+      "product": "Twice-weekly transdermal patch, nominal 50 mcg/day (model-generic; matrix/reservoir not asserted)",
+      "population_context": "Adult patch label/legacy PK context; model generic.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "finite_schedule",
+      "dose": {
+        "value": 50,
+        "unit": "mcg/day nominal release",
+        "schedule": "applications at days 0, 3.5 and 7; removed 3.5 days after each application; no further applications",
+        "interval_h": 84.0,
+        "n_doses": 3,
+        "events": [
+          {
+            "time_h": 0.0,
+            "dose": 50
+          },
+          {
+            "time_h": 84.0,
+            "dose": 50
+          },
+          {
+            "time_h": 168.0,
+            "dose": 50
+          }
+        ]
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 840.0,
+        "step_h": 0.5,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-280",
+        "E2L-281",
+        "E2L-282",
+        "E2L-292",
+        "E2L-295",
+        "E2L-293",
+        "E2L-294"
+      ],
+      "evidence_role": "route/model provenance and label context only",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "patch_bolus_then_removal_mechanism",
+        "washout_extrapolation_after_last_dose"
+      ],
+      "band": {
+        "draw_source": "transdermal.wide.tw (2000 draws)",
+        "draw_count": 2000,
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced stored wide patch-model draws; not a calibrated confidence interval and not validated.",
+        "draw_rule": "first_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "inherited estrannaise.js patch model with label-context comparison"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Post-removal tail is a model mechanism and is not directly validated."
+      ],
+      "gaps": [
+        "no dense post-removal human curve",
+        "residual patch mass unresolved"
+      ],
+      "notes": "Production finite-superposition patch path (scheduleCurve / addPatchEventContribution).",
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s6"
+    },
+    {
+      "scenario_id": "TRD-S7",
+      "title": "Gel 0.75 mg E2 single application",
+      "route": "transdermal",
+      "model_id": "TRANS-GEL-M0",
+      "model_version": "v2-2026",
+      "model_key": "gel",
+      "product": "Transdermal estradiol gel, 0.75 mg E2 per application (EstroGel-style pump context; product-specific absorption not modelled)",
+      "population_context": "Adult transdermal gel summary-statistic fit context (mixed published populations).",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "single_dose",
+      "dose": {
+        "value": 0.75,
+        "unit": "mg E2 per application",
+        "schedule": "single application at t=0",
+        "interval_h": null,
+        "n_doses": 1
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 120.0,
+        "step_h": 0.5,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-321",
+        "E2L-322",
+        "E2L-323",
+        "E2L-157"
+      ],
+      "evidence_role": "route/model provenance and summary-statistic context only",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "single_application_superposition"
+      ],
+      "band": {
+        "draw_source": "transdermal.wide.gel (2000 draws)",
+        "draw_count": 2000,
+        "kind": "posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced stored deliberately wide gel-fit draws; not a calibrated confidence interval.",
+        "draw_rule": "first_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "project-local exploratory fit to published summary statistics"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Single-application curve is a model estimate."
+      ],
+      "gaps": [
+        "product/formulation differences; sparse data"
+      ],
+      "notes": "Production gel single-dose closed form.",
+      "report_section": "CALCULATION_REPORT_transdermal.md#trd-s7"
+    },
+    {
+      "scenario_id": "ORL-S1",
+      "title": "Oral E2 2 mg every 12 h, periodic steady state",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "product": "Oral estradiol (E2 base), immediate-release context; formulation not distinguished by the model",
+      "population_context": "Mixed published adult oral estradiol/EV summary context.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 2.0,
+        "unit": "mg E2",
+        "schedule": "every 12 h",
+        "interval_h": 12.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 720.0,
+        "step_h": 1.5,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "evidence_role": "route/model provenance context only; fitted numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "linear_superposition_within_model"
+      ],
+      "band": {
+        "draw_source": "oral.wide (2000 draws)",
+        "draw_count": 2000,
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "draw_rule": "evenly_spaced_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Food and formulation effects are not modelled.",
+        "Dose extrapolation above the fitted range needs caution."
+      ],
+      "gaps": [
+        "mixed populations and assays; no individual-level data"
+      ],
+      "notes": "Production oralSteadyCurve repeated-dose path.",
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s1"
+    },
+    {
+      "scenario_id": "ORL-S2",
+      "title": "Oral E2 1 mg every 24 h, periodic steady state",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "product": "Oral estradiol (E2 base), immediate-release context; formulation not distinguished by the model",
+      "population_context": "Mixed published adult oral estradiol/EV summary context.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "every 24 h",
+        "interval_h": 24.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 720.0,
+        "step_h": 1.5,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "evidence_role": "route/model provenance context only; fitted numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "linear_superposition_within_model"
+      ],
+      "band": {
+        "draw_source": "oral.wide (2000 draws)",
+        "draw_count": 2000,
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "draw_rule": "evenly_spaced_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Food and formulation effects are not modelled.",
+        "Dose extrapolation above the fitted range needs caution."
+      ],
+      "gaps": [
+        "mixed populations and assays; no individual-level data"
+      ],
+      "notes": "Production oralSteadyCurve repeated-dose path.",
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s2"
+    },
+    {
+      "scenario_id": "ORL-S3",
+      "title": "Oral E2 2 mg every 8 h, periodic steady state",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "product": "Oral estradiol (E2 base), immediate-release context; formulation not distinguished by the model",
+      "population_context": "Mixed published adult oral estradiol/EV summary context.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 2.0,
+        "unit": "mg E2",
+        "schedule": "every 8 h",
+        "interval_h": 8.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 720.0,
+        "step_h": 1.5,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "evidence_role": "route/model provenance context only; fitted numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "linear_superposition_within_model"
+      ],
+      "band": {
+        "draw_source": "oral.wide (2000 draws)",
+        "draw_count": 2000,
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "draw_rule": "evenly_spaced_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Food and formulation effects are not modelled.",
+        "Dose extrapolation above the fitted range needs caution."
+      ],
+      "gaps": [
+        "mixed populations and assays; no individual-level data"
+      ],
+      "notes": "Production oralSteadyCurve repeated-dose path.",
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s3"
+    },
+    {
+      "scenario_id": "ORL-S6",
+      "title": "Oral E2 4 mg every 12 h, periodic steady state",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "product": "Oral estradiol (E2 base), immediate-release context; formulation not distinguished by the model",
+      "population_context": "Mixed published adult oral estradiol/EV summary context.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 4.0,
+        "unit": "mg E2",
+        "schedule": "every 12 h",
+        "interval_h": 12.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 720.0,
+        "step_h": 1.5,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "evidence_role": "route/model provenance context only; fitted numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "linear_superposition_within_model"
+      ],
+      "band": {
+        "draw_source": "oral.wide (2000 draws)",
+        "draw_count": 2000,
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "draw_rule": "evenly_spaced_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Food and formulation effects are not modelled.",
+        "Dose extrapolation above the fitted range needs caution."
+      ],
+      "gaps": [
+        "mixed populations and assays; no individual-level data"
+      ],
+      "notes": "Production oralSteadyCurve repeated-dose path.",
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s6"
+    },
+    {
+      "scenario_id": "ORL-S7",
+      "title": "Oral E2 4 mg every 24 h, periodic steady state",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "product": "Oral estradiol (E2 base), immediate-release context; formulation not distinguished by the model",
+      "population_context": "Mixed published adult oral estradiol/EV summary context.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 4.0,
+        "unit": "mg E2",
+        "schedule": "every 24 h",
+        "interval_h": 24.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 720.0,
+        "step_h": 1.5,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "evidence_role": "route/model provenance context only; fitted numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "linear_superposition_within_model"
+      ],
+      "band": {
+        "draw_source": "oral.wide (2000 draws)",
+        "draw_count": 2000,
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "draw_rule": "evenly_spaced_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Food and formulation effects are not modelled.",
+        "Dose extrapolation above the fitted range needs caution."
+      ],
+      "gaps": [
+        "mixed populations and assays; no individual-level data"
+      ],
+      "notes": "Production oralSteadyCurve repeated-dose path.",
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s7"
+    },
+    {
+      "scenario_id": "ORL-S4",
+      "title": "Oral E2 2 mg single dose",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "product": "Oral estradiol (E2 base), immediate-release context; formulation not distinguished by the model",
+      "population_context": "Mixed published adult oral estradiol/EV summary context.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "single_dose",
+      "dose": {
+        "value": 2.0,
+        "unit": "mg E2",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.5,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "evidence_role": "route/model provenance context only; fitted numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "single_dose_shape"
+      ],
+      "band": {
+        "draw_source": "oral.wide (2000 draws)",
+        "draw_count": 2000,
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "draw_rule": "first_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Single-dose shape is a model summary, not a measurement."
+      ],
+      "gaps": [
+        "mixed populations and assays"
+      ],
+      "notes": "Production oralSingleDose single-dose path.",
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s4"
+    },
+    {
+      "scenario_id": "ORL-S5",
+      "title": "Oral E2 2 mg every 12 h for 14 days, then stop",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "product": "Oral estradiol (E2 base), immediate-release context; formulation not distinguished by the model",
+      "population_context": "Mixed published adult oral estradiol/EV summary context.",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "finite_schedule",
+      "dose": {
+        "value": 2.0,
+        "unit": "mg E2",
+        "schedule": "every 12 h from day 0 through day 13.5 (28 doses), then stop",
+        "interval_h": 12.0,
+        "n_doses": 28,
+        "events": [
+          {
+            "time_h": 0.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 12.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 24.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 36.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 48.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 60.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 72.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 84.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 96.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 108.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 120.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 132.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 144.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 156.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 168.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 180.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 192.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 204.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 216.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 228.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 240.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 252.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 264.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 276.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 288.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 300.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 312.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 324.0,
+            "dose": 2.0
+          }
+        ]
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 504.0,
+        "step_h": 0.5,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "evidence_role": "route/model provenance context only; fitted numeric parameters are not re-evidenced here",
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "washout_extrapolation_after_last_dose"
+      ],
+      "band": {
+        "draw_source": "oral.wide (2000 draws)",
+        "draw_count": 2000,
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "draw_rule": "first_96_of_2000"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "support_level": "production_model",
+      "limitations": [
+        "Washout after stopping is a model projection; no direct stopping study is simulated."
+      ],
+      "gaps": [
+        "mixed populations and assays"
+      ],
+      "notes": "Production oral finite-superposition path.",
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s5"
+    },
+    {
+      "scenario_id": "ORL-R1",
+      "title": "ORAL-S1 fasting reference 1 mg oral EV",
+      "route": "oral",
+      "model_id": "ORAL-M0-v0.2",
+      "model_version": "v0.2",
+      "model_key": "ORAL-S1",
+      "product": "1 mg oral estradiol-valerate tablet (reference Progynova), fasting",
+      "population_context": "Healthy Chinese postmenopausal women, Zhang 2024, fasting, n=24; formulation and food state are separate groups and are never pooled.",
+      "baseline": "exogenous E2 increment above zero baseline; plasma E2 (parent estradiol)",
+      "calculation_kind": "oral_m0_v0_2_reference",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg estradiol valerate",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1,
+        "dose_ev_mg": 1.0
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "W1-ORAL-006"
+      ],
+      "evidence_role": "derivation inputs and reported observations from the accepted ORAL-M0 v0.2 spec",
+      "assumption_flags": [
+        "F_not_identifiable",
+        "ka_exploratory_from_median_Tmax",
+        "one_compartment_first_order_test_structure",
+        "no_uncertainty_band"
+      ],
+      "band": {
+        "draw_source": null,
+        "draw_count": 0,
+        "draw_rule": "none",
+        "kind": "no_band_deterministic",
+        "meaning": "This accepted reference test model has no uncertainty band; it is deterministic."
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "accepted low-confidence route test model; arithmetic-summary inputs"
+      },
+      "support_level": "accepted_reference_model",
+      "limitations": [
+        "Only the single 1 mg EV dose; no repeated dosing, no covariates, no dose extrapolation."
+      ],
+      "gaps": [
+        "F not identifiable; exploratory k_a; no uncertainty bands"
+      ],
+      "notes": "Implemented by the accepted ORAL-M0 v0.2 local Python simulator; scenario IDs are scoped by spec_version.",
+      "report_section": "CALCULATION_REPORT_oral.md#orl-r1"
+    },
+    {
+      "scenario_id": "ORL-R2",
+      "title": "ORAL-S1T fasting test generic 1 mg oral EV",
+      "route": "oral",
+      "model_id": "ORAL-M0-v0.2",
+      "model_version": "v0.2",
+      "model_key": "ORAL-S1T",
+      "product": "1 mg oral estradiol-valerate tablet (test generic), fasting",
+      "population_context": "Healthy Chinese postmenopausal women, Zhang 2024, fasting, n=24; formulation and food state are separate groups and are never pooled.",
+      "baseline": "exogenous E2 increment above zero baseline; plasma E2 (parent estradiol)",
+      "calculation_kind": "oral_m0_v0_2_reference",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg estradiol valerate",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1,
+        "dose_ev_mg": 1.0
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-183",
+        "W1-ORAL-002",
+        "W1-ORAL-003",
+        "W1-ORAL-004",
+        "W1-ORAL-005"
+      ],
+      "evidence_role": "derivation inputs and reported observations from the accepted ORAL-M0 v0.2 spec",
+      "assumption_flags": [
+        "F_not_identifiable",
+        "ka_exploratory_from_median_Tmax",
+        "one_compartment_first_order_test_structure",
+        "no_uncertainty_band"
+      ],
+      "band": {
+        "draw_source": null,
+        "draw_count": 0,
+        "draw_rule": "none",
+        "kind": "no_band_deterministic",
+        "meaning": "This accepted reference test model has no uncertainty band; it is deterministic."
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "accepted low-confidence route test model; arithmetic-summary inputs"
+      },
+      "support_level": "accepted_reference_model",
+      "limitations": [
+        "Only the single 1 mg EV dose; no repeated dosing, no covariates, no dose extrapolation."
+      ],
+      "gaps": [
+        "F not identifiable; exploratory k_a; no uncertainty bands"
+      ],
+      "notes": "Implemented by the accepted ORAL-M0 v0.2 local Python simulator; scenario IDs are scoped by spec_version.",
+      "report_section": "CALCULATION_REPORT_oral.md#orl-r2"
+    },
+    {
+      "scenario_id": "ORL-R3",
+      "title": "ORAL-S2T fed test generic 1 mg oral EV",
+      "route": "oral",
+      "model_id": "ORAL-M0-v0.2",
+      "model_version": "v0.2",
+      "model_key": "ORAL-S2T",
+      "product": "1 mg oral estradiol-valerate tablet (test generic), fed",
+      "population_context": "Healthy Chinese postmenopausal women, Zhang 2024, fed, n=30; formulation and food state are separate groups and are never pooled.",
+      "baseline": "exogenous E2 increment above zero baseline; plasma E2 (parent estradiol)",
+      "calculation_kind": "oral_m0_v0_2_reference",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg estradiol valerate",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1,
+        "dose_ev_mg": 1.0
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-187",
+        "W1-ORAL-007",
+        "W1-ORAL-008",
+        "W1-ORAL-009",
+        "W1-ORAL-010"
+      ],
+      "evidence_role": "derivation inputs and reported observations from the accepted ORAL-M0 v0.2 spec",
+      "assumption_flags": [
+        "F_not_identifiable",
+        "ka_exploratory_from_median_Tmax",
+        "one_compartment_first_order_test_structure",
+        "no_uncertainty_band"
+      ],
+      "band": {
+        "draw_source": null,
+        "draw_count": 0,
+        "draw_rule": "none",
+        "kind": "no_band_deterministic",
+        "meaning": "This accepted reference test model has no uncertainty band; it is deterministic."
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "accepted low-confidence route test model; arithmetic-summary inputs"
+      },
+      "support_level": "accepted_reference_model",
+      "limitations": [
+        "Only the single 1 mg EV dose; no repeated dosing, no covariates, no dose extrapolation."
+      ],
+      "gaps": [
+        "F not identifiable; exploratory k_a; no uncertainty bands"
+      ],
+      "notes": "Implemented by the accepted ORAL-M0 v0.2 local Python simulator; scenario IDs are scoped by spec_version.",
+      "report_section": "CALCULATION_REPORT_oral.md#orl-r3"
+    },
+    {
+      "scenario_id": "ORL-R4",
+      "title": "ORAL-S2R fed reference 1 mg oral EV",
+      "route": "oral",
+      "model_id": "ORAL-M0-v0.2",
+      "model_version": "v0.2",
+      "model_key": "ORAL-S2R",
+      "product": "1 mg oral estradiol-valerate tablet (reference Progynova), fed",
+      "population_context": "Healthy Chinese postmenopausal women, Zhang 2024, fed, n=30; formulation and food state are separate groups and are never pooled.",
+      "baseline": "exogenous E2 increment above zero baseline; plasma E2 (parent estradiol)",
+      "calculation_kind": "oral_m0_v0_2_reference",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg estradiol valerate",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1,
+        "dose_ev_mg": 1.0
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "E2L-184",
+        "E2L-185",
+        "W1-ORAL-011",
+        "W1-ORAL-030",
+        "E2L-186"
+      ],
+      "evidence_role": "derivation inputs and reported observations from the accepted ORAL-M0 v0.2 spec",
+      "assumption_flags": [
+        "F_not_identifiable",
+        "ka_exploratory_from_median_Tmax",
+        "one_compartment_first_order_test_structure",
+        "no_uncertainty_band"
+      ],
+      "band": {
+        "draw_source": null,
+        "draw_count": 0,
+        "draw_rule": "none",
+        "kind": "no_band_deterministic",
+        "meaning": "This accepted reference test model has no uncertainty band; it is deterministic."
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "accepted low-confidence route test model; arithmetic-summary inputs"
+      },
+      "support_level": "accepted_reference_model",
+      "limitations": [
+        "Only the single 1 mg EV dose; no repeated dosing, no covariates, no dose extrapolation."
+      ],
+      "gaps": [
+        "F not identifiable; exploratory k_a; no uncertainty bands"
+      ],
+      "notes": "Implemented by the accepted ORAL-M0 v0.2 local Python simulator; scenario IDs are scoped by spec_version.",
+      "report_section": "CALCULATION_REPORT_oral.md#orl-r4"
+    },
+    {
+      "scenario_id": "SL-S1",
+      "title": "Sublingual 1 mg single dose (central anchor)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "product": "Sublingual 17beta-estradiol tablet, 1 mg (Doll 2022 single-dose anchor context; generic micronized context)",
+      "population_context": "Transgender women, hormone-therapy naive; Doll 2022 single-dose crossover n=10 (accepted abstract-only rows).",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "single_dose",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 24.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "evidence_role": "single-dose anchor evidence only; repeated-dose and alternate-dose scenarios are model-based extrapolations",
+      "assumption_flags": [
+        "single_phase_bateman_structure_assumption",
+        "anchor_is_abstract_only_mean",
+        "S_ka_ke_derived_from_Cmax_Tmax_AUC0_8_ratio"
+      ],
+      "band": {
+        "draw_source": "standalone sublingualScenarios (52 anchor grid points)",
+        "draw_count": 52,
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "draw_rule": "all_52_assumption_grid"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "support_level": "exploratory_single_dose_model",
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "notes": "Reuses the existing standalone sublingual research model parameters; no refit.",
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s1"
+    },
+    {
+      "scenario_id": "SL-S2",
+      "title": "Sublingual 1 mg every 24 h, repeated steady state (experimental)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "product": "Sublingual 17beta-estradiol tablet, 1 mg (Doll 2022 single-dose anchor context; generic micronized context)",
+      "population_context": "Transgender women, hormone-therapy naive; Doll 2022 single-dose crossover n=10 (accepted abstract-only rows).",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "every 24 h (experimental linear superposition)",
+        "interval_h": 24.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 48.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "evidence_role": "single-dose anchor evidence only; repeated-dose and alternate-dose scenarios are model-based extrapolations",
+      "assumption_flags": [
+        "repeated_dose_superposition_not_evidence_supported",
+        "single_phase_bateman_structure_assumption",
+        "experimental_illustrative_only"
+      ],
+      "band": {
+        "draw_source": "standalone sublingualScenarios (52 anchor grid points)",
+        "draw_count": 52,
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "draw_rule": "all_52_assumption_grid"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "support_level": "experimental_assumption_only",
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "notes": "Illustrative/experimental linear superposition only; NOT an evidence-supported steady-state prediction.",
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s2"
+    },
+    {
+      "scenario_id": "SL-S3",
+      "title": "Sublingual 1 mg every 12 h, repeated steady state (experimental)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "product": "Sublingual 17beta-estradiol tablet, 1 mg (Doll 2022 single-dose anchor context; generic micronized context)",
+      "population_context": "Transgender women, hormone-therapy naive; Doll 2022 single-dose crossover n=10 (accepted abstract-only rows).",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "every 12 h (experimental linear superposition)",
+        "interval_h": 12.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 48.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "evidence_role": "single-dose anchor evidence only; repeated-dose and alternate-dose scenarios are model-based extrapolations",
+      "assumption_flags": [
+        "repeated_dose_superposition_not_evidence_supported",
+        "single_phase_bateman_structure_assumption",
+        "experimental_illustrative_only"
+      ],
+      "band": {
+        "draw_source": "standalone sublingualScenarios (52 anchor grid points)",
+        "draw_count": 52,
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "draw_rule": "all_52_assumption_grid"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "support_level": "experimental_assumption_only",
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "notes": "Illustrative/experimental linear superposition only; NOT an evidence-supported steady-state prediction.",
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s3"
+    },
+    {
+      "scenario_id": "SL-S4",
+      "title": "Sublingual 1 mg every 8 h, repeated steady state (experimental)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "product": "Sublingual 17beta-estradiol tablet, 1 mg (Doll 2022 single-dose anchor context; generic micronized context)",
+      "population_context": "Transgender women, hormone-therapy naive; Doll 2022 single-dose crossover n=10 (accepted abstract-only rows).",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "every 8 h (experimental linear superposition)",
+        "interval_h": 8.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 48.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "evidence_role": "single-dose anchor evidence only; repeated-dose and alternate-dose scenarios are model-based extrapolations",
+      "assumption_flags": [
+        "repeated_dose_superposition_not_evidence_supported",
+        "single_phase_bateman_structure_assumption",
+        "experimental_illustrative_only"
+      ],
+      "band": {
+        "draw_source": "standalone sublingualScenarios (52 anchor grid points)",
+        "draw_count": 52,
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "draw_rule": "all_52_assumption_grid"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "support_level": "experimental_assumption_only",
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "notes": "Illustrative/experimental linear superposition only; NOT an evidence-supported steady-state prediction.",
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s4"
+    },
+    {
+      "scenario_id": "SL-S5",
+      "title": "Sublingual 0.5 mg single dose (linear dose scaling assumption)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "product": "Sublingual 17beta-estradiol tablet, 1 mg (Doll 2022 single-dose anchor context; generic micronized context)",
+      "population_context": "Transgender women, hormone-therapy naive; Doll 2022 single-dose crossover n=10 (accepted abstract-only rows).",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "single_dose",
+      "dose": {
+        "value": 0.5,
+        "unit": "mg E2",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 24.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "evidence_role": "single-dose anchor evidence only; repeated-dose and alternate-dose scenarios are model-based extrapolations",
+      "assumption_flags": [
+        "linear_dose_scaling_assumption",
+        "single_phase_bateman_structure_assumption",
+        "no_0_5mg_anchor"
+      ],
+      "band": {
+        "draw_source": "standalone sublingualScenarios (52 anchor grid points)",
+        "draw_count": 52,
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "draw_rule": "all_52_assumption_grid"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "support_level": "experimental_assumption_only",
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "notes": "Reuses the existing standalone sublingual research model parameters; no refit.",
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s5"
+    },
+    {
+      "scenario_id": "SL-S6",
+      "title": "Sublingual 2 mg single dose (linear dose scaling assumption)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "product": "Sublingual 17beta-estradiol tablet, 1 mg (Doll 2022 single-dose anchor context; generic micronized context)",
+      "population_context": "Transgender women, hormone-therapy naive; Doll 2022 single-dose crossover n=10 (accepted abstract-only rows).",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "single_dose",
+      "dose": {
+        "value": 2.0,
+        "unit": "mg E2",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 24.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "evidence_role": "single-dose anchor evidence only; repeated-dose and alternate-dose scenarios are model-based extrapolations",
+      "assumption_flags": [
+        "linear_dose_scaling_assumption",
+        "single_phase_bateman_structure_assumption",
+        "no_2mg_anchor"
+      ],
+      "band": {
+        "draw_source": "standalone sublingualScenarios (52 anchor grid points)",
+        "draw_count": 52,
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "draw_rule": "all_52_assumption_grid"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "support_level": "experimental_assumption_only",
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "notes": "Reuses the existing standalone sublingual research model parameters; no refit.",
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s6"
+    },
+    {
+      "scenario_id": "SL-S7",
+      "title": "Sublingual 1 mg every 12 h for two days, then follow 24 h (experimental)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "product": "Sublingual 17beta-estradiol tablet, 1 mg (Doll 2022 single-dose anchor context; generic micronized context)",
+      "population_context": "Transgender women, hormone-therapy naive; Doll 2022 single-dose crossover n=10 (accepted abstract-only rows).",
+      "baseline": "exogenous E2 increment above zero baseline",
+      "calculation_kind": "finite_schedule",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "repeated finite schedule",
+        "interval_h": 12.0,
+        "n_doses": 4,
+        "events": [
+          {
+            "time_h": 0.0,
+            "dose": 1.0
+          },
+          {
+            "time_h": 12.0,
+            "dose": 1.0
+          },
+          {
+            "time_h": 24.0,
+            "dose": 1.0
+          },
+          {
+            "time_h": 36.0,
+            "dose": 1.0
+          }
+        ]
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.25,
+        "grid": "uniform"
+      },
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "evidence_role": "single-dose anchor evidence only; repeated-dose and alternate-dose scenarios are model-based extrapolations",
+      "assumption_flags": [
+        "repeated_dose_superposition_not_evidence_supported",
+        "single_phase_bateman_structure_assumption",
+        "experimental_illustrative_only",
+        "washout_extrapolation_after_last_dose"
+      ],
+      "band": {
+        "draw_source": "standalone sublingualScenarios (52 anchor grid points)",
+        "draw_count": 52,
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "draw_rule": "all_52_assumption_grid"
+      },
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "support_level": "experimental_assumption_only",
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "notes": "Illustrative/experimental linear superposition only; NOT an evidence-supported steady-state prediction.",
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s7"
+    }
+  ]
+}

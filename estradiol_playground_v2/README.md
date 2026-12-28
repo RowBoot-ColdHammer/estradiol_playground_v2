@@ -14,30 +14,34 @@ tool.**
 - Portable single file: [`sim/build/standalone-app.html`](sim/build/standalone-app.html)
   (inline CSS, Chart.js 4.4.1, model data and preset library; no network calls)
 
-## Project layout contract
+## Project layout
 
-The project uses a Cargo-style folder layout for its source, tools, tests and
-generated output. It remains a static HTML/JavaScript simulator; no Rust target
-or `Cargo.toml` is part of this layout.
-
-This layout is fixed for subsequent simulator iterations. Keep the browser entry
-page at `sim/index.html`, runtime code and data assets under `sim/src/` (with
-data under `sim/src/assets/`), generators under `tools/`, checks under `tests/`,
-and generated deliverables under `sim/build/`. Do not recreate the former
-top-level `src/` or `build/` trees, or earlier project-root runtime files;
-`tests/layout.test.mjs` enforces this contract.
+The browser application is a static HTML/JavaScript package under `sim/`; no
+Rust target or `Cargo.toml` is part of this layout.
 
 - `sim/index.html` — browser entry page.
-- `sim/src/` — runtime code and data assets (`app.js`, `styles.css`,
-  `reference-mode.js` and `assets/`).
-- `tools/` — source-to-output generators: `build_model_data.py`,
-  `build_legacy_presets.mjs` and `build_single.py`.
-- `tests/` — JavaScript and Python checks.
-- `sim/build/` — generated deliverables; `build_single.py` writes
-  `sim/build/standalone-app.html`.
+- `sim/src/` — runtime code and data assets (`app.js`, `app-controls.js`,
+  `app-tables.js`, `app-results.js`, `app-chart.js`, `app-init.js`,
+  `styles.css`, `reference-mode.js` and `assets/`). `app.js` holds the shared
+  state and helpers; the five `app-*.js` modules hold presets/controls,
+  tables, result assembly, charting and startup wiring respectively.
+- `sim/tools/` — Node generators: `build_legacy_presets.mjs` for the preset
+  library and `build_single.js` for the portable HTML file.
+- `sim/tests/` — self-contained JavaScript math checks: the engine test and
+  the four-route parity runner, with the local four-route dataset under
+  `sim/tests/data/four_route/`.
+- `tests-private/` — workspace-only provenance/contract test and its Python
+  fixtures, kept outside the public `sim/` package.
+- `sim/src/assets/legacy/estrannaise.js/src/presets.js` — byte-identical estrannaise.js
+  preset source used by the preset builder.
+- `ui-test/` — Python browser smoke tests.
+- `tools/build_model_data.py` — Python generator for
+  `sim/src/assets/model-data.js`; it reads `../build_inputs/estradiol_v2_2026/`.
+- `sim/build/standalone-app.html` — generated portable single-file deliverable.
 
 From this directory, rebuild the portable interface with
-`python3 tools/build_single.py`.
+`(cd sim && npm run build)`. Regenerate model data separately with
+`python3 tools/build_model_data.py` when its inputs change.
 
 ## Provenance of the interface and presets
 
@@ -48,10 +52,10 @@ preset data did. Historical snapshot metadata conflicts with that statement and
 is disclosed in `../../references_source_code/SOURCE.md`.
 
 The 29 normalized presets in the `estrannaise` group instead come from
-`calculator/build_inputs/estrannaise.js/src/presets.js`, which was moved
-byte-for-byte from the estrannaise.js source and remains MIT, Copyright (c)
-2025 alix. The generator records that attribution in the generated source
-header and in each record's `source` field.
+`sim/src/assets/legacy/estrannaise.js/src/presets.js`, a byte-identical copy of the
+estrannaise.js source which remains MIT, Copyright (c) 2025 alix. The
+generator records that attribution in the generated source header and in each
+record's `source` field.
 
 1. **Calculation:** replaced with the corrected `estradiol_v2_2026` models:
    - injectable EB, EV, EEn, EC, EUn and EUn casubq (`d,k1,k2,k3`
@@ -161,7 +165,7 @@ header and in each record's `source` field.
 
 ### New normalized preset format
 
-`tools/build_legacy_presets.mjs` converts everything to one table-oriented format:
+`sim/tools/build_legacy_presets.mjs` converts everything to one table-oriented format:
 
 ```js
 {
@@ -189,10 +193,10 @@ Model ids are unified (`EB`, `EV`, `EEn`, `EC`, `EUn`, `EUn casubq`, `tw`, `ow`,
 3 washout + 12 earlier new + 4 sublingual + 1 four-route Superimposition example) are generated into
 [`sim/src/assets/preset-library.js`](sim/src/assets/preset-library.js).
 
-**Old format retained as a comment:** the complete original
-`presets.js` object is written verbatim into the top block comment of
-`sim/src/assets/preset-library.js`; the old washout preset shape is also quoted in
-that comment. It is not executed.
+**Original input kept outside the generated file:** the complete original
+`presets.js` object remains at `sim/src/assets/legacy/estrannaise.js/src/presets.js`. It is
+not embedded in `sim/src/assets/preset-library.js` and is not executed at
+runtime.
 
 ### Recalculation rules for old inputs
 
@@ -239,14 +243,21 @@ From this directory:
 
 ```bash
 python3 tools/build_model_data.py
-node tools/build_legacy_presets.mjs
-python3 tools/build_single.py
-node --test tests/engine.test.mjs
-node --test tests/layout.test.mjs
-node --test tests/reference_models.test.mjs tests/engine.test.mjs
-python3 tests/reference_mode_smoke.py
-.venv/bin/python tests/ui_smoke.py
+(cd sim && npm run build)
+(cd sim && npm test)
+python3 ui-test/reference_mode_smoke.py
+.venv/bin/python ui-test/ui_smoke.py
 ```
+
+`npm run build` runs `sim/tools/build_legacy_presets.mjs` (which reads
+`sim/src/assets/legacy/estrannaise.js/src/presets.js` and writes
+`sim/src/assets/preset-library.js`) and then `sim/tools/build_single.js` (which
+writes `sim/build/standalone-app.html`). The Node builder
+`sim/tools/build_single.js` is the only supported HTML builder; the earlier
+Python copy has been removed. `npm test` runs only the self-contained
+JavaScript math checks in `sim/`: the engine test and the four-route parity
+runner. The workspace-only reference-model provenance test lives in
+`tests-private/` and is not part of the public package.
 
 `ui_smoke.py` (Playwright + system Chrome) checks the old table editing,
 hours/days everyday repetition, add/delete/clear, custom oral/gel mixing,
@@ -289,26 +300,27 @@ The calculator also exposes a separate, non-default **Reference/test mode** for 
 - Every result shows `PLACEHOLDER ONLY — NOT VALIDATED`, low-confidence limits, returned warnings, scoped time-course samples and repository-relative spec/v4 provenance hashes. Patch `Cmax`/`Tmax` fluctuation are shown as not predicted (the constant-input model is flat at steady state).
 - **INJ-EV-M0** (unresolved `k_rel`, `k_e`, `V_app`) and **SL-M0** (all kinetic parameters unresolved) are explicitly unavailable. Gel, spray, emulsion, reservoir and combination patches are not covered. There are no uncertainty bands, dosing recommendations or claims of clinical/external validation.
 - Implementation: `sim/src/assets/reference-models.js` (standalone namespace `EstradiolReferenceModels`) and `sim/src/reference-mode.js` (opt-in controller). The canonical evidence/spec package is under `researches/common/model_program/`; it links to and does not replace the canonical literature-audit archive.
-- Reference mode remains separate and does not alter the production computation. The 2026-12-24 four-route program separately extended `sim/src/assets/engine.js`, `sim/src/assets/model-data.js`, `sim/src/assets/preset-library.js` and `sim/src/app.js` with the exploratory sublingual route and the `Superimposition` label; default injection/transdermal/oral numerical baselines remain unchanged.
+- Reference mode remains separate and does not alter the production computation. The 2026-12-24 four-route program separately extended the engine formulas (now `sim/src/engine*.js`), `sim/src/assets/model-data.js`, `sim/src/assets/preset-library.js` and the UI controller (now `sim/src/app*.js`) with the exploratory sublingual route and the `Superimposition` label; default injection/transdermal/oral numerical baselines remain unchanged.
 
 ## File inventory
 
 | File | Purpose |
 |---|---|
-| `sim/index.html`, `sim/src/styles.css`, `sim/src/app.js` | Source page: old table editor + Chart.js |
-| `sim/src/assets/engine.js` | Pure v2 formulas: single, periodic steady, transdermal, oral, exploratory sublingual, mixed custom |
+| `sim/index.html`, `sim/src/styles.css`, `sim/src/app.js`, `sim/src/app-controls.js`, `sim/src/app-tables.js`, `sim/src/app-results.js`, `sim/src/app-chart.js`, `sim/src/app-init.js` | Source page: old table editor + Chart.js; the controller is split into six loaded modules |
+| `sim/src/engine.js`, `sim/src/engine-injection.js`, `sim/src/engine-oral.js`, `sim/src/engine-sublingual.js`, `sim/src/engine-transdermal.js`, `sim/src/engine-schedule.js` | Pure v2 formulas: single, periodic steady, transdermal, oral, exploratory sublingual, mixed custom |
 | `sim/src/assets/model-data.js` | Generated v2 parameters, posterior draws, menstrual reference data, and the exploratory 52-point sublingual anchor grid |
-| `sim/src/assets/preset-library.js` | 49 normalized presets + original old format in comment |
-| `sim/src/assets/chart.umd.min.js` | Vendored Chart.js 4.4.1 |
+| `sim/src/assets/preset-library.js` | 49 normalized presets generated by `sim/tools/build_legacy_presets.mjs` |
+| `sim/src/chart.umd.min.js` | Vendored Chart.js 4.4.1 |
 | `sim/src/assets/reference-models.js` | Separate `EstradiolReferenceModels` placeholder module (ORAL-M0, TRANS-PATCH-M0 only; no production side effects) |
 | `sim/src/reference-mode.js` | Opt-in reference/test panel controller; closed by default |
-| `tools/build_model_data.py` | Regenerate model data from frozen v2 package |
-| `tools/build_legacy_presets.mjs` | Convert all old presets and keep old format as comment |
-| `tools/build_single.py` | Inline everything into portable HTML |
-| `tests/engine.test.mjs`, `tests/ui_smoke.py` | Calculation + full browser regression (existing baseline plus sublingual/Superimposition checks) |
-| `tests/layout.test.mjs` | Guard for the fixed Cargo-style project layout |
-| `tests/four_route_suite_parity.mjs` | Stage 5 parity of integrated calculator against the frozen Stage 4 four-route suite (27 production scenarios) |
+| `sim/README.md`, `sim/LICENSE`, `sim/package.json`, `sim/eslint.config.mjs` | Simulator package overview, MIT license, npm scripts and ESLint configuration |
+| `sim/tools/build_legacy_presets.mjs` | Convert estrannaise.js and v2 route presets into `sim/src/assets/preset-library.js` |
+| `sim/tools/build_single.js` | Inline CSS/JS/Chart.js into `sim/build/standalone-app.html` |
+| `sim/src/assets/legacy/estrannaise.js/src/presets.js` | Original estrannaise.js preset source (MIT) used by the preset builder |
+| `tools/build_model_data.py` | Regenerate model data from the frozen v2 package |
+| `sim/tests/engine.test.mjs`, `ui-test/ui_smoke.py` | Calculation + full browser regression (existing baseline plus sublingual/Superimposition checks) |
+| `sim/tests/four_route_suite_parity.mjs`, `sim/tests/data/four_route/` | Stage 5 parity of integrated calculator against the local copy of the frozen Stage 4 four-route suite (27 production scenarios) |
 | `FOUR_ROUTE_INTEGRATION_LOG.md` | Stage 5 integration differences, validation evidence and the 0.25 h sublingual custom-grid fix |
-| `tests/reference_models.test.mjs`, `tests/fixtures/reference_python_fixtures.json` | JS/Python contract, provenance hash, blocking and non-equivalence checks |
-| `tests/reference_mode_smoke.py` | Standard-library headless-Chrome smoke for source and portable opt-in mode |
+| `tests-private/reference_models.test.mjs`, `tests-private/fixtures/reference_python_fixtures.json` | Workspace-only JS/Python contract, provenance hash, blocking and non-equivalence checks; not part of the public package |
+| `ui-test/reference_mode_smoke.py` | Standard-library headless-Chrome smoke for source and portable opt-in mode |
 | `sim/build/standalone-app.html` | Final portable build |

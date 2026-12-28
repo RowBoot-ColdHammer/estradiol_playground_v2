@@ -2,7 +2,7 @@
 """Browser smoke test for the unified v2 playground with old input tables.
 
 Requires Python Playwright and local Chrome/Chromium. No network is used.
-Run: .venv/bin/python tests/ui_smoke.py
+Run: .venv/bin/python ui-test/ui_smoke.py
 """
 import os
 from pathlib import Path

@@ -1,0 +1,640 @@
+{
+  "schema_version": "estradiol-four-route-output-summary-1.0",
+  "route": "sublingual",
+  "generated_by": "frozen Stage 4 four-route simulation runner",
+  "generated_at": "2026-12-24",
+  "units": {
+    "time": "hours since first dose",
+    "concentration": "pg/mL"
+  },
+  "baseline": "exogenous estradiol increment above zero baseline; no endogenous baseline is added",
+  "summary_kind": "derived_central_metrics_from_raw_model_output; not an independent estimate",
+  "inputs": {
+    "scenario_matrix_sha256": "5588d920a84164cbb84d67e4c10cbc6e9f7da5a1f4fd583e853568daeb6babc1",
+    "models_json_sha256": "bd021f497240c58b0e8d9b4725f296a7d76175ec86a0b94d337cc3a18503cdf2",
+    "model_data_sha256": "7fa2e3d35773dbf195ad707444f077db50eecae53f63b64892d4fd153b29f365",
+    "oral_m0_spec_sha256": "9ddaea67973e842db58f6bab6ce4b7472d0fa52add23fd563dbe2d3dc84c31fb"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "SL-S1",
+      "title": "Sublingual 1 mg single dose (central anchor)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "support_level": "exploratory_single_dose_model",
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "calculation_kind": "single_dose",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 24.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 97
+      },
+      "band": {
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "draw_rule": "all_52_assumption_grid",
+        "draw_count": 52,
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "cmax": 144.0,
+        "tmax_h": 1.0,
+        "auc0_8": 441.2959434124956,
+        "window_metrics": {
+          "peak": 144.0,
+          "peakTimeDays": 0.041666666666666664,
+          "trough": 0.0,
+          "troughTimeDays": 0.0,
+          "average": 18.7203243101748,
+          "end": 0.0006032016026454885,
+          "cycleStartDays": 0.0,
+          "cycleDays": 1.0
+        }
+      },
+      "central_curve": {
+        "max_pg_ml": 144.0,
+        "min_pg_ml": 0.0,
+        "first_pg_ml": 0.0,
+        "last_pg_ml": 0.0006032016026454885
+      },
+      "band_curve": {
+        "p05_min": 0.0,
+        "p05_max": 109.45655088766217,
+        "p95_min": 0.0,
+        "p95_max": 176.0,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/sublingual_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "assumption_flags": [
+        "single_phase_bateman_structure_assumption",
+        "anchor_is_abstract_only_mean",
+        "S_ka_ke_derived_from_Cmax_Tmax_AUC0_8_ratio"
+      ],
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s1"
+    },
+    {
+      "scenario_id": "SL-S2",
+      "title": "Sublingual 1 mg every 24 h, repeated steady state (experimental)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "support_level": "experimental_assumption_only",
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "every 24 h (experimental linear superposition)",
+        "interval_h": 24.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 48.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 193
+      },
+      "band": {
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "draw_rule": "all_52_assumption_grid",
+        "draw_count": 52,
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "cmax": 144.0003457584562,
+        "cmin": 0.0006032025574061341,
+        "cavg": 18.720369545318203,
+        "window_h": 24.0,
+        "window_start_h": 24.0
+      },
+      "central_curve": {
+        "max_pg_ml": 144.0003457584562,
+        "min_pg_ml": 0.0006032025574061341,
+        "first_pg_ml": 0.0006032025574061341,
+        "last_pg_ml": 0.0006032025574061341
+      },
+      "band_curve": {
+        "p05_min": 3.4020259386822847e-06,
+        "p05_max": 109.53355302949151,
+        "p95_min": 0.8024184866825241,
+        "p95_max": 176.00002794697102,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/sublingual_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "assumption_flags": [
+        "repeated_dose_superposition_not_evidence_supported",
+        "single_phase_bateman_structure_assumption",
+        "experimental_illustrative_only"
+      ],
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s2"
+    },
+    {
+      "scenario_id": "SL-S3",
+      "title": "Sublingual 1 mg every 12 h, repeated steady state (experimental)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "support_level": "experimental_assumption_only",
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "every 12 h (experimental linear superposition)",
+        "interval_h": 12.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 48.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 193
+      },
+      "band": {
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "draw_rule": "all_52_assumption_grid",
+        "draw_count": 52,
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "cmax": 144.27517112231394,
+        "cmin": 0.4800566798495174,
+        "cavg": 37.44073909063641,
+        "window_h": 12.0,
+        "window_start_h": 36.0
+      },
+      "central_curve": {
+        "max_pg_ml": 144.27517112231394,
+        "min_pg_ml": 0.4800566798495174,
+        "first_pg_ml": 0.4800566798495174,
+        "last_pg_ml": 0.4800566798495174
+      },
+      "band_curve": {
+        "p05_min": 0.057831518389573,
+        "p05_max": 111.25895977127178,
+        "p95_min": 11.839645487952989,
+        "p95_max": 176.0621301194707,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/sublingual_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "assumption_flags": [
+        "repeated_dose_superposition_not_evidence_supported",
+        "single_phase_bateman_structure_assumption",
+        "experimental_illustrative_only"
+      ],
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s3"
+    },
+    {
+      "scenario_id": "SL-S4",
+      "title": "Sublingual 1 mg every 8 h, repeated steady state (experimental)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "support_level": "experimental_assumption_only",
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "every 8 h (experimental linear superposition)",
+        "interval_h": 8.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 48.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 193
+      },
+      "band": {
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "draw_rule": "all_52_assumption_grid",
+        "draw_count": 52,
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "cmax": 146.57562328551617,
+        "cmin": 4.492842761804116,
+        "cavg": 56.161108635954605,
+        "window_h": 8.0,
+        "window_start_h": 40.0
+      },
+      "central_curve": {
+        "max_pg_ml": 146.57562328551617,
+        "min_pg_ml": 4.492842761804116,
+        "first_pg_ml": 4.492842761804116,
+        "last_pg_ml": 4.492842761804116
+      },
+      "band_curve": {
+        "p05_min": 1.2574891533176498,
+        "p05_max": 115.67884506986026,
+        "p95_min": 31.85413380007699,
+        "p95_max": 176.90089347434042,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/sublingual_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "assumption_flags": [
+        "repeated_dose_superposition_not_evidence_supported",
+        "single_phase_bateman_structure_assumption",
+        "experimental_illustrative_only"
+      ],
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s4"
+    },
+    {
+      "scenario_id": "SL-S5",
+      "title": "Sublingual 0.5 mg single dose (linear dose scaling assumption)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "support_level": "experimental_assumption_only",
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "calculation_kind": "single_dose",
+      "dose": {
+        "value": 0.5,
+        "unit": "mg E2",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 24.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 97
+      },
+      "band": {
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "draw_rule": "all_52_assumption_grid",
+        "draw_count": 52,
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "cmax": 72.0,
+        "tmax_h": 1.0,
+        "auc0_8": 220.6479717062478,
+        "window_metrics": {
+          "peak": 72.0,
+          "peakTimeDays": 0.041666666666666664,
+          "trough": 0.0,
+          "troughTimeDays": 0.0,
+          "average": 9.3601621550874,
+          "end": 0.00030160080132274423,
+          "cycleStartDays": 0.0,
+          "cycleDays": 1.0
+        }
+      },
+      "central_curve": {
+        "max_pg_ml": 72.0,
+        "min_pg_ml": 0.0,
+        "first_pg_ml": 0.0,
+        "last_pg_ml": 0.00030160080132274423
+      },
+      "band_curve": {
+        "p05_min": 0.0,
+        "p05_max": 54.72827544383109,
+        "p95_min": 0.0,
+        "p95_max": 88.0,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/sublingual_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "assumption_flags": [
+        "linear_dose_scaling_assumption",
+        "single_phase_bateman_structure_assumption",
+        "no_0_5mg_anchor"
+      ],
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s5"
+    },
+    {
+      "scenario_id": "SL-S6",
+      "title": "Sublingual 2 mg single dose (linear dose scaling assumption)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "support_level": "experimental_assumption_only",
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "calculation_kind": "single_dose",
+      "dose": {
+        "value": 2.0,
+        "unit": "mg E2",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 24.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 97
+      },
+      "band": {
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "draw_rule": "all_52_assumption_grid",
+        "draw_count": 52,
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "cmax": 288.0,
+        "tmax_h": 1.0,
+        "auc0_8": 882.5918868249912,
+        "window_metrics": {
+          "peak": 288.0,
+          "peakTimeDays": 0.041666666666666664,
+          "trough": 0.0,
+          "troughTimeDays": 0.0,
+          "average": 37.4406486203496,
+          "end": 0.001206403205290977,
+          "cycleStartDays": 0.0,
+          "cycleDays": 1.0
+        }
+      },
+      "central_curve": {
+        "max_pg_ml": 288.0,
+        "min_pg_ml": 0.0,
+        "first_pg_ml": 0.0,
+        "last_pg_ml": 0.001206403205290977
+      },
+      "band_curve": {
+        "p05_min": 0.0,
+        "p05_max": 218.91310177532435,
+        "p95_min": 0.0,
+        "p95_max": 352.0,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/sublingual_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "assumption_flags": [
+        "linear_dose_scaling_assumption",
+        "single_phase_bateman_structure_assumption",
+        "no_2mg_anchor"
+      ],
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s6"
+    },
+    {
+      "scenario_id": "SL-S7",
+      "title": "Sublingual 1 mg every 12 h for two days, then follow 24 h (experimental)",
+      "route": "sublingual",
+      "model_id": "SL-BATEMAN-X0",
+      "model_version": "v0.1-exploratory",
+      "model_key": "sublingual",
+      "support_level": "experimental_assumption_only",
+      "confidence": {
+        "level": "low",
+        "tier": "exploratory single-dose Bateman anchor; not a production route at baseline"
+      },
+      "calculation_kind": "finite_schedule",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "repeated finite schedule",
+        "interval_h": 12.0,
+        "n_doses": 4,
+        "events": [
+          {
+            "time_h": 0.0,
+            "dose": 1.0
+          },
+          {
+            "time_h": 12.0,
+            "dose": 1.0
+          },
+          {
+            "time_h": 24.0,
+            "dose": 1.0
+          },
+          {
+            "time_h": 36.0,
+            "dose": 1.0
+          }
+        ]
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 289
+      },
+      "band": {
+        "kind": "anchor_assumption_sensitivity_envelope_5_95",
+        "draw_rule": "all_52_assumption_grid",
+        "draw_count": 52,
+        "meaning": "5th-95th percentile across all 52 feasible anchor-grid parameter sets (Cmax 112-176 pg/mL, Tmax 0.75-1.25 h, AUC0-8 ratio 1.4-2.2 vs oral predicted AUC). An assumption-sensitivity interval, not a confidence or posterior interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 144.27517112176596,
+        "peakTimeDays": 1.5416666666666667,
+        "trough": 0.0,
+        "troughTimeDays": 0.0,
+        "average": 24.960492708096908,
+        "end": 7.598447249475439e-07,
+        "cycleStartDays": 0.0,
+        "cycleDays": 3.0
+      },
+      "central_curve": {
+        "max_pg_ml": 144.27517112176596,
+        "min_pg_ml": 0.0,
+        "first_pg_ml": 0.0,
+        "last_pg_ml": 7.598447249475439e-07
+      },
+      "band_curve": {
+        "p05_min": 0.0,
+        "p05_max": 111.2589543071754,
+        "p95_min": 0.0,
+        "p95_max": 176.0621301194636,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/sublingual_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "W2-SL-001",
+        "W2-SL-002",
+        "W2-SL-003",
+        "W2-SL-004",
+        "W2-SL-005",
+        "W3-SL-001"
+      ],
+      "assumption_flags": [
+        "repeated_dose_superposition_not_evidence_supported",
+        "single_phase_bateman_structure_assumption",
+        "experimental_illustrative_only",
+        "washout_extrapolation_after_last_dose"
+      ],
+      "limitations": [
+        "One small single-dose study; single-phase Bateman structure; no repeated-dose dense human PK; no individual prediction.",
+        "The flagged registry AUC 74.0883 mg*h/L is unusable and is not used."
+      ],
+      "gaps": [
+        "W3-GAP-04 partial",
+        "W3-GAP-05 no repeated-dose/steady-state dense evidence",
+        "D3-GAP-006 open",
+        "GAP-D5-001/002",
+        "W3-GAP-08"
+      ],
+      "report_section": "CALCULATION_REPORT_sublingual.md#sl-s7"
+    }
+  ]
+}

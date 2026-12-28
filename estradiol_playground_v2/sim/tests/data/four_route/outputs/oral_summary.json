@@ -1,0 +1,1097 @@
+{
+  "schema_version": "estradiol-four-route-output-summary-1.0",
+  "route": "oral",
+  "generated_by": "frozen Stage 4 four-route simulation runner",
+  "generated_at": "2026-12-24",
+  "units": {
+    "time": "hours since first dose",
+    "concentration": "pg/mL"
+  },
+  "baseline": "exogenous estradiol increment above zero baseline; no endogenous baseline is added",
+  "summary_kind": "derived_central_metrics_from_raw_model_output; not an independent estimate",
+  "inputs": {
+    "scenario_matrix_sha256": "5588d920a84164cbb84d67e4c10cbc6e9f7da5a1f4fd583e853568daeb6babc1",
+    "models_json_sha256": "bd021f497240c58b0e8d9b4725f296a7d76175ec86a0b94d337cc3a18503cdf2",
+    "model_data_sha256": "7fa2e3d35773dbf195ad707444f077db50eecae53f63b64892d4fd153b29f365",
+    "oral_m0_spec_sha256": "9ddaea67973e842db58f6bab6ce4b7472d0fa52add23fd563dbe2d3dc84c31fb"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "ORL-S1",
+      "title": "Oral E2 2 mg every 12 h, periodic steady state",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 2.0,
+        "unit": "mg E2",
+        "schedule": "every 12 h",
+        "interval_h": 12.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 720.0,
+        "step_h": 1.5,
+        "grid": "uniform",
+        "n_rows": 481
+      },
+      "band": {
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "evenly_spaced_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 155.35493328838555,
+        "trough": 106.06203477847342,
+        "average": 133.88278366508757,
+        "end": 106.06203477847342,
+        "peakTimeDays": 0.10125,
+        "troughTimeDays": 0.0,
+        "cycleStartDays": 0.0,
+        "cycleDays": 0.5
+      },
+      "central_curve": {
+        "max_pg_ml": 154.45788606979778,
+        "min_pg_ml": 106.06203477847342,
+        "first_pg_ml": 106.06203477847342,
+        "last_pg_ml": 106.06203477847342
+      },
+      "band_curve": {
+        "p05_min": 51.15617011884268,
+        "p05_max": 78.49574092649644,
+        "p95_min": 229.73341108831508,
+        "p95_max": 315.30885376718777,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/oral_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "linear_superposition_within_model"
+      ],
+      "limitations": [
+        "Food and formulation effects are not modelled.",
+        "Dose extrapolation above the fitted range needs caution."
+      ],
+      "gaps": [
+        "mixed populations and assays; no individual-level data"
+      ],
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s1"
+    },
+    {
+      "scenario_id": "ORL-S2",
+      "title": "Oral E2 1 mg every 24 h, periodic steady state",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg E2",
+        "schedule": "every 24 h",
+        "interval_h": 24.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 720.0,
+        "step_h": 1.5,
+        "grid": "uniform",
+        "n_rows": 481
+      },
+      "band": {
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "evenly_spaced_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 55.041006648189985,
+        "trough": 22.405532677953687,
+        "average": 38.41533430469741,
+        "end": 22.405532677953687,
+        "peakTimeDays": 0.1225,
+        "troughTimeDays": 0.0,
+        "cycleStartDays": 0.0,
+        "cycleDays": 1.0
+      },
+      "central_curve": {
+        "max_pg_ml": 55.03729859932188,
+        "min_pg_ml": 22.405532677953687,
+        "first_pg_ml": 22.405532677953687,
+        "last_pg_ml": 22.405532677953687
+      },
+      "band_curve": {
+        "p05_min": 9.846062738262042,
+        "p05_max": 29.01983905834128,
+        "p95_min": 52.862513021675205,
+        "p95_max": 111.4033774709928,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/oral_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "linear_superposition_within_model"
+      ],
+      "limitations": [
+        "Food and formulation effects are not modelled.",
+        "Dose extrapolation above the fitted range needs caution."
+      ],
+      "gaps": [
+        "mixed populations and assays; no individual-level data"
+      ],
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s2"
+    },
+    {
+      "scenario_id": "ORL-S3",
+      "title": "Oral E2 2 mg every 8 h, periodic steady state",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 2.0,
+        "unit": "mg E2",
+        "schedule": "every 8 h",
+        "interval_h": 8.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 720.0,
+        "step_h": 1.5,
+        "grid": "uniform",
+        "n_rows": 481
+      },
+      "band": {
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "evenly_spaced_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 217.9209338454766,
+        "trough": 175.21984891124228,
+        "average": 200.82417549763136,
+        "end": 175.21984891124228,
+        "peakTimeDays": 0.08604166666666666,
+        "troughTimeDays": 0.0,
+        "cycleStartDays": 0.0,
+        "cycleDays": 0.3333333333333333
+      },
+      "central_curve": {
+        "max_pg_ml": 217.90081679953502,
+        "min_pg_ml": 175.21984891124228,
+        "first_pg_ml": 175.21984891124228,
+        "last_pg_ml": 175.21984891124228
+      },
+      "band_curve": {
+        "p05_min": 88.59563684859395,
+        "p05_max": 110.28252748923322,
+        "p95_min": 365.96793602595733,
+        "p95_max": 450.58074556641975,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/oral_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "linear_superposition_within_model"
+      ],
+      "limitations": [
+        "Food and formulation effects are not modelled.",
+        "Dose extrapolation above the fitted range needs caution."
+      ],
+      "gaps": [
+        "mixed populations and assays; no individual-level data"
+      ],
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s3"
+    },
+    {
+      "scenario_id": "ORL-S6",
+      "title": "Oral E2 4 mg every 12 h, periodic steady state",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 4.0,
+        "unit": "mg E2",
+        "schedule": "every 12 h",
+        "interval_h": 12.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 720.0,
+        "step_h": 1.5,
+        "grid": "uniform",
+        "n_rows": 481
+      },
+      "band": {
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "evenly_spaced_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 247.09904766988075,
+        "trough": 168.69646320816173,
+        "average": 212.94662256798165,
+        "end": 168.69646320816173,
+        "peakTimeDays": 0.10125,
+        "troughTimeDays": 0.0,
+        "cycleStartDays": 0.0,
+        "cycleDays": 0.5
+      },
+      "central_curve": {
+        "max_pg_ml": 245.67225349774793,
+        "min_pg_ml": 168.69646320816173,
+        "first_pg_ml": 168.69646320816173,
+        "last_pg_ml": 168.69646320816173
+      },
+      "band_curve": {
+        "p05_min": 75.51405935455487,
+        "p05_max": 117.06650447069129,
+        "p95_min": 369.6651158403639,
+        "p95_max": 498.68108774646504,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/oral_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "linear_superposition_within_model"
+      ],
+      "limitations": [
+        "Food and formulation effects are not modelled.",
+        "Dose extrapolation above the fitted range needs caution."
+      ],
+      "gaps": [
+        "mixed populations and assays; no individual-level data"
+      ],
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s6"
+    },
+    {
+      "scenario_id": "ORL-S7",
+      "title": "Oral E2 4 mg every 24 h, periodic steady state",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "calculation_kind": "steady_state",
+      "dose": {
+        "value": 4.0,
+        "unit": "mg E2",
+        "schedule": "every 24 h",
+        "interval_h": 24.0,
+        "n_doses": null
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 720.0,
+        "step_h": 1.5,
+        "grid": "uniform",
+        "n_rows": 481
+      },
+      "band": {
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "evenly_spaced_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 152.55361798375222,
+        "trough": 62.09997383809523,
+        "average": 106.47331128399082,
+        "end": 62.09997383809523,
+        "peakTimeDays": 0.1225,
+        "troughTimeDays": 0.0,
+        "cycleStartDays": 0.0,
+        "cycleDays": 1.0
+      },
+      "central_curve": {
+        "max_pg_ml": 152.54334062319984,
+        "min_pg_ml": 62.09997383809523,
+        "first_pg_ml": 62.09997383809523,
+        "last_pg_ml": 62.09997383809523
+      },
+      "band_curve": {
+        "p05_min": 26.190953198682386,
+        "p05_max": 74.82489812653425,
+        "p95_min": 135.41387853218671,
+        "p95_max": 304.8818523616891,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/oral_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "linear_superposition_within_model"
+      ],
+      "limitations": [
+        "Food and formulation effects are not modelled.",
+        "Dose extrapolation above the fitted range needs caution."
+      ],
+      "gaps": [
+        "mixed populations and assays; no individual-level data"
+      ],
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s7"
+    },
+    {
+      "scenario_id": "ORL-S4",
+      "title": "Oral E2 2 mg single dose",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "calculation_kind": "single_dose",
+      "dose": {
+        "value": 2.0,
+        "unit": "mg E2",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.5,
+        "grid": "uniform",
+        "n_rows": 145
+      },
+      "band": {
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "first_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 62.03613352998473,
+        "peakTimeDays": 0.14583333333333334,
+        "trough": 0.0,
+        "troughTimeDays": 0.0,
+        "average": 21.37791109998349,
+        "end": 2.9707490798534177,
+        "cycleStartDays": 0.0,
+        "cycleDays": 3.0
+      },
+      "central_curve": {
+        "max_pg_ml": 62.03613352998473,
+        "min_pg_ml": 0.0,
+        "first_pg_ml": 0.0,
+        "last_pg_ml": 2.9707490798534177
+      },
+      "band_curve": {
+        "p05_min": 0.0,
+        "p05_max": 29.865188081933113,
+        "p95_min": 0.0,
+        "p95_max": 111.92368705282433,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/oral_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "single_dose_shape"
+      ],
+      "limitations": [
+        "Single-dose shape is a model summary, not a measurement."
+      ],
+      "gaps": [
+        "mixed populations and assays"
+      ],
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s4"
+    },
+    {
+      "scenario_id": "ORL-S5",
+      "title": "Oral E2 2 mg every 12 h for 14 days, then stop",
+      "route": "oral",
+      "model_id": "ORAL-SAT-M0",
+      "model_version": "v2-2026",
+      "model_key": "oral",
+      "support_level": "production_model",
+      "confidence": {
+        "level": "low",
+        "tier": "project-local Bayesian fit to published summary statistics (33 observations in v2)"
+      },
+      "calculation_kind": "finite_schedule",
+      "dose": {
+        "value": 2.0,
+        "unit": "mg E2",
+        "schedule": "every 12 h from day 0 through day 13.5 (28 doses), then stop",
+        "interval_h": 12.0,
+        "n_doses": 28,
+        "events": [
+          {
+            "time_h": 0.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 12.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 24.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 36.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 48.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 60.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 72.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 84.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 96.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 108.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 120.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 132.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 144.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 156.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 168.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 180.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 192.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 204.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 216.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 228.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 240.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 252.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 264.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 276.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 288.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 300.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 312.0,
+            "dose": 2.0
+          },
+          {
+            "time_h": 324.0,
+            "dose": 2.0
+          }
+        ]
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 504.0,
+        "step_h": 0.5,
+        "grid": "uniform",
+        "n_rows": 1009
+      },
+      "band": {
+        "kind": "inflated_posterior_setting_uncertainty_envelope_5_95",
+        "draw_rule": "first_96_of_2000",
+        "draw_count": 2000,
+        "meaning": "5th-95th percentile across 96 evenly spaced deliberately inflated posterior/setting draws; not a calibrated confidence interval.",
+        "available": true
+      },
+      "central_metrics": {
+        "peak": 155.33787880021777,
+        "peakTimeDays": 13.604166666666666,
+        "trough": 0.0,
+        "troughTimeDays": 0.0,
+        "average": 89.17479329768946,
+        "end": 0.05499847290267226,
+        "cycleStartDays": 0.0,
+        "cycleDays": 21.0
+      },
+      "central_curve": {
+        "max_pg_ml": 155.33787880021777,
+        "min_pg_ml": 0.0,
+        "first_pg_ml": 0.0,
+        "last_pg_ml": 0.05499847290267226
+      },
+      "band_curve": {
+        "p05_min": 0.0,
+        "p05_max": 82.19900987642359,
+        "p95_min": 0.0,
+        "p95_max": 292.62080623518534,
+        "point_within_band_every_grid_point": true
+      },
+      "output_csv": "outputs/oral_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "E2L-193",
+        "E2L-196",
+        "W1-ORAL-002",
+        "W1-ORAL-030"
+      ],
+      "assumption_flags": [
+        "model_parameters_not_reevidenced_in_this_package",
+        "saturable_AUCinf_dose_model",
+        "washout_extrapolation_after_last_dose"
+      ],
+      "limitations": [
+        "Washout after stopping is a model projection; no direct stopping study is simulated."
+      ],
+      "gaps": [
+        "mixed populations and assays"
+      ],
+      "report_section": "CALCULATION_REPORT_oral.md#orl-s5"
+    },
+    {
+      "scenario_id": "ORL-R1",
+      "title": "ORAL-S1 fasting reference 1 mg oral EV",
+      "route": "oral",
+      "model_id": "ORAL-M0-v0.2",
+      "model_version": "v0.2",
+      "model_key": "ORAL-S1",
+      "support_level": "accepted_reference_model",
+      "confidence": {
+        "level": "low",
+        "tier": "accepted low-confidence route test model; arithmetic-summary inputs"
+      },
+      "calculation_kind": "oral_m0_v0_2_reference",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg estradiol valerate",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1,
+        "dose_ev_mg": 1.0
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 289
+      },
+      "band": {
+        "kind": "no_band_deterministic",
+        "draw_rule": "none",
+        "draw_count": 0,
+        "meaning": "This accepted reference test model has no uncertainty band; it is deterministic.",
+        "available": false
+      },
+      "central_metrics": {
+        "module_metrics": {
+          "scenario_id": "ORAL-S1",
+          "dose_ev_mg": 1.0,
+          "d_eq_factor_mg_per_mg_ev": 0.7640953716690041,
+          "d_e2eq_mg": 0.7640953716690041,
+          "k_a_h-1_placeholder": 0.18071276944710146,
+          "k_e_h-1": 0.04786928042541058,
+          "v_app_l": 27712.50129045682,
+          "cl_app_l_per_h": 1326.5774955624302,
+          "t_lag_h": 0,
+          "F": null,
+          "tmax_h": 10.000000000000004,
+          "cmax_pg_per_ml": 17.083552997205313,
+          "auc0_t_h_pg_per_ml": 551.0313432866805,
+          "auc0_inf_h_pg_per_ml": 575.99,
+          "t_half_h": 14.48,
+          "t_end_h": 72.0,
+          "placeholder_warning": "k_a is exploratory from median Tmax; F is not identifiable; not validated"
+        },
+        "window_metrics": {
+          "peak": 17.083552997205313,
+          "peakTimeDays": 0.4166666666666667,
+          "trough": 0.0,
+          "troughTimeDays": 0.0,
+          "average": 7.652848546448929,
+          "end": 1.1946913164099238,
+          "cycleStartDays": 0.0,
+          "cycleDays": 3.0
+        }
+      },
+      "central_curve": {
+        "max_pg_ml": 17.083552997205313,
+        "min_pg_ml": 0.0,
+        "first_pg_ml": 0.0,
+        "last_pg_ml": 1.1946913164099238
+      },
+      "band_curve": null,
+      "output_csv": "outputs/oral_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-077",
+        "E2L-180",
+        "E2L-181",
+        "E2L-182",
+        "W1-ORAL-006"
+      ],
+      "assumption_flags": [
+        "F_not_identifiable",
+        "ka_exploratory_from_median_Tmax",
+        "one_compartment_first_order_test_structure",
+        "no_uncertainty_band"
+      ],
+      "limitations": [
+        "Only the single 1 mg EV dose; no repeated dosing, no covariates, no dose extrapolation."
+      ],
+      "gaps": [
+        "F not identifiable; exploratory k_a; no uncertainty bands"
+      ],
+      "report_section": "CALCULATION_REPORT_oral.md#orl-r1"
+    },
+    {
+      "scenario_id": "ORL-R2",
+      "title": "ORAL-S1T fasting test generic 1 mg oral EV",
+      "route": "oral",
+      "model_id": "ORAL-M0-v0.2",
+      "model_version": "v0.2",
+      "model_key": "ORAL-S1T",
+      "support_level": "accepted_reference_model",
+      "confidence": {
+        "level": "low",
+        "tier": "accepted low-confidence route test model; arithmetic-summary inputs"
+      },
+      "calculation_kind": "oral_m0_v0_2_reference",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg estradiol valerate",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1,
+        "dose_ev_mg": 1.0
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 289
+      },
+      "band": {
+        "kind": "no_band_deterministic",
+        "draw_rule": "none",
+        "draw_count": 0,
+        "meaning": "This accepted reference test model has no uncertainty band; it is deterministic.",
+        "available": false
+      },
+      "central_metrics": {
+        "module_metrics": {
+          "scenario_id": "ORAL-S1T",
+          "dose_ev_mg": 1.0,
+          "d_eq_factor_mg_per_mg_ev": 0.7640953716690041,
+          "d_e2eq_mg": 0.7640953716690041,
+          "k_a_h-1_placeholder": 0.17974193626591256,
+          "k_e_h-1": 0.04826930226740566,
+          "v_app_l": 28115.947614424807,
+          "cl_app_l_per_h": 1357.1371739352142,
+          "t_lag_h": 0,
+          "F": null,
+          "tmax_h": 10.0,
+          "cmax_pg_per_ml": 16.771191865733588,
+          "auc0_t_h_pg_per_ml": 539.1975597661833,
+          "auc0_inf_h_pg_per_ml": 563.0199999999999,
+          "t_half_h": 14.36,
+          "t_end_h": 72.0,
+          "placeholder_warning": "k_a is exploratory from median Tmax; F is not identifiable; not validated"
+        },
+        "window_metrics": {
+          "peak": 16.771191865733588,
+          "peakTimeDays": 0.4166666666666667,
+          "trough": 0.0,
+          "troughTimeDays": 0.0,
+          "average": 7.4884976442700575,
+          "end": 1.1498274343849761,
+          "cycleStartDays": 0.0,
+          "cycleDays": 3.0
+        }
+      },
+      "central_curve": {
+        "max_pg_ml": 16.771191865733588,
+        "min_pg_ml": 0.0,
+        "first_pg_ml": 0.0,
+        "last_pg_ml": 1.1498274343849761
+      },
+      "band_curve": null,
+      "output_csv": "outputs/oral_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-183",
+        "W1-ORAL-002",
+        "W1-ORAL-003",
+        "W1-ORAL-004",
+        "W1-ORAL-005"
+      ],
+      "assumption_flags": [
+        "F_not_identifiable",
+        "ka_exploratory_from_median_Tmax",
+        "one_compartment_first_order_test_structure",
+        "no_uncertainty_band"
+      ],
+      "limitations": [
+        "Only the single 1 mg EV dose; no repeated dosing, no covariates, no dose extrapolation."
+      ],
+      "gaps": [
+        "F not identifiable; exploratory k_a; no uncertainty bands"
+      ],
+      "report_section": "CALCULATION_REPORT_oral.md#orl-r2"
+    },
+    {
+      "scenario_id": "ORL-R3",
+      "title": "ORAL-S2T fed test generic 1 mg oral EV",
+      "route": "oral",
+      "model_id": "ORAL-M0-v0.2",
+      "model_version": "v0.2",
+      "model_key": "ORAL-S2T",
+      "support_level": "accepted_reference_model",
+      "confidence": {
+        "level": "low",
+        "tier": "accepted low-confidence route test model; arithmetic-summary inputs"
+      },
+      "calculation_kind": "oral_m0_v0_2_reference",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg estradiol valerate",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1,
+        "dose_ev_mg": 1.0
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 289
+      },
+      "band": {
+        "kind": "no_band_deterministic",
+        "draw_rule": "none",
+        "draw_count": 0,
+        "meaning": "This accepted reference test model has no uncertainty band; it is deterministic.",
+        "available": false
+      },
+      "central_metrics": {
+        "module_metrics": {
+          "scenario_id": "ORAL-S2T",
+          "dose_ev_mg": 1.0,
+          "d_eq_factor_mg_per_mg_ev": 0.7640953716690041,
+          "d_e2eq_mg": 0.7640953716690041,
+          "k_a_h-1_placeholder": 1.6650912980911947,
+          "k_e_h-1": 0.04332169878499658,
+          "v_app_l": 21659.16232432712,
+          "cl_app_l_per_h": 938.3117061498459,
+          "t_lag_h": 0,
+          "F": null,
+          "tmax_h": 2.2500000000000004,
+          "cmax_pg_per_ml": 32.001738330924645,
+          "auc0_t_h_pg_per_ml": 777.3800078837678,
+          "auc0_inf_h_pg_per_ml": 814.33,
+          "t_half_h": 16.0,
+          "t_end_h": 72.0,
+          "placeholder_warning": "k_a is exploratory from median Tmax; F is not identifiable; not validated"
+        },
+        "window_metrics": {
+          "peak": 32.001738330924645,
+          "peakTimeDays": 0.09375,
+          "trough": 0.0,
+          "troughTimeDays": 0.0,
+          "average": 10.792702855386379,
+          "end": 1.600736428567407,
+          "cycleStartDays": 0.0,
+          "cycleDays": 3.0
+        }
+      },
+      "central_curve": {
+        "max_pg_ml": 32.001738330924645,
+        "min_pg_ml": 0.0,
+        "first_pg_ml": 0.0,
+        "last_pg_ml": 1.600736428567407
+      },
+      "band_curve": null,
+      "output_csv": "outputs/oral_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-187",
+        "W1-ORAL-007",
+        "W1-ORAL-008",
+        "W1-ORAL-009",
+        "W1-ORAL-010"
+      ],
+      "assumption_flags": [
+        "F_not_identifiable",
+        "ka_exploratory_from_median_Tmax",
+        "one_compartment_first_order_test_structure",
+        "no_uncertainty_band"
+      ],
+      "limitations": [
+        "Only the single 1 mg EV dose; no repeated dosing, no covariates, no dose extrapolation."
+      ],
+      "gaps": [
+        "F not identifiable; exploratory k_a; no uncertainty bands"
+      ],
+      "report_section": "CALCULATION_REPORT_oral.md#orl-r3"
+    },
+    {
+      "scenario_id": "ORL-R4",
+      "title": "ORAL-S2R fed reference 1 mg oral EV",
+      "route": "oral",
+      "model_id": "ORAL-M0-v0.2",
+      "model_version": "v0.2",
+      "model_key": "ORAL-S2R",
+      "support_level": "accepted_reference_model",
+      "confidence": {
+        "level": "low",
+        "tier": "accepted low-confidence route test model; arithmetic-summary inputs"
+      },
+      "calculation_kind": "oral_m0_v0_2_reference",
+      "dose": {
+        "value": 1.0,
+        "unit": "mg estradiol valerate",
+        "schedule": "single dose at t=0",
+        "interval_h": null,
+        "n_doses": 1,
+        "dose_ev_mg": 1.0
+      },
+      "time": {
+        "start_h": 0.0,
+        "horizon_h": 72.0,
+        "step_h": 0.25,
+        "grid": "uniform",
+        "n_rows": 289
+      },
+      "band": {
+        "kind": "no_band_deterministic",
+        "draw_rule": "none",
+        "draw_count": 0,
+        "meaning": "This accepted reference test model has no uncertainty band; it is deterministic.",
+        "available": false
+      },
+      "central_metrics": {
+        "module_metrics": {
+          "scenario_id": "ORAL-S2R",
+          "dose_ev_mg": 1.0,
+          "d_eq_factor_mg_per_mg_ev": 0.7640953716690041,
+          "d_e2eq_mg": 0.7640953716690041,
+          "k_a_h-1_placeholder": 1.8813013561848684,
+          "k_e_h-1": 0.048101816832751235,
+          "v_app_l": 21469.932090836373,
+          "cl_app_l_per_h": 1032.742740845019,
+          "t_lag_h": 0,
+          "F": null,
+          "tmax_h": 2.0,
+          "cmax_pg_per_ml": 32.324825645020276,
+          "auc0_t_h_pg_per_ml": 716.0852502409891,
+          "auc0_inf_h_pg_per_ml": 739.8699999999999,
+          "t_half_h": 14.41,
+          "t_end_h": 72.0,
+          "placeholder_warning": "k_a is exploratory from median Tmax; F is not identifiable; not validated"
+        },
+        "window_metrics": {
+          "peak": 32.324825645020276,
+          "peakTimeDays": 0.08333333333333333,
+          "trough": 0.0,
+          "troughTimeDays": 0.0,
+          "average": 9.940799421072201,
+          "end": 1.1440896763207637,
+          "cycleStartDays": 0.0,
+          "cycleDays": 3.0
+        }
+      },
+      "central_curve": {
+        "max_pg_ml": 32.324825645020276,
+        "min_pg_ml": 0.0,
+        "first_pg_ml": 0.0,
+        "last_pg_ml": 1.1440896763207637
+      },
+      "band_curve": null,
+      "output_csv": "outputs/oral_scenarios.csv",
+      "raw_output_kind": "model-derived time course; not measured data",
+      "evidence_ids": [
+        "E2L-184",
+        "E2L-185",
+        "W1-ORAL-011",
+        "W1-ORAL-030",
+        "E2L-186"
+      ],
+      "assumption_flags": [
+        "F_not_identifiable",
+        "ka_exploratory_from_median_Tmax",
+        "one_compartment_first_order_test_structure",
+        "no_uncertainty_band"
+      ],
+      "limitations": [
+        "Only the single 1 mg EV dose; no repeated dosing, no covariates, no dose extrapolation."
+      ],
+      "gaps": [
+        "F not identifiable; exploratory k_a; no uncertainty bands"
+      ],
+      "report_section": "CALCULATION_REPORT_oral.md#orl-r4"
+    }
+  ]
+}

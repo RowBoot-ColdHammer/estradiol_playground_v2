@@ -111,8 +111,8 @@
         "This reference adapter is not equivalent to or wired into the current production calculator engine"
       ],
       provenance: {
-        model_id: "ORAL-M0", route_spec_file: "researches/common/model_program/specs/oral/model_spec_v0.1.json",
-        route_spec_sha256: SPEC_HASHES.oral, unified_spec_file: "researches/common/model_program/specs/unified/model_spec_v0.1.json",
+        model_id: "ORAL-M0", route_spec_file: "oral model_spec_v0.1.json (external research record; not included in this package)",
+        route_spec_sha256: SPEC_HASHES.oral, unified_spec_file: "unified model_spec_v0.1.json (external research record; not included in this package)",
         unified_spec_sha256: SPEC_HASHES.unified, v4_source_sha256: V4_SOURCE_SHA,
         placeholder_only: true, not_validated: true, same_model_internal_check_only: true,
         note: "Reference/test track only; current production engine is not modified or equivalent."
@@ -172,8 +172,8 @@
         "This reference adapter is not equivalent to or wired into the current production calculator engine"
       ],
       provenance: {
-        model_id: "TRANS-PATCH-M0", route_spec_file: "researches/common/model_program/specs/transdermal/model_spec_v0.1.json",
-        route_spec_sha256: SPEC_HASHES.transdermal, unified_spec_file: "researches/common/model_program/specs/unified/model_spec_v0.1.json",
+        model_id: "TRANS-PATCH-M0", route_spec_file: "transdermal model_spec_v0.1.json (external research record; not included in this package)",
+        route_spec_sha256: SPEC_HASHES.transdermal, unified_spec_file: "unified model_spec_v0.1.json (external research record; not included in this package)",
         unified_spec_sha256: SPEC_HASHES.unified, v4_source_sha256: V4_SOURCE_SHA,
         placeholder_only: true, not_validated: true, same_model_internal_check_only: true,
         note: "Reference/test track only; current production engine is not modified or equivalent."

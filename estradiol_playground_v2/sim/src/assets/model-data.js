@@ -71686,7 +71686,7 @@ window.ESTRADIOL_MODEL_DATA = {
                 "semantics": "5th-95th percentile across all 52 anchor-grid parameter sets; not a confidence or posterior interval",
                 "n_points": 52
             },
-            "source": "researches/common/model_program/four_route_simulation_20261224/models/models.json (frozen Stage 4 package)",
+            "source": "frozen Stage 4 four-route simulation package (sublingual model)",
             "source_sha256": "bd021f497240c58b0e8d9b4725f296a7d76175ec86a0b94d337cc3a18503cdf2",
             "unusable_flag": "W3-SL-003 registry AUC 74.0883 mg*h/L is flagged implausible and is not used"
         },

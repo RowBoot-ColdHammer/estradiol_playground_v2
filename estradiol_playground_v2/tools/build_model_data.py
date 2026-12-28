@@ -78,7 +78,7 @@ def main():
                 "semantics": "5th-95th percentile across all 52 anchor-grid parameter sets; not a confidence or posterior interval",
                 "n_points": len(sub["scenarios"]),
             },
-            "source": "researches/common/model_program/four_route_simulation_20261224/models/models.json (frozen Stage 4 package)",
+            "source": "frozen Stage 4 four-route simulation package (sublingual model)",
             "source_sha256": hashlib.sha256(SUBLINGUAL_MODELS.read_bytes()).hexdigest(),
             "unusable_flag": "W3-SL-003 registry AUC 74.0883 mg*h/L is flagged implausible and is not used",
         },

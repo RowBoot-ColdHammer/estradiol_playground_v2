@@ -1,0 +1,20 @@
+{
+  "name": "estradiol-playground-v2-sim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser interface for the estradiol simulation",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "build:presets": "node tools/build_legacy_presets.mjs",
+    "build:html": "node tools/build_single.js",
+    "build": "npm run build:presets && npm run build:html",
+    "lint": "eslint .",
+    "test": "node --test ./tests/engine.test.mjs && node ./tests/four_route_suite_parity.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  }
+}

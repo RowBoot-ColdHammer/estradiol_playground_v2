@@ -16,16 +16,22 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const projectRoot = path.resolve(here, "..");
-const sourceRoot = path.join(projectRoot, "sim", "src");
-const repoRoot = path.resolve(projectRoot, "../..");
-const suite = path.join(repoRoot, "researches/common/model_program/four_route_simulation_20261224");
+const sourceRoot = path.resolve(here, "..", "src");
+const suite = path.join(here, "data", "four_route");
 
 const context = { console };
 context.globalThis = context;
 context.window = context;
 vm.createContext(context);
-for (const file of ["assets/model-data.js", "assets/engine.js"]) {
+for (const file of [
+  "assets/model-data.js",
+  "engine.js",
+  "engine-injection.js",
+  "engine-oral.js",
+  "engine-sublingual.js",
+  "engine-transdermal.js",
+  "engine-schedule.js",
+]) {
   vm.runInContext(fs.readFileSync(path.join(sourceRoot, file), "utf8"), context, { filename: file });
 }
 const E = context.EstradiolEngine;
