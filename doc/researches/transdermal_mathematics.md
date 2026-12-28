@@ -1,10 +1,10 @@
 # Transdermal estradiol: gel and patch mathematical report
 
-**Report date:** 2026-12-27<br>
-**Checkout:** branch `work/estradiol-sim-layout-20261227`, `HEAD` `83d4a43b00573a139d311e52891fad585cf6de70`<br>
+**Report date:** 2026-12-28<br>
+**Checkout:** branch `work/estradiol-sim-layout-20261227`, `HEAD` `3981f115ee1ba79bb8a2644f464ff2329e57f232`<br>
 **Route covered:** `transdermal` — gel (`gel`), twice-weekly patch (`tw`), once-weekly patch (`ow`)<br>
 **Status:** educational/research model only; **LOW CONFIDENCE**. The gel model is a project-local exploratory summary-statistic fit; the patch models are inherited estrannaise.js fits with incomplete provenance. This is not medical advice, not a dosing tool, and not a validated individual prediction.<br>
-**Accuracy gate:** internal implementation pass on 2026-12-27 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance.
+**Accuracy gate:** internal implementation pass on 2026-12-28 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance.
 
 ## 1. Scope and status
 
@@ -310,7 +310,7 @@ The app's custom-table semantics are:
 | `gelSteadyValue(tDays, dose, intervalDays, paramsHour)` | One gel periodic value | none | none | `transdermalSteadyCurve` gel |
 | `scheduleCurve(options)` | Finite mixed schedule, per-route event sum | caller-supplied; app 3 h / 6 h / 0.25 h | `min(bandSamples or 96, 52 if sublingual else 313)`; first draw indices via `sampleIndex % n` | Displayed custom tables |
 
-`repeatedCurve` maps a repeated transdermal row to `transdermalSteadyCurve`. For gel, the default interval is 1 day; for patches, `every` must equal 3.5 days (`tw`) or 7 days (`ow`), with a tolerance of `1e-9` days; other values throw “Patch wear interval is fixed by the model”. The UI supplies 96 band samples for repeated rows. The patch steady row obtains its warning text from a small `transdermalCurve` probe; that probe is never used as the displayed curve.
+`repeatedCurve` maps a repeated transdermal row to `transdermalSteadyCurve`. For gel, the default interval is 1 day; for patches, `every` must equal 3.5 days (`tw`) or 7 days (`ow`), with a tolerance of `1e-9` days; other values throw “This patch model requires every = 3.5 days” (or 7 days) via `repeatedCurve`; the lower-level patch evaluators throw “Patch wear interval is fixed by the model”. The UI supplies 96 band samples for repeated rows. The patch steady row obtains its warning text from a small `transdermalCurve` probe; that probe is never used as the displayed curve.
 
 ### 5.2 Grids, guards, horizons, and terminal-time rule
 
@@ -397,6 +397,26 @@ $$
 
 using linear interpolation with endpoint clamping. Chart.js line rendering uses point radius zero, `tension: 0.08`, no animation, and linear/logarithmic y options; the plotted stroke is a visual spline between stored samples. The tooltip interpolation uses the raw sampled arrays. CSV export multiplies by the same unit factor and writes six-decimal values using the first visible series' x-grid and per-series index arrays, without the chart's common-grid resampling; mixed-grid exports should therefore be checked against source grids.
 
+### 5.5 Code-to-claim map
+
+Line ranges below are current at this snapshot and relative to the simulator package root.
+
+| Claim or formula | Implementation |
+|---|---|
+| Gel single-dose value (6)-(7) | `src/pk/transdermal.js:273-279` |
+| First divided difference, step transition coefficients and state recursion (13)-(15) | `src/pk/transdermal.js:26-78` |
+| Finite gel/patch event construction and schedule flags | `src/pk/transdermal.js:80-112` |
+| Finite `transdermalCurve` path and guards | `src/pk/transdermal.js:114-225` |
+| Periodic gel divided difference (19)-(20) and confluent branches | `src/pk/transdermal.js:231-271` |
+| Gel steady value and patch point-rate conversion | `src/pk/transdermal.js:281-296` |
+| Patch pre-roll periodic state and the 0.25 h grid | `src/pk/transdermal.js:298-324` |
+| `transdermalSteadyCurve` defaults, draw selection and metrics | `src/pk/transdermal.js:331-385` |
+| Terminal-time heuristic (23) and route dispatch | `src/pk/api.js:150-206` |
+| Generic finite-event schedule (gel and patch branches) | `src/pk/api.js:208-231`, `src/pk/api.js:269-360` |
+| Uniform grid, deterministic draw selection, quantiles and last-cycle metrics | `src/pk/core.js:36-118` |
+| UI repeated-row series, custom-table schedule and auto-horizon rules | `src/ui/results.js:41-119`, `src/ui/controls.js:176-260` |
+| Common chart-grid resampling and CSV export caveat | `src/ui/chart.js:24-55`, `src/ui/chart.js:147-276`, `src/ui/chart.js:413-454` |
+
 ## 6. Parameters and provenance
 
 ### 6.1 Stored point parameters and draws
@@ -411,7 +431,7 @@ The gel `d` unit is pg/mL per mg E2; the patch `d` is the exposure scale for the
 
 ### 6.2 Provenance and confidence
 
-- **Gel.** The point vector and 2,000 "wide" draws are from the project-local exploratory fit to published summary statistics (the project evidence review describes 35 observations, including a Divigel 0.1% label-derived series). It is a compromise fit, labelled **LOW CONFIDENCE**; it is not a population PK model and the wide interval is deliberately wide, not a calibrated confidence interval.
+- **Gel.** The point vector and 2,000 "wide" draws are from the project-local exploratory fit to published summary statistics (the project evidence review describes 35 observations, including a Divigel 0.1% study series from Sirviö et al. 2026 (the label input is EstroGel)). It is a compromise fit, labelled **LOW CONFIDENCE**; it is not a population PK model and the wide interval is deliberately wide, not a calibrated confidence interval.
 - **Patch `tw`/`ow`.** Parameters are inherited from the estrannaise.js snapshot (commit `47198c4e0738849e9ac5b51605a477a5a6a1e814`, third-party MIT, Copyright (c) 2025 alix); they were not refitted here. The 3.5-day and 7-day wear intervals are label context. The project's evidence review records that the twice-weekly patch model runs about 20–40% below Vivelle-Dot/Alora label values and that patch uncertainty is likely understated; the once-weekly model is close to the Climara average but its peak is lower than the label. These are limitations, not calibration adjustments.
 - **Missing provenance.** There is no numeric residual estradiol in used patches and no dense post-removal human curve in the accepted evidence. No formal first-versus-steady-state accumulation ratio is available. Matrix-versus-reservoir product identity is not asserted by the generic patch models.
 - **Bands.** The 2,000 wide draws are a stored model envelope, not a confidence or posterior predictive interval. The UI's 96 draws for repeated rows are selected deterministically; the finite `transdermalCurve` band uses 400 draws, and a custom `scheduleCurve` band uses the first 96 indices of the stored arrays (modulo their length) rather than an evenly spread selection.
@@ -422,15 +442,15 @@ The gel `d` unit is pg/mL per mg E2; the patch `d` is the exposure scale for the
 
 From the simulator package root:
 
-- `node --test tests/engine.test.mjs` — **PASS**, 1 test file passed, 0 failed. Its transdermal block checks the stored steady-state metrics at rounded tolerances: gel q24 peak/trough/average 34.3519/27.2131/31.4563, gel q12 64.4523/60.5232/62.9126, `tw` 45.9101/23.1145/35.0684, and `ow` 56.8279/29.9941/43.1296 (tolerance 0.03 pg/mL for those rounded anchors), plus patch interval validation and non-finite guards.
+- `node --test tests/engine.test.mjs` — **PASS**, 1 test file passed, 0 failed. Its transdermal block checks the finite `transdermalCurve` anchors at rounded tolerances: gel q24 peak/trough/average 34.3519/27.2131/31.4563, gel q12 64.4523/60.5232/62.9126, `tw` 45.9101/23.1145/35.0684, and `ow` 56.8279/29.9941/43.1296 (tolerance 0.03 pg/mL for those rounded anchors), plus patch interval validation.
 - `node tests/four_route_suite_parity.mjs` — **PASS**, 27/27 production scenarios; max central and band differences 0.0004999 pg/mL.
 - Direct read-only Node probes evaluated `repeatedCurve`, `transdermalCurve`, `gelSingleDoseValue`, `makeExpDD2` and `periodicDD2` for the values in Section 8 and checked the gel analytic average identity.
 
-The report passed its internal implementation accuracy gate on 2026-12-27 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance. These are internal implementation checks only; they are not external clinical or scientific validation.
+The report passed its internal implementation accuracy gate on 2026-12-28 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance. These are internal implementation checks only; they are not external clinical or scientific validation.
 
 ### 7.2 What the checks do and do not establish
 
-The checks establish that the gel chain is implemented as the stated linear first-order system, that its periodic divided-difference evaluator is finite in the equal/near-equal-rate cases, that gel/skin/serum state transition coefficients are the exact matrix-exponential step, that patch removal empties only the depot and retains the other compartments, that the finite/steady grids and draw selection are deterministic, and that the stored model outputs agree with the engine's own frozen suite. They do not identify the gel parameters from primary individual data, validate the patch fit against labels, calibrate a prediction interval, or prove that the pre-roll has converged for arbitrary draws.
+The tests, probes and source inspection establish that the gel chain is implemented as the stated linear first-order system, that its periodic divided-difference evaluator is finite in the equal/near-equal-rate cases, that gel/skin/serum state transition coefficients are the exact matrix-exponential step, that patch removal empties only the depot and retains the other compartments, that the finite/steady grids and draw selection are deterministic, and that the stored model outputs agree with the engine's own frozen suite. They do not identify the gel parameters from primary individual data, validate the patch fit against labels, calibrate a prediction interval, or prove that the pre-roll has converged for arbitrary draws.
 
 Important limitations include:
 
@@ -487,26 +507,30 @@ Package-relative paths below are within the public simulator package. Workspace-
 
 | Project artifact | SHA-256 | What it supports |
 |---|---|---|
-| `src/engine.js` | `a05f810b04ad1dd5e843feeb007dc8d8abca27ca98715c090c751bd1557e08e1` | Shared engine core: data reference, constants and numerical helpers |
-| `src/engine-injection.js` | `75a681e2301b15d3ee6213dbcb76f7152c6ffabc0c4852adf6aaf17d5aae47a8` | Injectable esters: makeExpDD2, point/steady/schedule/curve evaluators and bands |
-| `src/engine-oral.js` | `9d8e5c964417b61903117d83c9ca6d1813af1d2caa3030ee73a6fd4ebfe7974d` | Oral route: auc scale, Bateman shape, finite/repeated/steady evaluation and metrics |
-| `src/engine-sublingual.js` | `2e06f080cefd649e3a8fa0f863773dcf5547d74dbb615e0bde32dae1c17e650b` | Exploratory sublingual route: anchor curves, steady state, metrics, band and warnings |
-| `src/engine-transdermal.js` | `d367e1aa27c49020d1e04fc558746bdd9d0e5348a6ac0e9f209d469976b8f62b` | Transdermal gel/patch engine: transition, events, periodic DD2, finite and steady curves |
-| `src/engine-schedule.js` | `275152286a935bc99466f5b9e55af0ee7b5bfc9ae847b7f2e4755a9682a4ce60` | Route dispatch, repeatedCurve, scheduleCurve, unit conversion and frozen public API |
-| `src/app.js` | `932e0668c9b62cf2d73025e85a3189c9ef8954987c4c284ed354b74f4cc0e82a` | Shared UI state, constants, data references and helper functions |
-| `src/app-controls.js` | `e5006ba34d7f97bb80bdc8146fa7f85062c35e4a93c5295253db1ef622fed1eb` | Preset selection, control synchronization, custom schedules and auto-horizon helpers |
-| `src/app-tables.js` | `739be812af40cdc13d1786fec44be1beef377e62860c6c2235998cf464617a4a` | Repeated/custom dose-table DOM editing |
-| `src/app-results.js` | `acbf02e4355dcf3b3e7ff230e92d3783f09699d6f7dfd190e63315b07040b19c` | Result assembly (`buildResult` 19-112), metrics, notice, schedule and method rendering |
-| `src/app-chart.js` | `fe155cdfa8977d077a7dfff7d4964213a2b7c268a5ea820f822184097ac45079` | Resampling (13-34), tooltip/chart rendering (99-257), CSV export (259-286), theme and share URL |
-| `src/app-init.js` | `5ef5cc95c7d239756e72f3dfd92b3e4c4c9f36f879a8c53b1e140fa978a9d1fc` | Event wiring (16-57) and startup (59-78) |
+| `src/pk/core.js` | `f3d4f87c2f1de8f364219f72ff0548cb218652bc5c5669b5cd6c23ced96014fc` | Shared PK core: model-data reference, units constant, input guards, time grid, quantile/band and metric helpers |
+| `src/pk/injection.js` | `81e034e714c1968e77fc1a2c5ac4212e710099b35249faeb8478736b24b08ed7` | Injectable route and the shared limit-safe divided-difference builder used by the gel chain |
+| `src/pk/oral.js` | `3499a9794499c220c6d340b33f44c62c6499b65f365ebf95437e71cdb4fc8ea9` | Oral route: saturable AUC scale, Bateman shape, finite/repeated/steady evaluation and metrics |
+| `src/pk/sublingual.js` | `c9f25b68734f7f5ad1265028891642a72585442e38a1972cd461026b4d307a3c` | Exploratory sublingual route: anchor curves, steady state, metrics, band and warnings |
+| `src/pk/transdermal.js` | `0b714ce53356dcff7ec83f8c2911b2dafa28559fa205c5dceaa5b2f2bea6744b` | Transdermal gel/patch route: transition, events, periodic DD2, finite and steady curves |
+| `src/pk/api.js` | `ea1e145d8815d67a734a3f730898c7f694a19a8476d1843bc21ba9c865f7dae4` | Route dispatch, repeatedCurve, scheduleCurve, unit conversion and frozen public API |
+| `src/ui/main.js` | `ef7a7abd4dbdd9a7ff5b30c40ad739b5be74ed198530ac5511f2ff6fa2f9d0e3` | Browser ES-module entry point |
+| `src/ui/context.js` | `b7a115738e6d6f5961ad634f1712caf4fe22f498e5e8998fff72e0b745d11bdc` | Shared UI state, constants, data references and helper functions |
+| `src/ui/controls.js` | `2fb799c720e9430eb08574828ff535e629ec89b766e58f2452f7841d37d8b3eb` | Preset/control synchronization, custom schedule construction and auto-horizon helpers |
+| `src/ui/tables.js` | `79193d8c52e1fc46763d28692798b2451105eb8ae08bf1e27f25dea312235d08` | Repeated/custom dose-table DOM editing |
+| `src/ui/results.js` | `d4ae7473fcc8b8d12f7a7e3031b66d317438f4b5ea26f7263ba47908cfac9ac7` | Result assembly, metric cards, warnings and schedule/method rendering |
+| `src/ui/chart.js` | `e7125b91b8c1e3f5572dc1f1309b73031795d5576f4f1b155c43e26ca3cdc166` | Resampling, Chart.js rendering, CSV export, theme and share URL |
+| `src/ui/bootstrap.js` | `67ec1c6a4f4e66d00e957e7cf77e328ea6f1bec3e50bab62474f0da8f87f5b09` | Event wiring and startup |
+| `src/reference/panel.js` | `959e2e7e8b4cb839ab4cb3408c53ffc0e2626b4ab2f25486f5c1230061c081c6` | Opt-in reference/test panel controller; not part of the production route math |
+| `src/vendor/chart.umd.min.js` | `81ffafe13c37e1b25793b020d446f4d9739b949dadb7f9f79d709a0cad781c2f` | Vendored Chart.js 4.4.1 bundle; rendering only |
 | `src/assets/model-data.js` | `981295c7b8231cd375827380f5d1dd115dfacffcf71ac08d120dc868c2a79966` | gel/tw/ow point parameters and 2,000 wide draws each; hours-vs-day units |
-| `src/assets/preset-library.js` | `04c47fe5da87ae568b3af49c8ce8a63f2a44958df4e4a52c920ee12e95203393` | Transdermal presets and four-route example |
-| `tests/engine.test.mjs` | `d9d844a1290c7f3f24e0036a5dd0143069d24130e6868dbe69c6b5a8680e3717` | Transdermal rounded steady anchors, guard and interval checks |
-| `tests/four_route_suite_parity.mjs` | `22527fcda156e83b2657c22023e425acf4de107d5ec561514588412b82534314` | 27/27 parity against the local frozen suite |
-| `tests/data/four_route/` | matrix `5588d920a84164cbb84d67e4c10cbc6e9f7da5a1f4fd583e853568daeb6babc1` | Local scenario inputs and reference outputs |
-| Workspace calculator README (not included in this package) | `8b496e123678a06e63315f21cc47cb18d5e072cb077b48aa3a587baa73f3be47` | Route status, preset behavior and provenance limits |
-| Workspace lineage table `PARAMETERS.csv` (not included in this package) | `f1214591ee4ad432d3e0391814862af67e3aa9f54f03b2f997ac5e223b3a7966` | Gel/patch point values, units, `locally_fitted` status and source thread |
-| Workspace model-data generator `build_model_data.py` (not included in this package) | `39e919c6dfc3dc5bd55b9d0f284707f8108679fbee1178f3ddbaf2862144eb34` | Packaging path; values/draws copied, not fitted here |
+| `src/assets/preset-library.js` | `e0b62ee69484c61b044c8626125c4449e13ccae02b09563af4454871a3cacf9e` | Transdermal presets and four-route example |
+| `tests/engine.test.mjs` | `1e8468bdb5547e38be1abdac170d6efee0769be6a4a9f781262b666799da4183` | Transdermal rounded steady anchors, guard and interval checks |
+| `tests/four_route_suite_parity.mjs` | `58e91b2381753bd69f987c1679af1a6aeb75ed3192b8710b4c814279d4d2456a` | 27/27 parity of the integrated simulator against the local four-route dataset |
+| `index.html` | `719ba1170440417c5c5c44c8aac64478ee8318366b0df26b89e4eb75ee9b9d65` | Browser entry page and classic-script/module loading order |
+| `tests/data/four_route/` | scenario matrix `5588d920a84164cbb84d67e4c10cbc6e9f7da5a1f4fd583e853568daeb6babc1` | Local scenario inputs and reference outputs |
+| Simulator README (`README.md`) | `a5ce3aecd05513e8796b3e5904f3f05caa205c55674f4586cc4d8374227095fd` | Route status, preset behavior and provenance limits |
+| Workspace lineage table `PARAMETERS.csv` (not included in this package) | `69924fc96e79f0a99ebc61d171bd7c1a4cf6fe75545cda743fd1ccd2b1548714` | Gel/patch point values, units, `locally_fitted` status and source thread |
+| Workspace model-data generator `build_inputs/tools/build_model_data.py` (not included in this package) | `edf56d7c84d1c5f7ef244e32990053fc6724f0d0a893dffbaab8c7071df81126` | Packaging path; values/draws copied, not fitted here |
 | Workspace transdermal evidence review and model report (not included in this package) | — (read for provenance context) | Gel fit inputs, patch label context, confidence and gap statements |
 
-No old narrative report iterations were used as a source of numbers; all numerical claims above were checked against the current `engine.js`, `model-data.js`, `preset-library.js`, the app modules and the tests.
+No old narrative report iterations were used as a source of numbers; all numerical claims above were checked against the current `src/pk/`, `src/ui/`, `model-data.js`, `preset-library.js` and test files.

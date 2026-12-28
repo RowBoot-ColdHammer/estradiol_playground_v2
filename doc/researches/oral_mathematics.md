@@ -1,10 +1,10 @@
 # Oral estradiol: saturable Bateman-shape mathematical report
 
-**Report date:** 2026-12-27<br>
-**Checkout:** branch `work/estradiol-sim-layout-20261227`, `HEAD` `83d4a43b00573a139d311e52891fad585cf6de70`<br>
+**Report date:** 2026-12-28<br>
+**Checkout:** branch `work/estradiol-sim-layout-20261227`, `HEAD` `3981f115ee1ba79bb8a2644f464ff2329e57f232`<br>
 **Route covered:** `oral` — the production `ORAL-SAT-M0` saturable oral E2 model<br>
 **Status:** educational/research model only; **LOW CONFIDENCE**. The production oral model is a project-local summary-statistic fit, not an individual-level or population PK model. This is not medical advice, not a dosing tool, and not a validated individual prediction.<br>
-**Accuracy gate:** internal implementation pass on 2026-12-27 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance.
+**Accuracy gate:** internal implementation pass on 2026-12-28 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance.
 
 ## 1. Scope and status
 
@@ -166,7 +166,7 @@ $$
 C_{\rm fin}(t)
 =
 AUC_\infty(D)\sum_{\substack{j\ge0\\t-jT>0}}
-\phi\!\left(t-jT\right),
+\phi\!\left(24(t-jT)\right),
 \tag{12}
 $$
 
@@ -228,7 +228,7 @@ Here $\tau$ is in hours and $T$ in days. The implementation's `oralMetrics` uses
 | `oralMetrics(dose, intervalDays, params)` | 1,600-point scan of peak/trough plus analytic average/end | 1,600 samples per interval | none | Metrics for `oralCurve` and `oralSteadyCurve` |
 | `oralCurve(options)` | Finite repeated-dose grid from day 0 | `stepDays=0.125` day (3 h) | `pickEvenly(wide, min(2000, bandSamples or 160))` | Direct finite API/tests/warning probe; not the main displayed repeated-row path |
 | `oralSteadyCurve(options)` | Periodic steady-state grid | `stepDays=0.0625` day (1.5 h) | `min(400, bandSamples or 200, wide.length)`; UI passes 96 | `repeatedCurve` for displayed repeated oral rows |
-| `scheduleCurve(options)` | Finite event sum with `oralSingleDose` | app: 0.125 day normally; 0.25/24 day if sublingual present | `min(bandSamples or 96, 313)`; first draw indices via `sampleIndex % n` | Displayed custom tables |
+| `scheduleCurve(options)` | Finite event sum with `oralSingleDose` | app: 0.125 day normally; 0.25/24 day if sublingual present | `min(bandSamples or 96, 313)` (`52` when any event is sublingual); first draw indices via `sampleIndex % n` | Displayed custom tables |
 
 `repeatedCurve` maps an oral repeated row to `oralSteadyCurve`; the UI repeated-row path supplies `bandSamples: 96`. `oralCurve` returns the `oralMetrics` object even though its `y` is a finite repeated-dose curve; `oralCurve` is used by the app only to read a warning string, not for the displayed repeated-row curve. A finite custom oral course is shown via `scheduleCurve` with whole-window metrics.
 
@@ -293,6 +293,26 @@ $$
 
 the conversion is applied only at render/export. The x-axis is days from the schedule origin. Chart series are linearly resampled to the densest common grid before drawing (endpoint clamping; no new dose calculation); Chart.js uses point radius zero, `tension: 0.08`, no animation, and linear/log y modes. CSV export uses the first visible series' x-grid and array indices rather than the chart's common grid, so mixed-grid exports should be checked against source grids.
 
+### 5.4 Code-to-claim map
+
+Line ranges below are current at this snapshot and relative to the simulator package root.
+
+| Claim or formula | Implementation |
+|---|---|
+| Saturable AUC scale (1) | `src/pk/oral.js:18-24` |
+| Bateman shape (4)-(6) with equal-rate branch (5), (11) | `src/pk/oral.js:26-41` |
+| Single-dose value (9) | `src/pk/oral.js:43-48` |
+| Finite repeated sum (12) | `src/pk/oral.js:50-60` |
+| Periodic steady state (13)-(15), including equal-rate branch (14) | `src/pk/oral.js:66-92` |
+| 1,600-point metric scan and analytic average (15) | `src/pk/oral.js:94-120` |
+| `oralCurve` defaults, guards, draw selection, band and warnings | `src/pk/oral.js:122-182` |
+| Uniform grid, deterministic draw selection, quantiles and last-cycle metrics | `src/pk/core.js:36-118` |
+| Periodic oral curve used by repeated rows and UI band defaults | `src/pk/api.js:51-76` |
+| Repeated-row dispatch and generic finite-event schedule (oral branch) | `src/pk/api.js:175-206`, `src/pk/api.js:269-360` |
+| Oral terminal-time heuristic (16) | `src/pk/api.js:150-168` |
+| UI repeated-row/custom-series assembly and auto-horizon rules | `src/ui/results.js:41-119`, `src/ui/controls.js:176-260` |
+| Common chart-grid resampling and CSV export caveat | `src/ui/chart.js:24-55`, `src/ui/chart.js:147-276`, `src/ui/chart.js:413-454` |
+
 ## 6. Parameters and provenance
 
 ### 6.1 Point and wide parameters
@@ -304,7 +324,7 @@ the conversion is applied only at render/export. The x-axis is days from the sch
 | $k_a$ | 0.9348311638979763 | h$^{-1}$ | point; 2000 wide draws |
 | $k_e$ | 0.045026686733979235 | h$^{-1}$ | point; 2000 wide draws |
 
-The wide store has 2,000 four-element vectors; its first draw is `[4480.4, 6.5631, 1.43445, 0.06523]`. The payload metadata records `nSamples: 2000`, `betweenPersonLogSd: 0.55`, `evToE2: 0.764039270687237`, and the date 2026-12-16. The production `oral` calculation uses the point/wide arrays only; the `evToE2` metadata field is not read by `engine.js`, and the production dose input is mg E2 base rather than mg estradiol valerate. The `evToE2` field belongs to the separate accepted oral-valerate reference record and must not be applied silently to production oral results.
+The wide store has 2,000 four-element vectors; its first draw is `[4480.4, 6.5631, 1.43445, 0.06523]`. The payload metadata records `nSamples: 2000`, `betweenPersonLogSd: 0.55`, `evToE2: 0.764039270687237`, and the date 2026-12-16. The production `oral` calculation uses the point/wide arrays only; the `evToE2` metadata field is not read by the production oral calculation, and the production dose input is mg E2 base rather than mg estradiol valerate. The `evToE2` field belongs to the separate accepted oral-valerate reference record and must not be applied silently to production oral results.
 
 ### 6.2 Provenance and confidence
 
@@ -323,7 +343,7 @@ From the simulator package root:
 - `node tests/four_route_suite_parity.mjs` — **PASS**, 27/27 production scenarios; maximum central and band differences 0.0004999 pg/mL.
 - Direct read-only Node probes confirmed the point values, AUC saturation, the equal-rate limit, the 2 mg q12h steady metrics, the analytic average identity, the 96-draw grid length and band ordering, and the terminal-time value.
 
-The report passed its internal implementation accuracy gate on 2026-12-27 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance. These are internal implementation checks only, not external clinical or scientific validation.
+The report passed its internal implementation accuracy gate on 2026-12-28 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance. These are internal implementation checks only, not external clinical or scientific validation.
 
 ### 7.2 Limitations
 
@@ -381,25 +401,29 @@ These are model outputs at example presets (30-day steady-state grid; 96-draw ba
 
 | Project artifact | SHA-256 | What it supports |
 |---|---|---|
-| `src/engine.js` | `a05f810b04ad1dd5e843feeb007dc8d8abca27ca98715c090c751bd1557e08e1` | Shared engine core: data reference, constants and numerical helpers |
-| `src/engine-injection.js` | `75a681e2301b15d3ee6213dbcb76f7152c6ffabc0c4852adf6aaf17d5aae47a8` | Injectable esters: makeExpDD2, point/steady/schedule/curve evaluators and bands |
-| `src/engine-oral.js` | `9d8e5c964417b61903117d83c9ca6d1813af1d2caa3030ee73a6fd4ebfe7974d` | Oral route: auc scale, Bateman shape, finite/repeated/steady evaluation and metrics |
-| `src/engine-sublingual.js` | `2e06f080cefd649e3a8fa0f863773dcf5547d74dbb615e0bde32dae1c17e650b` | Exploratory sublingual route: anchor curves, steady state, metrics, band and warnings |
-| `src/engine-transdermal.js` | `d367e1aa27c49020d1e04fc558746bdd9d0e5348a6ac0e9f209d469976b8f62b` | Transdermal gel/patch engine: transition, events, periodic DD2, finite and steady curves |
-| `src/engine-schedule.js` | `275152286a935bc99466f5b9e55af0ee7b5bfc9ae847b7f2e4755a9682a4ce60` | Route dispatch, repeatedCurve, scheduleCurve, unit conversion and frozen public API |
-| `src/app.js` | `932e0668c9b62cf2d73025e85a3189c9ef8954987c4c284ed354b74f4cc0e82a` | Shared UI state, constants, data references and helper functions |
-| `src/app-controls.js` | `e5006ba34d7f97bb80bdc8146fa7f85062c35e4a93c5295253db1ef622fed1eb` | Preset selection, control synchronization, custom schedules and auto-horizon helpers |
-| `src/app-tables.js` | `739be812af40cdc13d1786fec44be1beef377e62860c6c2235998cf464617a4a` | Repeated/custom dose-table DOM editing |
-| `src/app-results.js` | `acbf02e4355dcf3b3e7ff230e92d3783f09699d6f7dfd190e63315b07040b19c` | Result assembly (`buildResult` 19-112), metrics, notice, schedule and method rendering |
-| `src/app-chart.js` | `fe155cdfa8977d077a7dfff7d4964213a2b7c268a5ea820f822184097ac45079` | Resampling (13-34), tooltip/chart rendering (99-257), CSV export (259-286), theme and share URL |
-| `src/app-init.js` | `5ef5cc95c7d239756e72f3dfd92b3e4c4c9f36f879a8c53b1e140fa978a9d1fc` | Event wiring (16-57) and startup (59-78) |
+| `src/pk/core.js` | `f3d4f87c2f1de8f364219f72ff0548cb218652bc5c5669b5cd6c23ced96014fc` | Shared PK core: model-data reference, units constant, input guards, time grid, quantile/band and metric helpers |
+| `src/pk/injection.js` | `81e034e714c1968e77fc1a2c5ac4212e710099b35249faeb8478736b24b08ed7` | Injectable route and shared limit-safe divided-difference builder |
+| `src/pk/oral.js` | `3499a9794499c220c6d340b33f44c62c6499b65f365ebf95437e71cdb4fc8ea9` | Oral route: saturable AUC scale, Bateman shape, finite/repeated/steady evaluation and metrics |
+| `src/pk/sublingual.js` | `c9f25b68734f7f5ad1265028891642a72585442e38a1972cd461026b4d307a3c` | Exploratory sublingual route: anchor curves, steady state, metrics, band and warnings |
+| `src/pk/transdermal.js` | `0b714ce53356dcff7ec83f8c2911b2dafa28559fa205c5dceaa5b2f2bea6744b` | Transdermal gel/patch route: transition, events, periodic DD2, finite and steady curves |
+| `src/pk/api.js` | `ea1e145d8815d67a734a3f730898c7f694a19a8476d1843bc21ba9c865f7dae4` | Route dispatch, repeatedCurve, scheduleCurve, unit conversion and frozen public API |
+| `src/ui/main.js` | `ef7a7abd4dbdd9a7ff5b30c40ad739b5be74ed198530ac5511f2ff6fa2f9d0e3` | Browser ES-module entry point |
+| `src/ui/context.js` | `b7a115738e6d6f5961ad634f1712caf4fe22f498e5e8998fff72e0b745d11bdc` | Shared UI state, constants, data references and helper functions |
+| `src/ui/controls.js` | `2fb799c720e9430eb08574828ff535e629ec89b766e58f2452f7841d37d8b3eb` | Preset/control synchronization, custom schedule construction and auto-horizon helpers |
+| `src/ui/tables.js` | `79193d8c52e1fc46763d28692798b2451105eb8ae08bf1e27f25dea312235d08` | Repeated/custom dose-table DOM editing |
+| `src/ui/results.js` | `d4ae7473fcc8b8d12f7a7e3031b66d317438f4b5ea26f7263ba47908cfac9ac7` | Result assembly, metric cards, warnings and schedule/method rendering |
+| `src/ui/chart.js` | `e7125b91b8c1e3f5572dc1f1309b73031795d5576f4f1b155c43e26ca3cdc166` | Resampling, Chart.js rendering, CSV export, theme and share URL |
+| `src/ui/bootstrap.js` | `67ec1c6a4f4e66d00e957e7cf77e328ea6f1bec3e50bab62474f0da8f87f5b09` | Event wiring and startup |
+| `src/reference/panel.js` | `959e2e7e8b4cb839ab4cb3408c53ffc0e2626b4ab2f25486f5c1230061c081c6` | Opt-in reference/test panel controller; not part of the production route math |
+| `src/vendor/chart.umd.min.js` | `81ffafe13c37e1b25793b020d446f4d9739b949dadb7f9f79d709a0cad781c2f` | Vendored Chart.js 4.4.1 bundle; rendering only |
 | `src/assets/model-data.js` | `981295c7b8231cd375827380f5d1dd115dfacffcf71ac08d120dc868c2a79966` | Oral point/wide arrays and metadata |
-| `src/assets/preset-library.js` | `04c47fe5da87ae568b3af49c8ce8a63f2a44958df4e4a52c920ee12e95203393` | Oral presets `4mg_2x2`, `6mg_3x2`, `8mg_2x4` |
-| `tests/engine.test.mjs` | `d9d844a1290c7f3f24e0036a5dd0143069d24130e6868dbe69c6b5a8680e3717` | Oral AUC, integral, average and tolerance checks |
-| `tests/four_route_suite_parity.mjs` | `22527fcda156e83b2657c22023e425acf4de107d5ec561514588412b82534314` | 27/27 parity against the local suite |
-| `tests/data/four_route/` | matrix `5588d920a84164cbb84d67e4c10cbc6e9f7da5a1f4fd583e853568daeb6babc1` | Local reference scenario inputs/outputs |
-| Workspace calculator README (not included in this package) | `8b496e123678a06e63315f21cc47cb18d5e072cb077b48aa3a587baa73f3be47` | Route status, preset behavior, numeric anchors and provenance limits |
-| Workspace lineage table `PARAMETERS.csv` (not included in this package) | `f1214591ee4ad432d3e0391814862af67e3aa9f54f03b2f997ac5e223b3a7966` | Oral parameter values, units, local-fit status and source list |
+| `src/assets/preset-library.js` | `e0b62ee69484c61b044c8626125c4449e13ccae02b09563af4454871a3cacf9e` | Oral presets `4mg_2x2`, `6mg_3x2`, `8mg_2x4` |
+| `tests/engine.test.mjs` | `1e8468bdb5547e38be1abdac170d6efee0769be6a4a9f781262b666799da4183` | Oral AUC, integral, average and tolerance checks |
+| `tests/four_route_suite_parity.mjs` | `58e91b2381753bd69f987c1679af1a6aeb75ed3192b8710b4c814279d4d2456a` | 27/27 parity of the integrated simulator against the local four-route dataset |
+| `index.html` | `719ba1170440417c5c5c44c8aac64478ee8318366b0df26b89e4eb75ee9b9d65` | Browser entry page and classic-script/module loading order |
+| `tests/data/four_route/` | scenario matrix `5588d920a84164cbb84d67e4c10cbc6e9f7da5a1f4fd583e853568daeb6babc1` | Local reference scenario inputs/outputs |
+| Simulator README (`README.md`) | `a5ce3aecd05513e8796b3e5904f3f05caa205c55674f4586cc4d8374227095fd` | Route status, preset behavior, numeric anchors and provenance limits |
+| Workspace lineage table `PARAMETERS.csv` (not included in this package) | `69924fc96e79f0a99ebc61d171bd7c1a4cf6fe75545cda743fd1ccd2b1548714` | Oral parameter values, units, local-fit status and source list |
 | Workspace frozen v2 oral model report/data (not included in this package) | — (read for provenance context) | 33-observation fit, deliberate widening and model gaps |
 
-No old narrative report iterations were used as a source of numbers; every numerical claim above was checked against the current `engine.js`, `model-data.js`, `preset-library.js`, the app modules and the tests.
+No old narrative report iterations were used as a source of numbers; every numerical claim above was checked against the current `src/pk/`, `src/ui/`, `model-data.js`, `preset-library.js` and test files.

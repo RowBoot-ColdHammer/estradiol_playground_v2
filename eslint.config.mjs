@@ -5,7 +5,7 @@ import prettier from "eslint-plugin-prettier/recommended";
 export default [
   {
     // Lint every JS/MJS file except node_modules, protected assets and vendor code.
-    ignores: ["node_modules/**", "src/assets/**", "src/vendor/**"],
+    ignores: ["node_modules/**", "build_inputs/**", "src/assets/**", "src/vendor/**"],
   },
   {
     files: ["**/*.js", "**/*.mjs"],

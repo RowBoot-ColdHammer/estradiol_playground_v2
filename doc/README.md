@@ -1,10 +1,12 @@
 # Simulator documentation
 
 This directory contains the current self-contained mathematical report suite for
-the simulator package. All reports record the same 2026-12-27 snapshot and each
-passed an internal implementation accuracy gate (a same-system check, not
-independent or external validation). The temporary verification logs were
-deleted after acceptance, so only the five reports remain in this suite.
+the simulator package. All reports record the same 2026-12-28 snapshot
+(branch `work/estradiol-sim-layout-20261227`, `HEAD`
+`3981f115ee1ba79bb8a2644f464ff2329e57f232`) and each passed an internal
+implementation accuracy gate (a same-system check, not independent or external
+validation). The temporary verification logs were deleted after acceptance, so
+only the five reports remain in this suite.
 
 ## Reports
 

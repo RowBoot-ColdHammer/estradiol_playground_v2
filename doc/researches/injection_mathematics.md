@@ -1,10 +1,10 @@
 # Injectable estradiol: a self-contained mathematical report
 
-**Report date:** 2026-12-27<br>
-**Checkout:** branch `work/estradiol-sim-layout-20261227`, `HEAD` `83d4a43b00573a139d311e52891fad585cf6de70`<br>
+**Report date:** 2026-12-28<br>
+**Checkout:** branch `work/estradiol-sim-layout-20261227`, `HEAD` `3981f115ee1ba79bb8a2644f464ff2329e57f232`<br>
 **Route covered:** `injection` — `EB`, `EV`, `EEn`, `EC`, `EUn`, and `EUn casubq`<br>
 **Status:** educational/research model only; **LOW CONFIDENCE / PROVENANCE UNVERIFIED** for the fitted injectable parameters. This is not medical advice, not a dosing tool, and not a validated individual prediction.<br>
-**Accuracy gate:** internal implementation pass on 2026-12-27 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance.
+**Accuracy gate:** internal implementation pass on 2026-12-28 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance.
 
 ## 1. Scope and status
 
@@ -464,9 +464,30 @@ x_i^{\rm common}=i\,\Delta x_{\rm common},
 \tag{32}
 $$
 
-using linear interpolation and endpoint clamping within each source series. This is a display alignment step, not an extra dose calculation. Chart.js is instantiated as a line chart with point radius zero, `tension: 0.08`, and no animation; hover tooltips use piecewise-linear interpolation on the stored raw arrays. Thus the exact model values are the sampled arrays; the plotted stroke between points includes a small visual spline smoothing.
+using linear interpolation and endpoint clamping within each source series. This is a display alignment step, not an extra dose calculation. Chart.js is instantiated as a line chart with point radius zero, `tension: 0.08`, and no animation; hover tooltips use piecewise-linear interpolation on the resampled common-grid arrays (`_commonX`, `_rawY`). Thus the exact model values are the sampled arrays; the plotted stroke between points includes a small visual spline smoothing.
 
 CSV export multiplies values by the same unit factor and writes six-decimal numbers using the first visible series' x-grid and per-series array indices. Unlike the chart, the export does not resample every series onto the common grid. If a mixed schedule has series with different grids or lengths, exported columns should be checked against their source grids. This is an export-path caveat, not a change to the underlying formulas.
+
+### 5.6 Code-to-claim map
+
+All line ranges below are current at this snapshot and are relative to the simulator package root.
+
+| Claim or formula | Implementation |
+|---|---|
+| Limit-safe second divided difference and equal/near-equal branches (5), (8)-(11) | `src/pk/injection.js:23-56` |
+| Finite regular repeated-dose sum (12)-(13) | `src/pk/injection.js:58-72` |
+| Model lookup and terminal-time heuristic (25) | `src/pk/injection.js:74-86` |
+| Near-equal spread test (21) | `src/pk/injection.js:88-91` |
+| Periodic steady-state closed form (18) and tail-sum branch (22)-(23) | `src/pk/injection.js:98-125` |
+| Steady-state curve, draw selection and band (26)-(27) | `src/pk/injection.js:131-157` |
+| Arbitrary finite injection schedules and draw-wise bands | `src/pk/injection.js:163-243` |
+| Finite regular-dose curve, defaults, guards and metrics | `src/pk/injection.js:245-312` |
+| Uniform grid, deterministic draw selection, quantiles and last-cycle metrics (24), (28)-(30) | `src/pk/core.js:36-118` |
+| Repeated-row dispatch to `injectionSteadyCurve` | `src/pk/api.js:175-206` |
+| Generic finite-event schedule (injection branch) | `src/pk/api.js:269-360` |
+| UI repeated-row series and custom-series assembly | `src/ui/results.js:41-119` |
+| UI custom schedule times and auto-horizon rules | `src/ui/controls.js:176-260` |
+| Common chart grid resampling and export caveat | `src/ui/chart.js:24-55`, `src/ui/chart.js:147-276`, `src/ui/chart.js:413-454` |
 
 ## 6. Parameters and provenance
 
@@ -502,7 +523,7 @@ The provenance chain is:
 
 1. The generated browser data payload is built by the workspace model-data generator `build_model_data.py` (not included in this package) from the frozen v2 source payload `model_data.json`, specifically its `PKParameters` and `mcmcSamplesPK` arrays. The builder's own header states that it packages existing parameters/draws and does not fit or change values.
 2. The workspace lineage table `PARAMETERS.csv` (not included in this package) lists all six injectable vectors with `locally_fitted = no` and source thread: **estrannaise.js snapshot, commit `47198c4e0738849e9ac5b51605a477a5a6a1e814`, third party, not refit locally**.
-3. The simulator `README.md` and `THIRD_PARTY_NOTICES.md` record upstream `https://github.com/WHSAH/estrannaise.js.git`, upstream commit `47198c4e0738849e9ac5b51605a477a5a6a1e814`, and the repository archive commit `099a5cf37722f8f5a2866da39520327055858cf2` where the removed working-tree snapshot remains readable. The later archive location is not evidence of the data's origin.
+3. The simulator `README.md` records the upstream `https://github.com/WHSAH/estrannaise.js.git` source and upstream commit `47198c4e0738849e9ac5b51605a477a5a6a1e814`; `THIRD_PARTY_NOTICES.md` records that upstream commit and the repository archive commit `099a5cf37722f8f5a2866da39520327055858cf2` where the removed working-tree snapshot remains readable. The later archive location is not evidence of the data's origin.
 4. The workspace provenance records `LINEAGE.md`, `OPEN_QUESTIONS.md` (item 5), and `CHANGE_LOG_V2.md` (not included in this package) record that there is **no local injection fit script, no posterior `.npz` for injectables, no traceable raw-to-parameter extraction, and no complete primary-data manifest**. The injectable fits are therefore labelled **PROVENANCE UNVERIFIED / LOW CONFIDENCE**.
 5. The migrated parameter table marks assay, population, and studied dose/regimen fields as not reported in the migrated fit file rather than inventing them. The draw-generation design, joint posterior/covariance provenance, and study-level recovery remain incomplete. The stored values are usable here only as the inputs that the current simulator actually evaluates.
 
@@ -516,7 +537,7 @@ From this simulator package root in the current checkout:
 - `node tests/four_route_suite_parity.mjs` — **PASS**: integrated calculator matches the frozen Stage 4 suite for **27/27 production scenarios**; maximum central difference and maximum band difference were both `0.0004999 pg/mL`; the oral reference simulator was excluded as a separately accepted comparator.
 - Direct read-only Node evaluations of the current engine confirmed the EV 6 mg weekly numbers in Section 8, the all-six-model draw counts, the 96-draw band values, and the equal-rate edge cases discussed next.
 
-The report passed its internal implementation accuracy gate on 2026-12-27 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance. These are **internal implementation checks**, not independent external validation, not a clinical validation, and not evidence that the inherited parameters predict a person's estradiol level.
+The report passed its internal implementation accuracy gate on 2026-12-28 at this snapshot (0 unresolved critical/major findings); the temporary verification log was deleted after acceptance. These are **internal implementation checks**, not independent external validation, not a clinical validation, and not evidence that the inherited parameters predict a person's estradiol level.
 
 ### 7.2 What the checks establish and what they do not
 
@@ -557,7 +578,7 @@ $$
 =
 \frac{6\times478}{1.24\times7}
 =
-330.414734\ \text{pg/mL}.
+330.414747\ \text{pg/mL}.
 \tag{33}
 $$
 
@@ -635,30 +656,34 @@ Paths are relative to the simulator package root for artifacts included in this 
 
 | Project artifact | SHA-256 | What it supports |
 |---|---|---|
-| `src/engine.js` | `a05f810b04ad1dd5e843feeb007dc8d8abca27ca98715c090c751bd1557e08e1` | Shared engine core: data reference, constants and numerical helpers |
-| `src/engine-injection.js` | `75a681e2301b15d3ee6213dbcb76f7152c6ffabc0c4852adf6aaf17d5aae47a8` | Injectable esters: makeExpDD2, point/steady/schedule/curve evaluators and bands |
-| `src/engine-oral.js` | `9d8e5c964417b61903117d83c9ca6d1813af1d2caa3030ee73a6fd4ebfe7974d` | Oral route: auc scale, Bateman shape, finite/repeated/steady evaluation and metrics |
-| `src/engine-sublingual.js` | `2e06f080cefd649e3a8fa0f863773dcf5547d74dbb615e0bde32dae1c17e650b` | Exploratory sublingual route: anchor curves, steady state, metrics, band and warnings |
-| `src/engine-transdermal.js` | `d367e1aa27c49020d1e04fc558746bdd9d0e5348a6ac0e9f209d469976b8f62b` | Transdermal gel/patch engine: transition, events, periodic DD2, finite and steady curves |
-| `src/engine-schedule.js` | `275152286a935bc99466f5b9e55af0ee7b5bfc9ae847b7f2e4755a9682a4ce60` | Route dispatch, repeatedCurve, scheduleCurve, unit conversion and frozen public API |
-| `src/app.js` | `932e0668c9b62cf2d73025e85a3189c9ef8954987c4c284ed354b74f4cc0e82a` | Shared UI state, constants, data references and helper functions |
-| `src/app-controls.js` | `e5006ba34d7f97bb80bdc8146fa7f85062c35e4a93c5295253db1ef622fed1eb` | Preset selection, control synchronization, custom schedules and auto-horizon helpers |
-| `src/app-tables.js` | `739be812af40cdc13d1786fec44be1beef377e62860c6c2235998cf464617a4a` | Repeated/custom dose-table DOM editing |
-| `src/app-results.js` | `acbf02e4355dcf3b3e7ff230e92d3783f09699d6f7dfd190e63315b07040b19c` | Result assembly (`buildResult` 19-112), metrics, notice, schedule and method rendering |
-| `src/app-chart.js` | `fe155cdfa8977d077a7dfff7d4964213a2b7c268a5ea820f822184097ac45079` | Resampling (13-34), tooltip/chart rendering (99-257), CSV export (259-286), theme and share URL |
-| `src/app-init.js` | `5ef5cc95c7d239756e72f3dfd92b3e4c4c9f36f879a8c53b1e140fa978a9d1fc` | Event wiring (16-57) and startup (59-78) |
+| `src/pk/core.js` | `f3d4f87c2f1de8f364219f72ff0548cb218652bc5c5669b5cd6c23ced96014fc` | Shared PK core: model-data reference, units constant, input guards, time grid, quantile/band and metric helpers |
+| `src/pk/injection.js` | `81e034e714c1968e77fc1a2c5ac4212e710099b35249faeb8478736b24b08ed7` | Injection route: limit-safe divided differences, finite/periodic/steady/schedule evaluators and bands |
+| `src/pk/oral.js` | `3499a9794499c220c6d340b33f44c62c6499b65f365ebf95437e71cdb4fc8ea9` | Oral route: saturable AUC scale, Bateman shape, finite/repeated/steady evaluation and metrics |
+| `src/pk/sublingual.js` | `c9f25b68734f7f5ad1265028891642a72585442e38a1972cd461026b4d307a3c` | Exploratory sublingual route: anchor curves, steady state, metrics, band and warnings |
+| `src/pk/transdermal.js` | `0b714ce53356dcff7ec83f8c2911b2dafa28559fa205c5dceaa5b2f2bea6744b` | Transdermal gel/patch route: transition, events, periodic DD2, finite and steady curves |
+| `src/pk/api.js` | `ea1e145d8815d67a734a3f730898c7f694a19a8476d1843bc21ba9c865f7dae4` | Route dispatch, repeatedCurve, scheduleCurve, unit conversion and frozen public API |
+| `src/ui/main.js` | `ef7a7abd4dbdd9a7ff5b30c40ad739b5be74ed198530ac5511f2ff6fa2f9d0e3` | Browser ES-module entry point; installs compatibility globals and starts the UI and reference panel |
+| `src/ui/context.js` | `b7a115738e6d6f5961ad634f1712caf4fe22f498e5e8998fff72e0b745d11bdc` | Shared UI state, constants, data references and helper functions |
+| `src/ui/controls.js` | `2fb799c720e9430eb08574828ff535e629ec89b766e58f2452f7841d37d8b3eb` | Preset/control synchronization, custom schedule construction and auto-horizon helpers |
+| `src/ui/tables.js` | `79193d8c52e1fc46763d28692798b2451105eb8ae08bf1e27f25dea312235d08` | Repeated/custom dose-table DOM editing |
+| `src/ui/results.js` | `d4ae7473fcc8b8d12f7a7e3031b66d317438f4b5ea26f7263ba47908cfac9ac7` | Result assembly, metric cards, warnings and schedule/method rendering |
+| `src/ui/chart.js` | `e7125b91b8c1e3f5572dc1f1309b73031795d5576f4f1b155c43e26ca3cdc166` | Resampling, Chart.js rendering, CSV export, theme and share URL |
+| `src/ui/bootstrap.js` | `67ec1c6a4f4e66d00e957e7cf77e328ea6f1bec3e50bab62474f0da8f87f5b09` | Event wiring and startup |
+| `src/reference/panel.js` | `959e2e7e8b4cb839ab4cb3408c53ffc0e2626b4ab2f25486f5c1230061c081c6` | Opt-in reference/test panel controller; not part of the production route math |
+| `src/vendor/chart.umd.min.js` | `81ffafe13c37e1b25793b020d446f4d9739b949dadb7f9f79d709a0cad781c2f` | Vendored Chart.js 4.4.1 bundle; rendering only |
 | `src/assets/model-data.js` | `981295c7b8231cd375827380f5d1dd115dfacffcf71ac08d120dc868c2a79966` | Point parameters, all 313 stored draws per injectable, units declaration |
-| `src/assets/preset-library.js` | `04c47fe5da87ae568b3af49c8ce8a63f2a44958df4e4a52c920ee12e95203393` | `ev-4-weekly`, `ev-6-weekly`, `ev-8-weekly` definitions (112-day windows, repeated rows) |
-| `tests/engine.test.mjs` | `d9d844a1290c7f3f24e0036a5dd0143069d24130e6868dbe69c6b5a8680e3717` | Numerical anchors, equal-rate checks, dose linearity, steady-state identities, schedule superposition |
-| `tests/four_route_suite_parity.mjs` | `22527fcda156e83b2657c22023e425acf4de107d5ec561514588412b82534314` | 27/27 parity of the integrated engine against the local four-route dataset |
+| `src/assets/preset-library.js` | `e0b62ee69484c61b044c8626125c4449e13ccae02b09563af4454871a3cacf9e` | `ev-4-weekly`, `ev-6-weekly`, `ev-8-weekly` definitions (112-day windows, repeated rows) |
+| `tests/engine.test.mjs` | `1e8468bdb5547e38be1abdac170d6efee0769be6a4a9f781262b666799da4183` | Numerical anchors, equal-rate checks, dose linearity, steady-state identities, schedule superposition |
+| `tests/four_route_suite_parity.mjs` | `58e91b2381753bd69f987c1679af1a6aeb75ed3192b8710b4c814279d4d2456a` | 27/27 parity of the integrated simulator against the local four-route dataset |
+| `index.html` | `719ba1170440417c5c5c44c8aac64478ee8318366b0df26b89e4eb75ee9b9d65` | Browser entry page and classic-script/module loading order |
 | `tests/data/four_route/` | scenario matrix `5588d920a84164cbb84d67e4c10cbc6e9f7da5a1f4fd583e853568daeb6babc1` | Local known scenario inputs and reference outputs used by the parity check |
-| Workspace calculator README (not included in this package) | `8b496e123678a06e63315f21cc47cb18d5e072cb077b48aa3a587baa73f3be47` | Route status, preset behavior, numeric anchors, provenance limits |
+| Simulator README (`README.md`) | `a5ce3aecd05513e8796b3e5904f3f05caa205c55674f4586cc4d8374227095fd` | Route status, preset behavior, numeric anchors, provenance limits |
 | Workspace frozen v2 source payload `model_data.json` (not included in this package) | `9118556916c91324cc022ffb6b168a77906fab38c350db47d9956f8981371c56` | Frozen source payload copied into `model-data.js` (`PKParameters`, `mcmcSamplesPK`) |
-| Workspace model-data generator `build_model_data.py` (not included in this package) | `39e919c6dfc3dc5bd55b9d0f284707f8108679fbee1178f3ddbaf2862144eb34` | Packaging path; confirms values/draws are copied, not fitted |
-| Workspace lineage table `PARAMETERS.csv` (not included in this package) | `f1214591ee4ad432d3e0391814862af67e3aa9f54f03b2f997ac5e223b3a7966` | Per-parameter source thread, units, `locally_fitted = no`, missing fields |
-| Workspace lineage record `LINEAGE.md` (not included in this package) | `2a107d9fbf232fe478ce65a837eedbcc633138cc5ab1e46e88c75a4bec840b98` | Injection provenance chain and missing fit/posterior links |
+| Workspace model-data generator `build_inputs/tools/build_model_data.py` (not included in this package) | `edf56d7c84d1c5f7ef244e32990053fc6724f0d0a893dffbaab8c7071df81126` | Packaging path; confirms values/draws are copied, not fitted |
+| Workspace lineage table `PARAMETERS.csv` (not included in this package) | `69924fc96e79f0a99ebc61d171bd7c1a4cf6fe75545cda743fd1ccd2b1548714` | Per-parameter source thread, units, `locally_fitted = no`, missing fields |
+| Workspace lineage record `LINEAGE.md` (not included in this package) | `9509c6d70dda279bb34380d76e6135ee19511dbf7512f7f1dc22e7b8f9eae053` | Injection provenance chain and missing fit/posterior links |
 | Workspace provenance record `CHANGE_LOG_V2.md` (not included in this package) | `72557363b910c3f65d6ff658ba55b866a21ac3b88038f78538498661a013a396` | v2 equal-rate remediation and retained provenance caveats |
 | Workspace provenance record `VALIDATION_V2.md` (not included in this package) | `aba6a76210425dc8ca01fa9e3534d6928283ea611d5d458ad1536408001b6ca4` | Recorded v2 validation scope and remaining gaps |
-| Workspace injection evidence review README (not included in this package) | — (evidence review; read for scope/status context) | Route evidence-review scope, stated provenance limits, and the warning that illustrative outputs are not measured blood levels |
+| Workspace evidence review record for injection (not included in this package) | — (evidence review, read for scope/status context) | Route evidence-review scope, stated provenance limits, and the warning that illustrative outputs are not measured blood levels |
 
 Workspace documentation consulted but not used as a numerical source (not included in this package): `OPEN_QUESTIONS.md` (item 5 on missing injectable fit provenance). The parity runner consulted is `tests/four_route_suite_parity.mjs`; the third-party attribution record is `THIRD_PARTY_NOTICES.md`. No old narrative report iterations were read or used.

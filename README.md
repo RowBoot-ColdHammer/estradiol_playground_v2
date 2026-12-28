@@ -33,7 +33,7 @@ and CSV export.
 - `.prettierrc.json` — Prettier settings used by the ESLint integration.
 - `tests/` — the self-contained JavaScript math tests and their local fixture data.
   The browser-controller characterization test lives outside the public package
-  at `../ui-test/app.test.mjs`.
+  at `build_inputs/ui-test/app.test.mjs`.
 - `doc/` — the [documentation index](doc/README.md) and the five mathematical
   reports for the injection, transdermal, oral, sublingual and Superimposition
   views.
